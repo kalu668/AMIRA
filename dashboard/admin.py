@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import SiteSettings, FAQ, TawkSettings, LandingPageVideo, StoreVideo, Partner
+from .models import SiteSettings, FAQ, TawkSettings, LandingPageVideo, StoreVideo, Partner, StoreLocation
 
 
 @admin.register(SiteSettings)
@@ -81,6 +81,23 @@ class PartnerAdmin(admin.ModelAdmin):
     fieldsets = (
         ('Partner Info', {'fields': ('category', 'name', 'description')}),
         ('Media & Links', {'fields': ('logo', 'website_url')}),
+        ('Display', {'fields': ('is_active', 'order')}),
+        ('Timestamps', {'fields': ('created_at', 'updated_at'), 'classes': ('collapse',)}),
+    )
+
+
+@admin.register(StoreLocation)
+class StoreLocationAdmin(admin.ModelAdmin):
+    list_display = ('city', 'country', 'venue', 'is_active', 'order', 'created_at')
+    list_editable = ('is_active', 'order')
+    list_filter = ('country', 'is_active', 'created_at')
+    search_fields = ('city', 'venue', 'address')
+    readonly_fields = ('created_at', 'updated_at')
+    fieldsets = (
+        ('Location Info', {'fields': ('city', 'country', 'venue', 'address')}),
+        ('Contact', {'fields': ('phone', 'email')}),
+        ('Hours', {'fields': ('opening_time', 'closing_time')}),
+        ('Map', {'fields': ('latitude', 'longitude', 'google_maps_url')}),
         ('Display', {'fields': ('is_active', 'order')}),
         ('Timestamps', {'fields': ('created_at', 'updated_at'), 'classes': ('collapse',)}),
     )

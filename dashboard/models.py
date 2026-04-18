@@ -208,3 +208,36 @@ class Partner(models.Model):
     
     def __str__(self):
         return f"{self.name} ({self.get_category_display()})"
+
+class StoreLocation(models.Model):
+    """Physical store locations"""
+    
+    city = models.CharField(max_length=100)
+    country = models.CharField(max_length=100)
+    venue = models.CharField(max_length=255)
+    address = models.TextField()
+    phone = models.CharField(max_length=50, blank=True)
+    email = models.EmailField(blank=True)
+    
+    # Hours (optional)
+    opening_time = models.TimeField(blank=True, null=True)
+    closing_time = models.TimeField(blank=True, null=True)
+    
+    # Map coordinates
+    latitude = models.FloatField(blank=True, null=True)
+    longitude = models.FloatField(blank=True, null=True)
+    google_maps_url = models.URLField(blank=True)
+    
+    is_active = models.BooleanField(default=True)
+    order = models.IntegerField(default=0, help_text="Lower number = shows first")
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    
+    class Meta:
+        verbose_name = 'Store Location'
+        verbose_name_plural = 'Store Locations'
+        ordering = ['order', 'country', 'city']
+    
+    def __str__(self):
+        return f"{self.city}, {self.country} - {self.venue}"

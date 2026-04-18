@@ -97,3 +97,15 @@ def partners(request):
     }
     return render(request, 'dashboard/partners.html', context)
 
+
+def stores(request):
+    """Store locations page"""
+    from dashboard.models import StoreLocation
+    
+    store_locations = StoreLocation.objects.filter(is_active=True).order_by('order')
+    
+    context = {
+        'store_locations': store_locations,
+    }
+    return render(request, 'dashboard/stores.html', context)
+
