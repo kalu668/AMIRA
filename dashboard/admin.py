@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import SiteSettings, FAQ, TawkSettings, LandingPageVideo, StoreVideo
+from .models import SiteSettings, FAQ, TawkSettings, LandingPageVideo, StoreVideo, Partner
 
 
 @admin.register(SiteSettings)
@@ -67,5 +67,20 @@ class StoreVideoAdmin(admin.ModelAdmin):
         ('Video Info', {'fields': ('title', 'description')}),
         ('Media', {'fields': ('video_url', 'thumbnail')}),
         ('Display', {'fields': ('featured', 'order', 'is_active')}),
+        ('Timestamps', {'fields': ('created_at', 'updated_at'), 'classes': ('collapse',)}),
+    )
+
+
+@admin.register(Partner)
+class PartnerAdmin(admin.ModelAdmin):
+    list_display = ('name', 'category', 'is_active', 'order', 'created_at')
+    list_editable = ('is_active', 'order')
+    list_filter = ('category', 'is_active', 'created_at')
+    search_fields = ('name', 'description')
+    readonly_fields = ('created_at', 'updated_at')
+    fieldsets = (
+        ('Partner Info', {'fields': ('category', 'name', 'description')}),
+        ('Media & Links', {'fields': ('logo', 'website_url')}),
+        ('Display', {'fields': ('is_active', 'order')}),
         ('Timestamps', {'fields': ('created_at', 'updated_at'), 'classes': ('collapse',)}),
     )

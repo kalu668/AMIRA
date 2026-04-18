@@ -79,3 +79,21 @@ def privacy(request):
     """Privacy policy"""
     return render(request, 'dashboard/privacy.html')
 
+
+def partners(request):
+    """Partners page - delivery, payment, and crypto partners"""
+    from dashboard.models import Partner
+    
+    delivery_partners = Partner.objects.filter(category='delivery', is_active=True).order_by('order')
+    payment_partners = Partner.objects.filter(category='payment', is_active=True).order_by('order')
+    crypto_partners = Partner.objects.filter(category='crypto', is_active=True).order_by('order')
+    insurance_partners = Partner.objects.filter(category='insurance', is_active=True).order_by('order')
+    
+    context = {
+        'delivery_partners': delivery_partners,
+        'payment_partners': payment_partners,
+        'crypto_partners': crypto_partners,
+        'insurance_partners': insurance_partners,
+    }
+    return render(request, 'dashboard/partners.html', context)
+

@@ -11,7 +11,7 @@ class ReviewAdmin(admin.ModelAdmin):
     readonly_fields = ('created_at', 'updated_at')
     
     fieldsets = (
-        ('Customer', {'fields': ('user', 'customer_name', 'customer_image', 'customer_location')}),
+        ('Customer', {'fields': ('user', 'customer_name', 'customer_image', 'customer_image_url', 'customer_location', 'country_code')}),
         ('Review', {'fields': ('product', 'rating', 'title', 'content')}),
         ('Media', {'fields': ('image', 'video_url')}),
         ('Status', {'fields': ('is_approved', 'is_featured', 'show_on_homepage')}),

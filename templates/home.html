@@ -202,8 +202,9 @@
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="/">
-                <img src="/static/images/amira_logo.jpg" alt="Amira Jewelers" style="height: 45px; object-fit: contain;">
+            <a class="navbar-brand" href="/" style="display: flex; align-items: center; gap: 12px; height: 50px;">
+                <img src="/static/images/amira_logo.jpg" alt="Amira Jewelers" style="height: 50px; object-fit: contain;">
+                <span style="font-size: 1.6rem; font-weight: 700; color: #D4AF37; letter-spacing: 0.5px; line-height: 1; display: flex; align-items: center;">AMIRA JEWELRIES DUBAI</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -369,85 +370,115 @@
     </script>
 </section>
 
-<!-- Categories -->
-<section class="py-5">
+<!-- Categories with Videos -->
+<section class="py-5 bg-light">
     <div class="container">
-        <h2 class="text-center mb-5">Shop by Category</h2>
+        <h2 class="text-center mb-5">Shop by Category & Watch Videos</h2>
         <div class="row g-4">
             
+            <!-- Rings -->
             <div class="col-md-4 col-6">
                 <a href="/store/category/rings/" class="text-decoration-none">
-                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
-                        
-                        <img src="/media/categories/rings.jpg" class="card-img-top" alt="Rings" style="height: 200px; object-fit: cover;">
-                        
+                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden; position: relative;">
+                        <div style="height: 200px; background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 100%); position: relative; overflow: hidden;">
+                            <i class="fas fa-ring fa-5x" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: rgba(26, 26, 26, 0.1);"></i>
+                            <div class="position-absolute bottom-0 start-0 w-100 p-2" style="background: rgba(0,0,0,0.3);">
+                                <small class="text-white"><i class="fas fa-video me-1"></i>See Videos</small>
+                            </div>
+                        </div>
                         <div class="card-body text-center">
                             <h5 class="card-title text-dark">Rings</h5>
+                            <small class="text-muted">Explore our stunning collection</small>
                         </div>
                     </div>
                 </a>
             </div>
             
+            <!-- Necklaces -->
             <div class="col-md-4 col-6">
                 <a href="/store/category/necklaces/" class="text-decoration-none">
-                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
-                        
-                        <img src="/media/categories/necklaces.jpg" class="card-img-top" alt="Necklaces" style="height: 200px; object-fit: cover;">
-                        
+                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden; position: relative;">
+                        <div style="height: 200px; background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 100%); position: relative; overflow: hidden;">
+                            <i class="fas fa-crown fa-5x" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: rgba(26, 26, 26, 0.1);"></i>
+                            <div class="position-absolute bottom-0 start-0 w-100 p-2" style="background: rgba(0,0,0,0.3);">
+                                <small class="text-white"><i class="fas fa-video me-1"></i>See Videos</small>
+                            </div>
+                        </div>
                         <div class="card-body text-center">
                             <h5 class="card-title text-dark">Necklaces</h5>
+                            <small class="text-muted">Elegant and timeless pieces</small>
                         </div>
                     </div>
                 </a>
             </div>
             
+            <!-- Bracelets -->
             <div class="col-md-4 col-6">
                 <a href="/store/category/bracelets/" class="text-decoration-none">
-                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
-                        
-                        <img src="/media/categories/bracelets.jpg" class="card-img-top" alt="Bracelets" style="height: 200px; object-fit: cover;">
-                        
+                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden; position: relative;">
+                        <div style="height: 200px; background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 100%); position: relative; overflow: hidden;">
+                            <i class="fas fa-bracelet fa-5x" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: rgba(26, 26, 26, 0.1);"></i>
+                            <div class="position-absolute bottom-0 start-0 w-100 p-2" style="background: rgba(0,0,0,0.3);">
+                                <small class="text-white"><i class="fas fa-video me-1"></i>See Videos</small>
+                            </div>
+                        </div>
                         <div class="card-body text-center">
                             <h5 class="card-title text-dark">Bracelets</h5>
+                            <small class="text-muted">Delicate and stunning designs</small>
                         </div>
                     </div>
                 </a>
             </div>
             
+            <!-- Earrings -->
             <div class="col-md-4 col-6">
                 <a href="/store/category/earrings/" class="text-decoration-none">
-                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
-                        
-                        <img src="/media/categories/earrings.jpg" class="card-img-top" alt="Earrings" style="height: 200px; object-fit: cover;">
-                        
+                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden; position: relative;">
+                        <div style="height: 200px; background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 100%); position: relative; overflow: hidden;">
+                            <i class="fas fa-gem fa-5x" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: rgba(26, 26, 26, 0.1);"></i>
+                            <div class="position-absolute bottom-0 start-0 w-100 p-2" style="background: rgba(0,0,0,0.3);">
+                                <small class="text-white"><i class="fas fa-video me-1"></i>See Videos</small>
+                            </div>
+                        </div>
                         <div class="card-body text-center">
                             <h5 class="card-title text-dark">Earrings</h5>
+                            <small class="text-muted">Sparkle and shine</small>
                         </div>
                     </div>
                 </a>
             </div>
             
+            <!-- Pendants -->
             <div class="col-md-4 col-6">
                 <a href="/store/category/pendants/" class="text-decoration-none">
-                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
-                        
-                        <img src="/media/categories/pendants.jpg" class="card-img-top" alt="Pendants" style="height: 200px; object-fit: cover;">
-                        
+                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden; position: relative;">
+                        <div style="height: 200px; background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 100%); position: relative; overflow: hidden;">
+                            <i class="fas fa-heart fa-5x" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: rgba(26, 26, 26, 0.1);"></i>
+                            <div class="position-absolute bottom-0 start-0 w-100 p-2" style="background: rgba(0,0,0,0.3);">
+                                <small class="text-white"><i class="fas fa-video me-1"></i>See Videos</small>
+                            </div>
+                        </div>
                         <div class="card-body text-center">
                             <h5 class="card-title text-dark">Pendants</h5>
+                            <small class="text-muted">Personal and meaningful</small>
                         </div>
                     </div>
                 </a>
             </div>
             
+            <!-- Sets -->
             <div class="col-md-4 col-6">
                 <a href="/store/category/sets/" class="text-decoration-none">
-                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
-                        
-                        <img src="/media/categories/sets.jpg" class="card-img-top" alt="Sets" style="height: 200px; object-fit: cover;">
-                        
+                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden; position: relative;">
+                        <div style="height: 200px; background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 100%); position: relative; overflow: hidden;">
+                            <i class="fas fa-star fa-5x" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: rgba(26, 26, 26, 0.1);"></i>
+                            <div class="position-absolute bottom-0 start-0 w-100 p-2" style="background: rgba(0,0,0,0.3);">
+                                <small class="text-white"><i class="fas fa-video me-1"></i>See Videos</small>
+                            </div>
+                        </div>
                         <div class="card-body text-center">
                             <h5 class="card-title text-dark">Sets</h5>
+                            <small class="text-muted">Complete your look</small>
                         </div>
                     </div>
                 </a>
@@ -764,6 +795,81 @@
 </section>
 
 <!-- Reviews -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">What Our Customers Say</h2>
+        {% if reviews %}
+        <div class="row g-4">
+            {% for review in reviews %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                    <!-- Reviewer Image -->
+                    <div class="position-relative" style="background: #f0f0f0; height: 200px; overflow: hidden;">
+                        {% if review.image %}
+                        <img src="{{ review.image.url }}" alt="{{ review.customer_name }}" class="w-100 h-100" style="object-fit: cover;">
+                        {% elif review.customer_image %}
+                        <img src="{{ review.customer_image.url }}" alt="{{ review.customer_name }}" class="w-100 h-100" style="object-fit: cover; filter: blur(2px);">
+                        {% else %}
+                        <div class="w-100 h-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 100%);">
+                            <i class="fas fa-user fa-5x" style="color: rgba(255,255,255,0.3);"></i>
+                        </div>
+                        {% endif %}
+                        <!-- Rating Badge -->
+                        <div class="position-absolute top-0 end-0 m-3">
+                            <span class="badge bg-warning text-dark p-2">
+                                {% for i in "x"|rjust:"5" %}
+                                    {% if forloop.counter <= review.rating %}<i class="fas fa-star"></i>{% else %}<i class="far fa-star"></i>{% endif %}
+                                {% endfor %}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            {% if review.customer_image %}
+                            <img src="{{ review.customer_image.url }}" alt="{{ review.customer_name }}" class="rounded-circle me-2" width="40" height="40" style="object-fit: cover;">
+                            {% else %}
+                            <div class="rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 100%);">
+                                <i class="fas fa-user" style="color: #fff; font-size: 0.8rem;"></i>
+                            </div>
+                            {% endif %}
+                            <div>
+                                <strong class="d-block">{{ review.customer_name }}</strong>
+                                <small class="text-muted">
+                                    {% if review.country_code %}
+                                    {{ review.country_code }}
+                                    {% elif review.customer_location %}
+                                    {{ review.customer_location }}
+                                    {% else %}
+                                    Verified Customer
+                                    {% endif %}
+                                </small>
+                            </div>
+                        </div>
+                        
+                        {% if review.title %}
+                        <h6 class="card-title mb-2" style="color: #D4AF37;">{{ review.title }}</h6>
+                        {% endif %}
+                        
+                        <p class="card-text small text-muted mb-0">{{ review.content|truncatewords:25 }}</p>
+                        
+                        {% if review.product %}
+                        <div class="mt-3 pt-3 border-top">
+                            <small class="text-muted">Verified Purchase: <strong>{{ review.product.name }}</strong></small>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <p class="text-muted">No reviews yet. Be the first to share your experience!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
 
 
 <!-- CTA -->

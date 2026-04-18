@@ -361,6 +361,9 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'dashboard:contact' %}"><i class="fas fa-envelope me-1"></i>Contact</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'dashboard:partners' %}"><i class="fas fa-handshake me-1"></i>Partners</a>
+                    </li>
                     
                     {% if user.is_authenticated %}
                         <!-- Cart Icon -->
@@ -447,6 +450,7 @@
                     <ul class="list-unstyled">
                         <li><a href="{% url 'dashboard:contact' %}">Contact</a></li>
                         <li><a href="{% url 'dashboard:faq' %}">FAQ</a></li>
+                        <li><a href="{% url 'dashboard:partners' %}">Partners</a></li>
                         <li><a href="{% url 'dashboard:terms' %}">Terms</a></li>
                         <li><a href="{% url 'dashboard:privacy' %}">Privacy</a></li>
                     </ul>

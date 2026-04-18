@@ -177,3 +177,34 @@ class StoreVideo(models.Model):
         """Validate video URL is from trusted platforms"""
         valid_domains = ['youtube.com', 'youtu.be', 'vimeo.com', 'dailymotion.com']
         return any(domain in url.lower() for domain in valid_domains)
+
+class Partner(models.Model):
+    """Payment partners, delivery companies, and crypto apps"""
+    
+    CATEGORY_CHOICES = [
+        ('delivery', 'Delivery/Shipping'),
+        ('payment', 'Payment Method'),
+        ('crypto', 'Cryptocurrency'),
+        ('insurance', 'Insurance'),
+        ('other', 'Other'),
+    ]
+    
+    category = models.CharField(max_length=50, choices=CATEGORY_CHOICES)
+    name = models.CharField(max_length=255)
+    description = models.TextField(blank=True)
+    logo = models.ImageField(upload_to='partners/')
+    website_url = models.URLField(blank=True)
+    
+    is_active = models.BooleanField(default=True)
+    order = models.IntegerField(default=0, help_text="Lower number = shows first")
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    
+    class Meta:
+        verbose_name = 'Partner'
+        verbose_name_plural = 'Partners'
+        ordering = ['category', 'order', 'name']
+    
+    def __str__(self):
+        return f"{self.name} ({self.get_category_display()})"
