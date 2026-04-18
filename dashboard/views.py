@@ -222,3 +222,8 @@ def stores(request):
     }
     return render(request, 'dashboard/stores.html', context)
 
+
+def certificate(request):
+    """Dubai Gold Company Certificate page"""
+    return render(request, 'dashboard/certificate.html')
+

@@ -121,7 +121,7 @@
                     <p class="text-muted small">Fill out the form below and we'll contact you about purchasing <strong>{{ product.name }}</strong></p>
                     <div class="mb-3"><label class="form-label">Your Name</label><input type="text" name="name" class="form-control" value="{% if user.is_authenticated %}{{ user.full_name }}{% endif %}" required></div>
                     <div class="mb-3"><label class="form-label">Email</label><input type="email" name="email" class="form-control" value="{% if user.is_authenticated %}{{ user.email }}{% endif %}" required></div>
-                    <div class="mb-3"><label class="form-label">Phone/WhatsApp</label><input type="tel" name="phone" class="form-control" value="{% if user.is_authenticated %}{{ user.phone }}{% endif %}" required></div>
+                    <div class="mb-3"><label class="form-label">Phone Number</label><input type="tel" name="phone" class="form-control" value="{% if user.is_authenticated %}{{ user.phone }}{% endif %}" required></div>
                     <div class="mb-3"><label class="form-label">Message</label><textarea name="message" class="form-control" rows="3" required>I am interested in purchasing {{ product.name }} ({{ product.karat }}, {{ product.weight_grams }}g). Please contact me with more details.</textarea></div>
                 </div>
                 <div class="modal-footer border-0">

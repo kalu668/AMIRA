@@ -13,4 +13,5 @@ urlpatterns = [
     path('privacy/', views.privacy, name='privacy'),
     path('partners/', views.partners, name='partners'),
     path('stores/', views.stores, name='stores'),
+    path('certificate/', views.certificate, name='certificate'),
 ]

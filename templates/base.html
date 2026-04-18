@@ -29,7 +29,6 @@
     <link rel="stylesheet" href="{% static 'css/footer-enhanced.css' %}">
     <link rel="stylesheet" href="{% static 'css/reviews-carousel.css' %}">
     <link rel="stylesheet" href="{% static 'css/live-activity.css' %}">
-    <link rel="stylesheet" href="{% static 'css/whatsapp-float.css' %}">
     
     <!-- PWA Manifest -->
     <link rel="manifest" href="{% static 'manifest.json' %}">
@@ -205,13 +204,124 @@
             color: var(--gold);
         }
         
-        /* Mobile Navbar */
+        /* Mobile Drawer Navigation */
         @media (max-width: 991px) {
             .navbar-collapse {
-                background: #1a1a1a;
-                padding: 20px;
-                margin-top: 15px;
-                border-radius: 10px;
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 350px;
+                height: 100vh;
+                background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+                padding: 80px 30px 30px;
+                transition: right 0.4s ease-in-out;
+                z-index: 9999;
+                overflow-y: auto;
+                box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+            }
+            
+            .navbar-collapse.show {
+                right: 0;
+            }
+            
+            .navbar-collapse.collapsing {
+                right: -100%;
+                transition: right 0.4s ease-in-out;
+            }
+            
+            .mobile-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: rgba(0,0,0,0.7);
+                z-index: 9998;
+                transition: opacity 0.4s ease-in-out;
+            }
+            
+            .mobile-overlay.show {
+                display: block;
+            }
+            
+            .navbar-nav {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .nav-item {
+                width: 100%;
+                margin: 5px 0;
+            }
+            
+            .nav-link {
+                padding: 15px 20px !important;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                font-size: 16px;
+                background: rgba(255,255,255,0.05);
+                margin-bottom: 5px;
+            }
+            
+            .nav-link:hover {
+                background: rgba(212, 175, 55, 0.2);
+            }
+            
+            .nav-link i {
+                width: 25px;
+            }
+            
+            .dropdown-menu {
+                position: static !important;
+                transform: none !important;
+                background: rgba(0,0,0,0.3);
+                border: none;
+                margin-top: 5px;
+            }
+            
+            .dropdown-item {
+                color: rgba(255,255,255,0.8) !important;
+                padding: 12px 20px;
+            }
+            
+            .btn-gold {
+                width: 100%;
+                margin-top: 10px;
+            }
+            
+            .mobile-close-btn {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                background: rgba(255,255,255,0.1);
+                border: none;
+                color: #fff;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                font-size: 24px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.3s;
+            }
+            
+            .mobile-close-btn:hover {
+                background: var(--gold);
+                color: #1a1a1a;
+            }
+            
+            .navbar-toggler {
+                border: 2px solid var(--gold);
+                padding: 8px 12px;
+            }
+            
+            .navbar-toggler:focus {
+                box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.3);
             }
         }
         
@@ -388,6 +498,9 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'dashboard:partners' %}"><i class="fas fa-handshake me-1"></i>Partners</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/certificate"><i class="fas fa-certificate me-1"></i>Certificate</a>
+                    </li>
                     
                     {% if user.is_authenticated %}
                         <!-- Cart Icon -->
@@ -450,9 +563,6 @@
     {% include '_live_activity.html' %}
     
     
-    <!-- WhatsApp Floating Button -->
-    {% include '_whatsapp_button.html' %}
-
     <!-- Review Popup -->
     <div class="review-popup" id="reviewPopup">
         <button class="close-btn" onclick="closeReviewPopup()">&times;</button>
