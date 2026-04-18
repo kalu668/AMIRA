@@ -10,7 +10,7 @@
     
     <div class="collections-grid">
         <!-- Wedding Collection (Featured) -->
-        <a href="{% url 'store:product_list' %}?collection=wedding" class="collection-card featured collection-wedding">
+        <a href="{% url 'store:product_list' %}?collection=wedding" class="collection-card featured collection-wedding" data-collection="wedding">
             {% if collection_images.wedding and collection_images.wedding.gallery_images.first %}
                 <img src="{{ collection_images.wedding.gallery_images.first.image.url }}" 
                      alt="Wedding Collection" 
@@ -37,7 +37,7 @@
         </a>
         
         <!-- Luxury Collection -->
-        <a href="{% url 'store:product_list' %}?collection=luxury" class="collection-card collection-luxury">
+        <a href="{% url 'store:product_list' %}?collection=luxury" class="collection-card collection-luxury" data-collection="luxury">
             {% if collection_images.luxury and collection_images.luxury.gallery_images.first %}
                 <img src="{{ collection_images.luxury.gallery_images.first.image.url }}" 
                      alt="Luxury Collection" 
@@ -64,7 +64,7 @@
         </a>
         
         <!-- Affordable Collection -->
-        <a href="{% url 'store:product_list' %}?collection=affordable" class="collection-card collection-affordable">
+        <a href="{% url 'store:product_list' %}?collection=affordable" class="collection-card collection-affordable" data-collection="affordable">
             {% if collection_images.affordable and collection_images.affordable.gallery_images.first %}
                 <img src="{{ collection_images.affordable.gallery_images.first.image.url }}" 
                      alt="Affordable Collection" 
@@ -145,7 +145,7 @@
         </a>
         
         <!-- Limited Edition -->
-        <a href="{% url 'store:product_list' %}?collection=limited" class="collection-card collection-limited">
+        <a href="{% url 'store:product_list' %}?collection=limited" class="collection-card collection-limited" data-collection="limited">
             {% if collection_images.limited and collection_images.limited.gallery_images.first %}
                 <img src="{{ collection_images.limited.gallery_images.first.image.url }}" 
                      alt="Limited Edition" 
@@ -165,6 +165,60 @@
                     Rare pieces in limited quantities
                 </p>
                 <p class="collection-count">{{ limited_count|default:18 }} Products</p>
+                <span class="collection-btn">
+                    Browse Collection <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+        </a>
+        
+        <!-- Men's Collection -->
+        <a href="{% url 'store:product_list' %}?collection=mens" class="collection-card collection-mens" data-collection="mens">
+            {% if collection_images.mens and collection_images.mens.gallery_images.first %}
+                <img src="{{ collection_images.mens.gallery_images.first.image.url }}" 
+                     alt="Men's Collection" 
+                     class="collection-image"
+                     loading="lazy">
+            {% else %}
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600" 
+                     alt="Men's Collection" 
+                     class="collection-image"
+                     loading="lazy">
+            {% endif %}
+            <span class="collection-badge">POPULAR</span>
+            <div class="collection-overlay">
+                <div class="collection-icon">🎩</div>
+                <h3 class="collection-name">Men's Collection</h3>
+                <p class="collection-description">
+                    Bold and sophisticated pieces designed for men
+                </p>
+                <p class="collection-count">{{ mens_count|default:94 }} Products</p>
+                <span class="collection-btn">
+                    Browse Collection <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+        </a>
+        
+        <!-- Traditional Collection -->
+        <a href="{% url 'store:product_list' %}?collection=traditional" class="collection-card collection-traditional" data-collection="traditional">
+            {% if collection_images.traditional and collection_images.traditional.gallery_images.first %}
+                <img src="{{ collection_images.traditional.gallery_images.first.image.url }}" 
+                     alt="Traditional Collection" 
+                     class="collection-image"
+                     loading="lazy">
+            {% else %}
+                <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=600" 
+                     alt="Traditional Collection" 
+                     class="collection-image"
+                     loading="lazy">
+            {% endif %}
+            <span class="collection-badge">HERITAGE</span>
+            <div class="collection-overlay">
+                <div class="collection-icon">🏺</div>
+                <h3 class="collection-name">Traditional Collection</h3>
+                <p class="collection-description">
+                    Classic Arabic & Middle Eastern gold jewelry designs
+                </p>
+                <p class="collection-count">{{ traditional_count|default:156 }} Products</p>
                 <span class="collection-btn">
                     Browse Collection <i class="fas fa-arrow-right"></i>
                 </span>

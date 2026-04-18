@@ -835,6 +835,11 @@
             });
         });
     </script>
+    
+    <!-- Media Rotation Script (Landing Page Only) -->
+    {% if request.path == '/' %}
+    <script src="{% static 'js/media-rotation.js' %}"></script>
+    {% endif %}
 </body>
 </html>
 

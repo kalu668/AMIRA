@@ -1,5 +1,6 @@
 from django.urls import path
 from . import views
+from . import api_views
 
 app_name = 'dashboard'
 
@@ -14,4 +15,7 @@ urlpatterns = [
     path('partners/', views.partners, name='partners'),
     path('stores/', views.stores, name='stores'),
     path('certificate/', views.certificate, name='certificate'),
+    
+    # API endpoints
+    path('api/random-media/', api_views.get_random_media, name='api_random_media'),
 ]
