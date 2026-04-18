@@ -16,12 +16,12 @@ def site_settings(request):
     }
 
 
-def tawk_settings(request):
-    """Add Tawk.to chat settings to all templates"""
+def smartsupp_settings(request):
+    """Add Smartsupp chat settings to all templates"""
     try:
-        from dashboard.models import TawkSettings
-        tawk = TawkSettings.get_settings()
-        return {'tawk_settings': tawk}
+        from dashboard.models import SmartsuppSettings
+        smartsupp = SmartsuppSettings.get_settings()
+        return {'smartsupp_settings': smartsupp}
     except Exception:
         # Return defaults if model not available (e.g., during migrations)
-        return {'tawk_settings': None}
+        return {'smartsupp_settings': None}
