@@ -94,20 +94,52 @@
         </div>
         
         <div class="row g-4">
-            {% for category in categories %}
-            <div class="col-lg-3 col-md-4 col-6">
-                <a href="{% url 'store:category_detail' category.slug %}" style="text-decoration: none;">
-                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden; transition: all 0.3s ease;">
-                        {% if category.image %}
-                            <img src="{{ category.image.url }}" class="card-img-top" alt="{{ category.name }}" style="height: 200px; object-fit: cover;" onerror="this.onerror=null; this.src='{% static "images/hero-gold-jewelry.jpg" %}';">
-                        {% else %}
-                            <img src="{% static 'images/hero-gold-jewelry.jpg' %}" class="card-img-top" alt="{{ category.name }}" style="height: 200px; object-fit: cover;">
-                        {% endif %}
-                        <div class="card-body text-center">
-                            <h5 class="card-title" style="font-weight: 700; color: #1a1a1a;">{{ category.name }}</h5>
+            {% for item in category_showcase %}
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="card border-0 shadow-sm h-100" style="border-radius: 20px; overflow: hidden; transition: all 0.3s ease;">
+                    <div class="card-body p-0">
+                        <!-- Category Header -->
+                        <div class="p-3 text-center" style="background: linear-gradient(135deg, #D4AF37 0%, #C9A858 100%);">
+                            <h4 class="mb-0 text-white fw-bold">{{ item.category.name }}</h4>
+                        </div>
+                        
+                        <!-- Product Image Grid (2x2) -->
+                        <div class="row g-2 p-2">
+                            {% for product in item.sample_products %}
+                            <div class="col-6">
+                                <div style="position: relative; padding-top: 100%; overflow: hidden; border-radius: 10px;">
+                                    {% if product.gallery_images.first %}
+                                        <img src="{{ product.gallery_images.first.image.url }}" 
+                                             alt="{{ product.name }}" 
+                                             style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;"
+                                             onmouseover="this.style.transform='scale(1.1)'" 
+                                             onmouseout="this.style.transform='scale(1)'"
+                                             loading="lazy">
+                                    {% elif product.image %}
+                                        <img src="{{ product.image.url }}" 
+                                             alt="{{ product.name }}" 
+                                             style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;"
+                                             onmouseover="this.style.transform='scale(1.1)'" 
+                                             onmouseout="this.style.transform='scale(1)'"
+                                             loading="lazy">
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        
+                        <!-- View All Button -->
+                        <div class="p-3 text-center">
+                            <a href="{% url 'store:category_detail' item.category.slug %}" 
+                               class="btn btn-outline-dark btn-sm px-4 rounded-pill" 
+                               style="font-weight: 600; transition: all 0.3s ease;"
+                               onmouseover="this.style.background='#1a1a1a'; this.style.color='#fff'; this.style.borderColor='#1a1a1a';"
+                               onmouseout="this.style.background='transparent'; this.style.color='#1a1a1a'; this.style.borderColor='#1a1a1a';">
+                                <i class="fas fa-arrow-right me-2"></i>View All {{ item.category.name }}
+                            </a>
                         </div>
                     </div>
-                </a>
+                </div>
             </div>
             {% endfor %}
         </div>

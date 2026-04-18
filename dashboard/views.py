@@ -7,7 +7,19 @@ from reviews.models import Review
 def home(request):
     """Landing page"""
     featured_products = Product.objects.filter(is_active=True, is_featured=True)[:8]
-    categories = Category.objects.filter(is_active=True)[:6]
+    categories = Category.objects.filter(is_active=True).prefetch_related('products')[:6]
+    
+    # Get sample products with images for each category (for category showcase)
+    category_showcase = []
+    for category in categories:
+        products_with_images = category.products.filter(
+            is_active=True,
+            gallery_images__isnull=False
+        ).distinct()[:4]  # Get 4 sample products per category
+        category_showcase.append({
+            'category': category,
+            'sample_products': products_with_images
+        })
     
     # Get reviews for "What Our Customers Say" section (top 6 with highest ratings)
     reviews = Review.objects.filter(
@@ -59,6 +71,7 @@ def home(request):
     context = {
         'featured_products': featured_products,
         'categories': categories,
+        'category_showcase': category_showcase,  # Categories with sample products
         'reviews': reviews,  # For "What Our Customers Say" section
         'total_reviews': total_reviews,
         'rotating_reviews': rotating_reviews,  # For top carousel
