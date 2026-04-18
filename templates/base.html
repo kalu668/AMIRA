@@ -435,8 +435,14 @@
         {% block content %}{% endblock %}
     </main>
 
-    <!-- Footer -->
-    <footer class="footer mt-5">
+    <!-- Enhanced Footer -->
+    {% include '_footer_enhanced.html' %}
+
+    <!-- Live Activity Feed (FOMO) -->
+    {% include '_live_activity.html' %}
+    
+    <!-- Signup Popup -->
+    {% include '_signup_popup.html' %}
         <div class="container">
             <div class="row">
                 <div class="col-lg-4 mb-4">
@@ -485,8 +491,14 @@
         </div>
     </footer>
 
+    <!-- Enhanced Footer -->
+    {% include '_footer_enhanced.html' %}
+
     <!-- Live Activity Feed (FOMO) -->
     {% include '_live_activity.html' %}
+    
+    <!-- Signup Popup -->
+    {% include '_signup_popup.html' %}
 
     <!-- Review Popup -->
     <div class="review-popup" id="reviewPopup">
@@ -507,6 +519,11 @@
     
     <!-- Main JavaScript (Mobile-First) -->
     <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/reviews-carousel.js' %}"></script>
+    <script src="{% static 'js/live-activity.js' %}"></script>
+    <script src="{% static 'js/hero-carousel.js' %}"></script>
+    <script src="{% static 'js/signup-popup.js' %}"></script>
+    <script src="{% static 'js/faq-accordion.js' %}"></script>
     
     <!-- Review Popup Script -->
     <script>

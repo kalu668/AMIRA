@@ -1,0 +1,122 @@
+<!-- Enhanced Hero Section with Auto-Rotating Carousel -->
+<section class="hero-section">
+    <div class="hero-carousel">
+        <!-- Slide 1: Premium Collection -->
+        <div class="hero-slide active">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1920" 
+                 alt="Premium Gold Jewelry" 
+                 class="hero-background">
+            <div class="hero-overlay"></div>
+            <div class="hero-particles"></div>
+            <div class="hero-content">
+                <span class="hero-badge">✨ PREMIUM COLLECTION</span>
+                <h1 class="hero-title">Exquisite Gold Jewelry</h1>
+                <p class="hero-subtitle">
+                    Handcrafted with perfection. Discover our exclusive collection of 24K pure gold masterpieces.
+                </p>
+                <div class="hero-cta">
+                    <a href="{% url 'store:product_list' %}" class="hero-btn hero-btn-primary">
+                        Shop Now
+                    </a>
+                    <a href="{% url 'dashboard:about' %}" class="hero-btn hero-btn-secondary">
+                        Our Story
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 2: New Arrivals -->
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=1920" 
+                 alt="New Gold Arrivals" 
+                 class="hero-background">
+            <div class="hero-overlay"></div>
+            <div class="hero-particles"></div>
+            <div class="hero-content">
+                <span class="hero-badge">🆕 NEW ARRIVALS</span>
+                <h1 class="hero-title">Latest Gold Designs</h1>
+                <p class="hero-subtitle">
+                    Be the first to own our newest collection. Limited quantities available.
+                </p>
+                <div class="hero-cta">
+                    <a href="{% url 'store:product_list' %}?collection=new" class="hero-btn hero-btn-primary">
+                        View Collection
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 3: Flash Sale -->
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=1920" 
+                 alt="Gold Jewelry Sale" 
+                 class="hero-background">
+            <div class="hero-overlay"></div>
+            <div class="hero-particles"></div>
+            <div class="hero-content">
+                <span class="hero-badge">🔥 FLASH SALE</span>
+                <h1 class="hero-title">Up to 50% Off</h1>
+                <p class="hero-subtitle">
+                    Limited time offer on selected gold jewelry. Don't miss out!
+                </p>
+                <div class="hero-countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number countdown-hours">23</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number countdown-mins">59</span>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number countdown-secs">45</span>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+                <div class="hero-cta" style="margin-top: 30px;">
+                    <a href="{% url 'store:product_list' %}?sale=true" class="hero-btn hero-btn-primary">
+                        Shop Sale
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4: Wedding Collection -->
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=1920" 
+                 alt="Wedding Gold Jewelry" 
+                 class="hero-background">
+            <div class="hero-overlay"></div>
+            <div class="hero-particles"></div>
+            <div class="hero-content">
+                <span class="hero-badge">💍 WEDDING COLLECTION</span>
+                <h1 class="hero-title">Make Your Day Perfect</h1>
+                <p class="hero-subtitle">
+                    Elegant bridal jewelry crafted to celebrate your special moments.
+                </p>
+                <div class="hero-cta">
+                    <a href="{% url 'store:product_list' %}?collection=wedding" class="hero-btn hero-btn-primary">
+                        Explore Wedding</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Trust Badge -->
+    <div class="hero-trust-badge">
+        <div class="trust-stars">
+            ⭐⭐⭐⭐⭐
+        </div>
+        <div class="trust-text">
+            4.9/5 from 12,500+ happy customers
+        </div>
+    </div>
+    
+    <!-- Carousel Navigation -->
+    <div class="hero-nav">
+        <button class="hero-nav-btn active" aria-label="Slide 1"></button>
+        <button class="hero-nav-btn" aria-label="Slide 2"></button>
+        <button class="hero-nav-btn" aria-label="Slide 3"></button>
+        <button class="hero-nav-btn" aria-label="Slide 4"></button>
+    </div>
+</section>

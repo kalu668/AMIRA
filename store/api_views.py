@@ -1,6 +1,7 @@
 from django.http import JsonResponse
 from django.views.decorators.cache import cache_page
 from .live_activity import LiveActivity, StockAlert
+from .gold_price_api import get_current_gold_price, get_gold_price_trend
 import random
 
 
@@ -46,3 +47,49 @@ def live_activities_api(request):
         'current_viewers': current_viewers,
         'status': 'success'
     })
+
+
+@cache_page(300)  # Cache for 5 minutes
+def gold_price_api(request):
+    """API endpoint for live gold prices"""
+    try:
+        price_data = get_current_gold_price()
+        trend_data = get_gold_price_trend()
+        
+        return JsonResponse({
+            'status': 'success',
+            'data': {
+                **price_data,
+                'trend': trend_data
+            }
+        })
+    except Exception as e:
+        return JsonResponse({
+            'status': 'error',
+            'message': str(e)
+        }, status=500)
+
+
+def newsletter_signup(request):
+    """API endpoint for newsletter signup"""
+    if request.method == 'POST':
+        import json
+        try:
+            data = json.loads(request.body)
+            email = data.get('email')
+            name = data.get('name', '')
+            
+            # TODO: Save to database or email service
+            # For now, just return success
+            
+            return JsonResponse({
+                'status': 'success',
+                'message': 'Successfully subscribed to newsletter'
+            })
+        except Exception as e:
+            return JsonResponse({
+                'status': 'error',
+                'message': str(e)
+            }, status=400)
+    
+    return JsonResponse({'status': 'error', 'message': 'Invalid method'}, status=405)

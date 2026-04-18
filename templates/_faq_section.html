@@ -1,0 +1,271 @@
+<!-- Enhanced FAQ Section -->
+<section class="faq-section" id="faq">
+    <div class="faq-container">
+        <div class="faq-header">
+            <h2 class="faq-title">Frequently Asked Questions</h2>
+            <p class="faq-subtitle">
+                Everything you need to know about our gold jewelry and services
+            </p>
+            
+            <!-- Search Box -->
+            <div class="faq-search">
+                <input 
+                    type="text" 
+                    class="faq-search-input" 
+                    placeholder="Search FAQs..."
+                    aria-label="Search FAQs"
+                >
+                <i class="fas fa-search faq-search-icon"></i>
+            </div>
+        </div>
+        
+        <!-- Category Tabs -->
+        <div class="faq-categories">
+            <button class="faq-category-btn active" data-category="all">
+                All Questions
+            </button>
+            <button class="faq-category-btn" data-category="gold-types">
+                Gold Types
+            </button>
+            <button class="faq-category-btn" data-category="shipping">
+                Shipping & Returns
+            </button>
+            <button class="faq-category-btn" data-category="care">
+                Jewelry Care
+            </button>
+            <button class="faq-category-btn" data-category="sizing">
+                Sizing & Fit
+            </button>
+            <button class="faq-category-btn" data-category="custom">
+                Custom Orders
+            </button>
+        </div>
+        
+        <!-- FAQ Accordion -->
+        <div class="faq-accordion">
+            <!-- Gold Types -->
+            <div class="faq-item" data-category="gold-types">
+                <div class="faq-question">
+                    <span class="faq-question-text">What's the difference between 24K, 22K, and 18K gold?</span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p><strong>Gold purity explained:</strong></p>
+                        <ul>
+                            <li><strong>24K Gold:</strong> 99.9% pure gold - The softest and most valuable, perfect for investment pieces</li>
+                            <li><strong>22K Gold:</strong> 91.7% pure gold - Traditional choice, slightly more durable, ideal for intricate designs</li>
+                            <li><strong>18K Gold:</strong> 75% pure gold - More durable, great for everyday wear, available in yellow, white, and rose gold</li>
+                            <li><strong>14K Gold:</strong> 58.3% pure gold - Excellent durability for active lifestyles</li>
+                        </ul>
+                        <p>Higher karat = more pure gold = softer metal. Choose based on your needs: investment (24K), tradition (22K), or durability (18K/14K).</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Shipping -->
+            <div class="faq-item" data-category="shipping">
+                <div class="faq-question">
+                    <span class="faq-question-text">Do you ship internationally? How long does delivery take?</span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p><strong>Yes, we ship worldwide!</strong></p>
+                        <p><strong>Delivery times:</strong></p>
+                        <ul>
+                            <li>Local (UAE): 1-2 business days</li>
+                            <li>GCC Countries: 3-5 business days</li>
+                            <li>International: 7-14 business days</li>
+                        </ul>
+                        <p>All orders are <strong>fully insured</strong> and require signature upon delivery. Free shipping on orders over $500.</p>
+                        <a href="{% url 'store:product_list' %}" class="faq-cta">
+                            <i class="fas fa-shopping-bag"></i> Start Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Returns -->
+            <div class="faq-item" data-category="shipping">
+                <div class="faq-question">
+                    <span class="faq-question-text">What's your return policy?</span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p>We offer a <strong>30-day return policy</strong> on all jewelry (except custom orders).</p>
+                        <p><strong>Return conditions:</strong></p>
+                        <ul>
+                            <li>Item must be unworn and in original condition</li>
+                            <li>Original packaging and certificates included</li>
+                            <li>Return shipping is free for defective items</li>
+                            <li>Full refund or exchange within 30 days</li>
+                        </ul>
+                        <p><strong>Custom orders:</strong> Non-returnable unless defective. We'll work with you to ensure 100% satisfaction before production.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Care -->
+            <div class="faq-item" data-category="care">
+                <div class="faq-question">
+                    <span class="faq-question-text">How do I clean and maintain my gold jewelry?</span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p><strong>Cleaning gold jewelry at home:</strong></p>
+                        <ol>
+                            <li>Mix warm water with mild dish soap</li>
+                            <li>Soak jewelry for 10-15 minutes</li>
+                            <li>Gently scrub with soft toothbrush</li>
+                            <li>Rinse thoroughly with clean water</li>
+                            <li>Pat dry with soft cloth</li>
+                        </ol>
+                        <p><strong>Daily care tips:</strong></p>
+                        <ul>
+                            <li>Remove jewelry before swimming, showering, or exercising</li>
+                            <li>Store in separate compartments to avoid scratches</li>
+                            <li>Apply perfume/lotion before wearing jewelry</li>
+                            <li>Professional cleaning recommended every 6 months</li>
+                        </ul>
+                        <p><strong>Free professional cleaning</strong> available at our stores anytime!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sizing -->
+            <div class="faq-item" data-category="sizing">
+                <div class="faq-question">
+                    <span class="faq-question-text">How do I find my ring size?</span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p><strong>3 easy ways to find your ring size:</strong></p>
+                        <p><strong>1. Use a ring you already own:</strong></p>
+                        <p>Measure the inside diameter in mm and use our <a href="#size-chart">size chart</a>.</p>
+                        
+                        <p><strong>2. Measure your finger:</strong></p>
+                        <ul>
+                            <li>Wrap a string around your finger</li>
+                            <li>Mark where it overlaps</li>
+                            <li>Measure the length in mm</li>
+                            <li>Divide by 3.14 to get diameter</li>
+                        </ul>
+                        
+                        <p><strong>3. Free ring sizer:</strong></p>
+                        <p>Request a free ring sizer to be mailed to your home!</p>
+                        
+                        <a href="{% url 'dashboard:contact' %}" class="faq-cta">
+                            <i class="fas fa-ruler"></i> Request Free Ring Sizer
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Custom Orders -->
+            <div class="faq-item" data-category="custom">
+                <div class="faq-question">
+                    <span class="faq-question-text">Can I order custom jewelry designs?</span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p><strong>Yes! We specialize in custom designs.</strong></p>
+                        
+                        <p><strong>Custom design process:</strong></p>
+                        <ol>
+                            <li><strong>Consultation:</strong> Share your vision (photos, sketches, inspiration)</li>
+                            <li><strong>Design:</strong> Our designers create 3D renderings for approval</li>
+                            <li><strong>Approval:</strong> Review and request changes (unlimited revisions)</li>
+                            <li><strong>Production:</strong> Crafted by master jewelers (2-4 weeks)</li>
+                            <li><strong>Delivery:</strong> Insured shipping to your door</li>
+                        </ol>
+                        
+                        <p><strong>Minimum order:</strong> $1,000 for custom pieces</p>
+                        <p><strong>Timeline:</strong> 2-4 weeks from design approval</p>
+                        
+                        <a href="{% url 'dashboard:contact' %}" class="faq-cta">
+                            <i class="fas fa-gem"></i> Start Custom Design
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Authenticity -->
+            <div class="faq-item" data-category="gold-types">
+                <div class="faq-question">
+                    <span class="faq-question-text">How do I verify the authenticity of my gold?</span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p><strong>All our jewelry comes with:</strong></p>
+                        <ul>
+                            <li><strong>Hallmark stamp:</strong> Indicates karat purity (24K, 22K, 18K, etc.)</li>
+                            <li><strong>Certificate of Authenticity:</strong> Signed by master jeweler</li>
+                            <li><strong>Lab certificate:</strong> For pieces with diamonds/gemstones</li>
+                            <li><strong>Appraisal value:</strong> For insurance purposes</li>
+                        </ul>
+                        
+                        <p><strong>Independent verification:</strong></p>
+                        <p>Take your piece to any certified appraiser for gold purity testing. We're confident in our quality!</p>
+                        
+                        <p><strong>Lifetime guarantee:</strong> If any piece fails authenticity test, full refund guaranteed.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Payment -->
+            <div class="faq-item" data-category="shipping">
+                <div class="faq-question">
+                    <span class="faq-question-text">What payment methods do you accept?</span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <p><strong>We accept all major payment methods:</strong></p>
+                        <ul>
+                            <li>Credit/Debit Cards (Visa, Mastercard, Amex)</li>
+                            <li>PayPal</li>
+                            <li>Bank Transfer</li>
+                            <li>Installment plans (0% interest - orders over $2,000)</li>
+                            <li>Cash on Delivery (local orders only)</li>
+                            <li>Gold exchange program (trade old gold for new)</li>
+                        </ul>
+                        
+                        <p><strong>Secure checkout:</strong> All payments are encrypted and PCI-compliant.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Still Have Questions -->
+        <div class="faq-contact">
+            <h3 class="faq-contact-title">Still Have Questions?</h3>
+            <p class="faq-contact-text">Our jewelry experts are here to help you 24/7</p>
+            
+            <div class="faq-contact-methods">
+                <a href="tel:+1234567890" class="faq-contact-method">
+                    <i class="fas fa-phone faq-contact-icon"></i>
+                    <span class="faq-contact-label">Call Us</span>
+                    <span style="font-size: 0.85rem; color: #666;">+123-456-7890</span>
+                </a>
+                
+                <a href="https://wa.me/1234567890" target="_blank" class="faq-contact-method">
+                    <i class="fab fa-whatsapp faq-contact-icon"></i>
+                    <span class="faq-contact-label">WhatsApp</span>
+                    <span style="font-size: 0.85rem; color: #666;">Chat Now</span>
+                </a>
+                
+                <a href="{% url 'dashboard:contact' %}" class="faq-contact-method">
+                    <i class="fas fa-envelope faq-contact-icon"></i>
+                    <span class="faq-contact-label">Email Us</span>
+                    <span style="font-size: 0.85rem; color: #666;">24h response</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

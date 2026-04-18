@@ -1,0 +1,93 @@
+<!-- Signup Popup (Exit-intent & Timed) -->
+<div class="signup-popup-overlay">
+    <div class="signup-popup">
+        <button class="signup-close" aria-label="Close">×</button>
+        
+        <div class="signup-header">
+            <div class="signup-icon">💎</div>
+            <h2 class="signup-title">Wait! Don't Miss Out</h2>
+            <div class="signup-discount">15% OFF</div>
+            <p style="margin: 10px 0 0; font-size: 0.95rem;">Your First Order</p>
+        </div>
+        
+        <div class="signup-body">
+            <ul class="signup-benefits">
+                <li class="signup-benefit">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Exclusive access to new collections</span>
+                </li>
+                <li class="signup-benefit">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Early bird discounts & flash sales</span>
+                </li>
+                <li class="signup-benefit">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Free shipping on orders over $500</span>
+                </li>
+                <li class="signup-benefit">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Jewelry care tips & styling guides</span>
+                </li>
+            </ul>
+            
+            <form class="signup-form" method="post">
+                {% csrf_token %}
+                <input 
+                    type="text" 
+                    name="name" 
+                    class="signup-input" 
+                    placeholder="Your Name"
+                    required
+                >
+                <input 
+                    type="email" 
+                    name="email" 
+                    class="signup-input" 
+                    placeholder="Your Email Address"
+                    required
+                >
+                <button type="submit" class="signup-submit">
+                    Get My 15% Off
+                </button>
+            </form>
+            
+            <div class="signup-proof">
+                <div class="signup-avatars">
+                    <img src="https://i.pravatar.cc/60?img=1" alt="Customer" class="signup-avatar">
+                    <img src="https://i.pravatar.cc/60?img=2" alt="Customer" class="signup-avatar">
+                    <img src="https://i.pravatar.cc/60?img=3" alt="Customer" class="signup-avatar">
+                </div>
+                <span>
+                    <i class="fas fa-users"></i> Join 50,000+ happy customers
+                </span>
+            </div>
+            
+            <p class="signup-privacy">
+                🔒 We respect your privacy. Unsubscribe anytime.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide-in Banner (Alternative) -->
+<div class="signup-banner">
+    <div class="signup-banner-content">
+        <div class="signup-banner-text">
+            <div class="signup-banner-title">💌 Get 15% Off Your First Order</div>
+            <div class="signup-banner-subtitle">Join our VIP list for exclusive deals</div>
+        </div>
+        <form class="signup-banner-form" method="post">
+            {% csrf_token %}
+            <input 
+                type="email" 
+                class="signup-banner-input" 
+                placeholder="Enter your email"
+                required
+            >
+            <button type="submit" class="signup-banner-submit">
+                Join Now
+            </button>
+        </form>
+        <button class="signup-banner-close" aria-label="Close">×</button>
+    </div>
+</div>

@@ -1,0 +1,208 @@
+<!-- Enhanced Footer with Instagram Feed & Certifications -->
+<footer class="footer-enhanced">
+    <div class="footer-main">
+        <!-- Column 1: About & Instagram -->
+        <div class="footer-column">
+            <h4><i class="fas fa-gem"></i> {{ COMPANY_NAME|default:"Amira Jewelers" }}</h4>
+            <p style="color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 20px;">
+                Your trusted destination for premium gold jewelry. Quality, authenticity, and elegance in every piece since 1995.
+            </p>
+            
+            <!-- Instagram Feed -->
+            <h4 style="margin-top: 30px;"><i class="fab fa-instagram"></i> Follow Us</h4>
+            <div class="instagram-feed">
+                <a href="https://instagram.com/amirajewelers" target="_blank" class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=200" alt="Instagram Post 1">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram instagram-icon"></i>
+                    </div>
+                </a>
+                <a href="https://instagram.com/amirajewelers" target="_blank" class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=200" alt="Instagram Post 2">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram instagram-icon"></i>
+                    </div>
+                </a>
+                <a href="https://instagram.com/amirajewelers" target="_blank" class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=200" alt="Instagram Post 3">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram instagram-icon"></i>
+                    </div>
+                </a>
+                <a href="https://instagram.com/amirajewelers" target="_blank" class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=200" alt="Instagram Post 4">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram instagram-icon"></i>
+                    </div>
+                </a>
+                <a href="https://instagram.com/amirajewelers" target="_blank" class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=200" alt="Instagram Post 5">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram instagram-icon"></i>
+                    </div>
+                </a>
+                <a href="https://instagram.com/amirajewelers" target="_blank" class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=200" alt="Instagram Post 6">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram instagram-icon"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Column 2: Quick Links -->
+        <div class="footer-column">
+            <h4><i class="fas fa-link"></i> Quick Links</h4>
+            <ul class="footer-links">
+                <li><a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="{% url 'store:product_list' %}"><i class="fas fa-shopping-bag"></i> Shop All</a></li>
+                <li><a href="{% url 'store:product_list' %}?collection=wedding"><i class="fas fa-ring"></i> Wedding Collection</a></li>
+                <li><a href="{% url 'store:product_list' %}?sale=true"><i class="fas fa-tag"></i> Sale</a></li>
+                <li><a href="{% url 'dashboard:about' %}"><i class="fas fa-info-circle"></i> About Us</a></li>
+                <li><a href="{% url 'reviews:list' %}"><i class="fas fa-star"></i> Reviews</a></li>
+                <li><a href="{% url 'dashboard:stores' %}"><i class="fas fa-store"></i> Store Locations</a></li>
+                <li><a href="{% url 'dashboard:partners' %}"><i class="fas fa-handshake"></i> Partners</a></li>
+            </ul>
+        </div>
+        
+        <!-- Column 3: Customer Service -->
+        <div class="footer-column">
+            <h4><i class="fas fa-headset"></i> Customer Service</h4>
+            <ul class="footer-links">
+                <li><a href="{% url 'dashboard:contact' %}"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                <li><a href="{% url 'dashboard:faq' %}"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                <li><a href="#"><i class="fas fa-undo"></i> Returns & Exchanges</a></li>
+                <li><a href="#"><i class="fas fa-shipping-fast"></i> Shipping Info</a></li>
+                <li><a href="#"><i class="fas fa-ruler"></i> Size Guide</a></li>
+                <li><a href="#"><i class="fas fa-certificate"></i> Authenticity</a></li>
+                <li><a href="{% url 'dashboard:terms' %}"><i class="fas fa-file-contract"></i> Terms & Conditions</a></li>
+                <li><a href="{% url 'dashboard:privacy' %}"><i class="fas fa-lock"></i> Privacy Policy</a></li>
+            </ul>
+            
+            <!-- Certifications -->
+            <h4 style="margin-top: 30px;"><i class="fas fa-shield-alt"></i> Certified By</h4>
+            <div class="footer-certifications">
+                <div class="certification-badge" title="ISO Certified">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <div class="certification-badge" title="Secure Payments">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="certification-badge" title="100% Authentic">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="certification-badge" title="Trusted Seller">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Column 4: Newsletter & Contact -->
+        <div class="footer-column">
+            <h4><i class="fas fa-envelope-open-text"></i> Newsletter</h4>
+            <p style="color: rgba(255,255,255,0.7); margin-bottom: 15px;">
+                Subscribe for exclusive deals, new arrivals, and jewelry care tips.
+            </p>
+            
+            <form class="newsletter-form" method="post" action="{% url 'store:newsletter_signup' %}">
+                {% csrf_token %}
+                <input 
+                    type="email" 
+                    name="email" 
+                    class="newsletter-input" 
+                    placeholder="Your email address"
+                    required
+                >
+                <button type="submit" class="newsletter-btn">
+                    Subscribe
+                </button>
+            </form>
+            
+            <!-- Contact Info -->
+            <div class="footer-contact-info">
+                <div class="footer-contact-item">
+                    <i class="fas fa-phone footer-contact-icon"></i>
+                    <div>
+                        <div class="footer-contact-text">
+                            <strong>Call Us</strong><br>
+                            {{ COMPANY_PHONE|default:"+1 (234) 567-8900" }}<br>
+                            <small>Mon-Sat: 9AM - 6PM</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-contact-item">
+                    <i class="fas fa-envelope footer-contact-icon"></i>
+                    <div>
+                        <div class="footer-contact-text">
+                            <strong>Email Us</strong><br>
+                            {{ COMPANY_EMAIL|default:"info@amirajewelers.com" }}<br>
+                            <small>24h response time</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-contact-item">
+                    <i class="fas fa-map-marker-alt footer-contact-icon"></i>
+                    <div>
+                        <div class="footer-contact-text">
+                            <strong>Visit Us</strong><br>
+                            {{ COMPANY_ADDRESS|default:"Dubai Gold Souk, UAE" }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Social Media -->
+            <div class="footer-social">
+                <a href="https://facebook.com/amirajewelers" target="_blank" class="footer-social-link" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://instagram.com/amirajewelers" target="_blank" class="footer-social-link" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://tiktok.com/@amirajewelers" target="_blank" class="footer-social-link" aria-label="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://twitter.com/amirajewelers" target="_blank" class="footer-social-link" aria-label="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://wa.me/1234567890" target="_blank" class="footer-social-link" aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+            
+            <!-- Payment Methods -->
+            <h4 style="margin-top: 30px;"><i class="fas fa-credit-card"></i> We Accept</h4>
+            <div class="payment-methods">
+                <div class="payment-icon" title="Visa">
+                    <i class="fab fa-cc-visa"></i>
+                </div>
+                <div class="payment-icon" title="Mastercard">
+                    <i class="fab fa-cc-mastercard"></i>
+                </div>
+                <div class="payment-icon" title="PayPal">
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+                <div class="payment-icon" title="American Express">
+                    <i class="fab fa-cc-amex"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+        <div class="footer-bottom-content">
+            <div class="footer-copyright">
+                &copy; {% now "Y" %} {{ COMPANY_NAME|default:"Amira Jewelers" }}. All rights reserved.
+            </div>
+            <div class="footer-bottom-links">
+                <a href="{% url 'dashboard:terms' %}">Terms</a>
+                <a href="{% url 'dashboard:privacy' %}">Privacy</a>
+                <a href="#">Sitemap</a>
+                <a href="#">Accessibility</a>
+            </div>
+        </div>
+    </div>
+</footer>

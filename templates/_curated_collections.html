@@ -1,0 +1,125 @@
+<!-- Curated Collections Section -->
+<section class="collections-section">
+    <div class="collections-header">
+        <h2 class="collections-title">Shop by Collection</h2>
+        <p class="collections-subtitle">
+            Carefully curated collections for every occasion and style
+        </p>
+    </div>
+    
+    <div class="collections-grid">
+        <!-- Wedding Collection (Featured) -->
+        <a href="{% url 'store:product_list' %}?collection=wedding" class="collection-card featured collection-wedding">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800" 
+                 alt="Wedding Collection" 
+                 class="collection-image">
+            <span class="collection-badge">TRENDING</span>
+            <div class="collection-overlay">
+                <div class="collection-icon">💍</div>
+                <h3 class="collection-name">Wedding Collection</h3>
+                <p class="collection-description">
+                    Elegant bridal jewelry to make your special day unforgettable
+                </p>
+                <p class="collection-count">{{ wedding_count|default:127 }} Products</p>
+                <span class="collection-btn">
+                    Browse Collection <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+        </a>
+        
+        <!-- Luxury Collection -->
+        <a href="{% url 'store:product_list' %}?collection=luxury" class="collection-card collection-luxury">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600" 
+                 alt="Luxury Collection" 
+                 class="collection-image">
+            <span class="collection-badge">PREMIUM</span>
+            <div class="collection-overlay">
+                <div class="collection-icon">👑</div>
+                <h3 class="collection-name">Luxury Collection</h3>
+                <p class="collection-description">
+                    Exclusive high-end pieces for the discerning collector
+                </p>
+                <p class="collection-count">{{ luxury_count|default:89 }} Products</p>
+                <span class="collection-btn">
+                    Browse Collection <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+        </a>
+        
+        <!-- Affordable Collection -->
+        <a href="{% url 'store:product_list' %}?collection=affordable" class="collection-card collection-affordable">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600" 
+                 alt="Affordable Collection" 
+                 class="collection-image">
+            <span class="collection-badge">BEST VALUE</span>
+            <div class="collection-overlay">
+                <div class="collection-icon">💰</div>
+                <h3 class="collection-name">Affordable Collection</h3>
+                <p class="collection-description">
+                    Quality gold jewelry that fits your budget
+                </p>
+                <p class="collection-count">{{ affordable_count|default:245 }} Products</p>
+                <span class="collection-btn">
+                    Browse Collection <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+        </a>
+        
+        <!-- New Arrivals -->
+        <a href="{% url 'store:product_list' %}?collection=new" class="collection-card collection-new">
+            <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=600" 
+                 alt="New Arrivals" 
+                 class="collection-image">
+            <span class="collection-badge">NEW</span>
+            <div class="collection-overlay">
+                <div class="collection-icon">✨</div>
+                <h3 class="collection-name">New Arrivals</h3>
+                <p class="collection-description">
+                    Latest designs just added to our collection
+                </p>
+                <p class="collection-count">{{ new_count|default:52 }} Products</p>
+                <span class="collection-btn">
+                    Browse Collection <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+        </a>
+        
+        <!-- On Sale -->
+        <a href="{% url 'store:product_list' %}?sale=true" class="collection-card collection-sale">
+            <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600" 
+                 alt="Sale Collection" 
+                 class="collection-image">
+            <span class="collection-badge">50% OFF</span>
+            <div class="collection-overlay">
+                <div class="collection-icon">🔥</div>
+                <h3 class="collection-name">On Sale</h3>
+                <p class="collection-description">
+                    Limited time offers you don't want to miss
+                </p>
+                <p class="collection-count">{{ sale_count|default:73 }} Products</p>
+                <span class="collection-btn">
+                    Browse Collection <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+        </a>
+        
+        <!-- Limited Edition -->
+        <a href="{% url 'store:product_list' %}?collection=limited" class="collection-card collection-limited">
+            <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600" 
+                 alt="Limited Edition" 
+                 class="collection-image">
+            <span class="collection-badge">LIMITED</span>
+            <div class="collection-overlay">
+                <div class="collection-icon">💎</div>
+                <h3 class="collection-name">Limited Edition</h3>
+                <p class="collection-description">
+                    Rare pieces in limited quantities
+                </p>
+                <p class="collection-count">{{ limited_count|default:18 }} Products</p>
+                <span class="collection-btn">
+                    Browse Collection <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+        </a>
+    </div>
+</section>
