@@ -68,10 +68,41 @@ def home(request):
     if not showcase_slots:
         showcase_slots = _video_meta
     
+    # Get sample collection images (one product image per collection)
+    collection_images = {}
+    try:
+        # Get random products with gallery images for each collection theme
+        from django.db.models import Q
+        collection_images['wedding'] = Product.objects.filter(
+            Q(name__icontains='bridal') | Q(name__icontains='wedding') | Q(category__name='Sets'),
+            gallery_images__isnull=False
+        ).distinct().first()
+        collection_images['luxury'] = Product.objects.filter(
+            Q(weight_grams__gte=20) | Q(price__gte=2000),
+            gallery_images__isnull=False
+        ).distinct().first()
+        collection_images['affordable'] = Product.objects.filter(
+            price__lte=1000,
+            gallery_images__isnull=False
+        ).distinct().first()
+        collection_images['new'] = Product.objects.filter(
+            gallery_images__isnull=False
+        ).distinct().order_by('-created_at').first()
+        collection_images['sale'] = Product.objects.filter(
+            gallery_images__isnull=False
+        ).distinct().order_by('?').first()
+        collection_images['limited'] = Product.objects.filter(
+            Q(karat='24k') | Q(weight_grams__gte=30),
+            gallery_images__isnull=False
+        ).distinct().first()
+    except Exception:
+        pass
+    
     context = {
         'featured_products': featured_products,
         'categories': categories,
         'category_showcase': category_showcase,  # Categories with sample products
+        'collection_images': collection_images,  # Images for collections
         'reviews': reviews,  # For "What Our Customers Say" section
         'total_reviews': total_reviews,
         'rotating_reviews': rotating_reviews,  # For top carousel

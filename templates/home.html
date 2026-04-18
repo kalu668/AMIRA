@@ -29,8 +29,10 @@
                 <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden; transition: all 0.3s ease;">
                     <a href="{% url 'store:product_detail' product.slug %}" style="text-decoration: none; color: inherit;">
                         <div class="position-relative" style="overflow: hidden;">
-                            {% if product.image %}
-                                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover; transition: transform 0.5s ease;" onload="this.style.opacity=1" onerror="this.onerror=null; this.src='{% static "images/hero-gold-jewelry.jpg" %}';">
+                            {% if product.gallery_images.first %}
+                                <img src="{{ product.gallery_images.first.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover; transition: transform 0.5s ease;" onload="this.style.opacity=1" loading="lazy">
+                            {% elif product.image %}
+                                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover; transition: transform 0.5s ease;" onload="this.style.opacity=1" loading="lazy">
                             {% else %}
                                 <img src="{% static 'images/hero-gold-jewelry.jpg' %}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;">
                             {% endif %}
