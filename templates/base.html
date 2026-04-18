@@ -458,8 +458,11 @@
         <button class="close-btn" onclick="closeReviewPopup()">&times;</button>
         <div class="d-flex align-items-center mb-2">
             <img src="" alt="" class="rounded-circle me-2" width="40" height="40" id="popupCustomerImage">
-            <div>
-                <strong id="popupCustomerName"></strong>
+            <div class="flex-grow-1">
+                <div class="d-flex align-items-center">
+                    <strong id="popupCustomerName"></strong>
+                    <span id="popupCountryFlag" class="ms-2" style="font-size: 1.2rem;"></span>
+                </div>
                 <small class="text-muted d-block" id="popupCustomerLocation"></small>
             </div>
         </div>
@@ -503,6 +506,40 @@
             document.getElementById('popupCustomerName').textContent = review.customer_name;
             document.getElementById('popupCustomerLocation').textContent = review.customer_location || '';
             
+            // Set country flag based on location
+            const flagElement = document.getElementById('popupCountryFlag');
+            const location = review.customer_location || '';
+            const flagMap = {
+                'Canada': '🇨🇦', 'Toronto': '🇨🇦',
+                'UK': '🇬🇧', 'London': '🇬🇧',
+                'Spain': '🇪🇸', 'Barcelona': '🇪🇸', 'Madrid': '🇪🇸',
+                'Jordan': '🇯🇴', 'Amman': '🇯🇴',
+                'Qatar': '🇶🇦', 'Doha': '🇶🇦',
+                'Morocco': '🇲🇦', 'Casablanca': '🇲🇦',
+                'Lebanon': '🇱🇧', 'Beirut': '🇱🇧',
+                'Kuwait': '🇰🇼', 'Kuwait City': '🇰🇼',
+                'UAE': '🇦🇪', 'Dubai': '🇦🇪', 'Abu Dhabi': '🇦🇪',
+                'Egypt': '🇪🇬', 'Cairo': '🇪🇬',
+                'Singapore': '🇸🇬',
+                'Saudi Arabia': '🇸🇦', 'Riyadh': '🇸🇦',
+                'India': '🇮🇳', 'Mumbai': '🇮🇳',
+                'USA': '🇺🇸', 'United States': '🇺🇸',
+                'France': '🇫🇷', 'Paris': '🇫🇷',
+                'Germany': '🇩🇪', 'Berlin': '🇩🇪',
+                'Italy': '🇮🇹', 'Rome': '🇮🇹',
+                'Japan': '🇯🇵', 'Tokyo': '🇯🇵',
+                'Australia': '🇦🇺', 'Sydney': '🇦🇺',
+            };
+            
+            let flag = '🌍';
+            for (const [key, emoji] of Object.entries(flagMap)) {
+                if (location.includes(key)) {
+                    flag = emoji;
+                    break;
+                }
+            }
+            flagElement.textContent = flag;
+            
             // Set customer image
             const customerImg = document.getElementById('popupCustomerImage');
             if (review.customer_image) {
@@ -526,11 +563,12 @@
             const popup = document.getElementById('reviewPopup');
             popup.classList.add('show');
             
+            // Reduced display time: 3 seconds visible, 8 seconds between popups
             setTimeout(() => {
                 popup.classList.remove('show');
                 currentReviewIndex = (currentReviewIndex + 1) % reviews.length;
-                setTimeout(showNextReview, 10000);
-            }, 5000);
+                setTimeout(showNextReview, 8000); // Next popup in 8 seconds
+            }, 3000); // Show for 3 seconds (reduced from 5)
         }
         
         function closeReviewPopup() {
