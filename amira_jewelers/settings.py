@@ -75,7 +75,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'amina_jewelers.urls'
+ROOT_URLCONF = 'amira_jewelers.urls'
 
 TEMPLATES = [
     {
@@ -89,14 +89,14 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'django.template.context_processors.media',
-                'amina_jewelers.context_processors.site_settings',
-                'amina_jewelers.context_processors.tawk_settings',
+                'amira_jewelers.context_processors.site_settings',
+                'amira_jewelers.context_processors.tawk_settings',
             ],
         },
     },
 ]
 
-WSGI_APPLICATION = 'amina_jewelers.wsgi.application'
+WSGI_APPLICATION = 'amira_jewelers.wsgi.application'
 
 # Database
 if os.getenv('DATABASE_URL'):
