@@ -5,6 +5,11 @@ from .models import (
 )
 
 
+# Register custom bulk upload URL
+from .bulk_upload import register_bulk_upload_urls
+register_bulk_upload_urls()
+
+
 class ProductImageInline(admin.TabularInline):
     """Inline admin for product gallery images"""
     model = ProductImage

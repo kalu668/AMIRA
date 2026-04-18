@@ -1,0 +1,147 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Bulk Image Upload{% endblock %}
+
+{% block extrastyle %}
+<style>
+    .drag-drop-area {
+        border: 3px dashed #D4AF37;
+        border-radius: 15px;
+        padding: 60px 30px;
+        text-align: center;
+        background: #fafafa;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        margin: 20px 0;
+    }
+    
+    .drag-drop-area.dragover {
+        background: #fff3cd;
+        border-color: #B8860B;
+        transform: scale(1.02);
+    }
+    
+    .drag-drop-area i {
+        font-size: 4rem;
+        color: #D4AF37;
+        margin-bottom: 20px;
+    }
+    
+    .preview-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+        margin: 20px 0;
+    }
+    
+    .preview-item {
+        position: relative;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        overflow: hidden;
+        aspect-ratio: 1 / 1;
+    }
+    
+    .preview-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1>Bulk Image Upload</h1>
+
+<div class="module">
+    <form method="post" enctype="multipart/form-data" id="bulkUploadForm">
+        {% csrf_token %}
+        
+        <fieldset class="module aligned">
+            <h2>Upload Options</h2>
+            
+            <div class="form-row">
+                <div>
+                    <label>Associate with Product:</label>
+                    <select name="product" class="form-control">
+                        <option value="">-- Select Product --</option>
+                        {% for product in products %}
+                        <option value="{{ product.id }}">{{ product.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div>
+                    <label>
+                        <input type="checkbox" name="auto_create" value="1">
+                        Auto-create products from filenames
+                    </label>
+                </div>
+            </div>
+        </fieldset>
+        
+        <fieldset class="module">
+            <h2>Select Images</h2>
+            
+            <div class="drag-drop-area" id="dragDropArea">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Drag & Drop Images Here</h3>
+                <p>or click to select files</p>
+                <input type="file" name="images" id="fileInput" multiple accept="image/*" style="display: none;">
+            </div>
+            
+            <div class="preview-grid" id="previewGrid"></div>
+        </fieldset>
+        
+        <div class="submit-row">
+            <input type="submit" value="Upload Images" class="default" id="submitBtn" disabled>
+        </div>
+    </form>
+</div>
+
+<script>
+const dragDropArea = document.getElementById('dragDropArea');
+const fileInput = document.getElementById('fileInput');
+const previewGrid = document.getElementById('previewGrid');
+const submitBtn = document.getElementById('submitBtn');
+
+dragDropArea.addEventListener('click', () => fileInput.click());
+
+['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+    dragDropArea.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+    });
+});
+
+dragDropArea.addEventListener('drop', (e) => {
+    const files = e.dataTransfer.files;
+    handleFiles(files);
+});
+
+fileInput.addEventListener('change', (e) => {
+    handleFiles(e.target.files);
+});
+
+function handleFiles(files) {
+    const fileArray = Array.from(files).filter(f => f.type.startsWith('image/'));
+    
+    previewGrid.innerHTML = '';
+    fileArray.slice(0, 100).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const div = document.createElement('div');
+            div.className = 'preview-item';
+            div.innerHTML = `<img src="${e.target.result}" alt="${file.name}">`;
+            previewGrid.appendChild(div);
+        };
+        reader.readAsDataURL(file);
+    });
+    
+    submitBtn.disabled = fileArray.length === 0;
+}
+</script>
+{% endblock %}
