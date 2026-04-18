@@ -62,24 +62,49 @@
         
         /* Navbar */
         .navbar {
-            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-            padding: 15px 0;
-            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
+            padding: 12px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
         }
         
         .navbar-brand {
             font-family: 'Playfair Display', serif;
             font-weight: 700;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             color: var(--gold) !important;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 12px;
         }
         
         .navbar-brand img {
-            height: 50px;
+            height: 45px;
+            width: 45px;
             object-fit: contain;
+            background: transparent;
+            border-radius: 50%;
+            padding: 2px;
+            border: 2px solid var(--gold);
+        }
+        
+        .navbar-brand .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        
+        .navbar-brand .brand-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .navbar-brand .brand-tagline {
+            font-size: 0.65rem;
+            color: rgba(212, 175, 55, 0.8);
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
         
         .nav-link {
@@ -333,16 +358,17 @@
         
         /* Gold Price Ticker */
         .gold-ticker {
-            background: linear-gradient(90deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
-            padding: 12px 0;
-            border-bottom: 3px solid #D4AF37;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0f0f0f 100%);
+            padding: 10px 0;
+            border-bottom: 2px solid #D4AF37;
             overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
         }
         
         .ticker-content {
             display: flex;
-            animation: scroll-left 30s linear infinite;
-            gap: 60px;
+            animation: scroll-left 40s linear infinite;
+            gap: 50px;
         }
         
         .ticker-content:hover {
@@ -352,35 +378,41 @@
         .ticker-item {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             white-space: nowrap;
             color: #fff;
-            font-weight: 600;
+            font-weight: 500;
             min-width: max-content;
+            font-size: 0.95rem;
         }
         
         .ticker-item i {
             color: #D4AF37;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
         }
         
         .ticker-karat {
             color: #D4AF37;
             font-weight: 700;
-            font-size: 1.1rem;
-        }
-        
-        .ticker-price {
-            color: #fff;
             font-size: 1rem;
         }
         
+        .ticker-price {
+            color: #e0e0e0;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
         .ticker-price.up {
-            color: #28a745;
+            color: #4caf50;
         }
         
         .ticker-price.down {
-            color: #dc3545;
+            color: #f44336;
+        }
+        
+        .ticker-price.neutral {
+            color: #ff9800;
         }
         
         @keyframes scroll-left {
@@ -422,7 +454,7 @@
                 <div class="ticker-item">
                     <i class="fas fa-medal"></i>
                     <span class="ticker-karat">21K Gold</span>
-                    <span class="ticker-price">AED 245/g</span>
+                    <span class="ticker-price neutral">AED 245/g</span>
                 </div>
                 <div class="ticker-item">
                     <i class="fas fa-cube"></i>
@@ -434,8 +466,86 @@
                     <span class="ticker-karat">Silver</span>
                     <span class="ticker-price up">AED 3.45/g ↑</span>
                 </div>
+                <div class="ticker-item">
+                    <i class="fas fa-gem"></i>
+                    <span class="ticker-karat">Platinum</span>
+                    <span class="ticker-price up">AED 127/g ↑</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-circle"></i>
+                    <span class="ticker-karat">Palladium</span>
+                    <span class="ticker-price down">AED 112/g ↓</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-oil-can"></i>
+                    <span class="ticker-karat">Crude Oil</span>
+                    <span class="ticker-price up">$82.5/bbl ↑</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-fire"></i>
+                    <span class="ticker-karat">Nat Gas</span>
+                    <span class="ticker-price neutral">$2.8/mmbtu</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span class="ticker-karat">USD/AED</span>
+                    <span class="ticker-price neutral">3.673</span>
+                </div>
                 
                 <!-- Duplicate for continuous scroll -->
+                <div class="ticker-item">
+                    <i class="fas fa-crown"></i>
+                    <span class="ticker-karat">24K Gold</span>
+                    <span class="ticker-price up">AED 279/g ↑</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-ring"></i>
+                    <span class="ticker-karat">22K Gold</span>
+                    <span class="ticker-price up">AED 256/g ↑</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-medal"></i>
+                    <span class="ticker-karat">21K Gold</span>
+                    <span class="ticker-price neutral">AED 245/g</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-cube"></i>
+                    <span class="ticker-karat">18K Gold</span>
+                    <span class="ticker-price down">AED 209/g ↓</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-coins"></i>
+                    <span class="ticker-karat">Silver</span>
+                    <span class="ticker-price up">AED 3.45/g ↑</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-gem"></i>
+                    <span class="ticker-karat">Platinum</span>
+                    <span class="ticker-price up">AED 127/g ↑</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-circle"></i>
+                    <span class="ticker-karat">Palladium</span>
+                    <span class="ticker-price down">AED 112/g ↓</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-oil-can"></i>
+                    <span class="ticker-karat">Crude Oil</span>
+                    <span class="ticker-price up">$82.5/bbl ↑</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-fire"></i>
+                    <span class="ticker-karat">Nat Gas</span>
+                    <span class="ticker-price neutral">$2.8/mmbtu</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span class="ticker-karat">USD/AED</span>
+                    <span class="ticker-price neutral">3.673</span>
+                </div>
+            </div>
+        </div>
+    </div>
                 <div class="ticker-item">
                     <i class="fas fa-crown"></i>
                     <span class="ticker-karat">24K Gold</span>
@@ -469,8 +579,11 @@
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
             <a class="navbar-brand" href="{% url 'home' %}">
-                <img src="{% static 'images/amira_logo.jpg' %}" alt="{{ COMPANY_NAME }}" style="height: 50px; object-fit: contain;">
-                <span style="display: inline-block; margin-left: 10px; font-size: 1.3rem;">{{ COMPANY_NAME }}</span>
+                <img src="{% static 'images/amira_logo.jpg' %}" alt="{{ COMPANY_NAME }}">
+                <div class="brand-text">
+                    <span class="brand-name">{{ COMPANY_NAME }}</span>
+                    <span class="brand-tagline">Premium Gold Jewelry</span>
+                </div>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>

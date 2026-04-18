@@ -130,7 +130,7 @@ def get_random_media(request):
     # Get random videos
     all_videos = list(StoreVideo.objects.filter(
         is_active=True
-    ).values('id', 'title', 'description', 'video_file'))
+    ).values('id', 'title', 'description', 'video_url'))
     
     # Shuffle and take 10
     random.shuffle(all_videos)

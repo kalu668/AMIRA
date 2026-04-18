@@ -57,6 +57,8 @@ def home(request):
         {'n': 8,  'title': 'Craftsmanship',           'desc': 'Watch our artisans create perfect gold jewelry'},
         {'n': 9,  'title': 'Gold Details',            'desc': 'Close-up views of intricate gold work'},
         {'n': 10, 'title': 'Special Occasions',       'desc': 'Perfect jewelry for weddings and celebrations'},
+        {'n': 11, 'title': 'Traditional Designs',     'desc': 'Classic Arabic & Middle Eastern gold jewelry heritage'},
+        {'n': 12, 'title': "Men's Gold Collection",   'desc': 'Bold and sophisticated gold pieces designed for men'},
     ]
     import os as _os
     _videos_dir = _os.path.join(django_settings.MEDIA_ROOT, 'videos')
