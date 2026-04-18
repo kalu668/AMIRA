@@ -199,9 +199,141 @@
             border-radius: 10px;
             border: none;
         }
+        
+        /* Gold Price Ticker */
+        .gold-ticker {
+            background: linear-gradient(90deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            padding: 12px 0;
+            border-bottom: 3px solid #D4AF37;
+            overflow: hidden;
+        }
+        
+        .ticker-content {
+            display: flex;
+            animation: scroll-left 30s linear infinite;
+            gap: 60px;
+        }
+        
+        .ticker-content:hover {
+            animation-play-state: paused;
+        }
+        
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+            color: #fff;
+            font-weight: 600;
+            min-width: max-content;
+        }
+        
+        .ticker-item i {
+            color: #D4AF37;
+            font-size: 1.2rem;
+        }
+        
+        .ticker-karat {
+            color: #D4AF37;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .ticker-price {
+            color: #fff;
+            font-size: 1rem;
+        }
+        
+        .ticker-price.up {
+            color: #28a745;
+        }
+        
+        .ticker-price.down {
+            color: #dc3545;
+        }
+        
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+        
+        .ticker-item::after {
+            content: '•';
+            margin-left: 60px;
+            color: #D4AF37;
+            font-size: 1.5rem;
+        }
+        
+        .ticker-item:last-child::after {
+            content: '';
+        }
     </style>
 </head>
 <body>
+    <!-- Gold Price Ticker -->
+    <div class="gold-ticker">
+        <div class="container-fluid">
+            <div class="ticker-content">
+                <div class="ticker-item">
+                    <i class="fas fa-crown"></i>
+                    <span class="ticker-karat">24K Gold</span>
+                    <span class="ticker-price up">AED 279/g ↑</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-ring"></i>
+                    <span class="ticker-karat">22K Gold</span>
+                    <span class="ticker-price up">AED 256/g ↑</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-medal"></i>
+                    <span class="ticker-karat">21K Gold</span>
+                    <span class="ticker-price">AED 245/g</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-cube"></i>
+                    <span class="ticker-karat">18K Gold</span>
+                    <span class="ticker-price down">AED 209/g ↓</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-coins"></i>
+                    <span class="ticker-karat">Silver</span>
+                    <span class="ticker-price up">AED 3.45/g ↑</span>
+                </div>
+                
+                <!-- Duplicate for continuous scroll -->
+                <div class="ticker-item">
+                    <i class="fas fa-crown"></i>
+                    <span class="ticker-karat">24K Gold</span>
+                    <span class="ticker-price up">AED 279/g ↑</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-ring"></i>
+                    <span class="ticker-karat">22K Gold</span>
+                    <span class="ticker-price up">AED 256/g ↑</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-medal"></i>
+                    <span class="ticker-karat">21K Gold</span>
+                    <span class="ticker-price">AED 245/g</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-cube"></i>
+                    <span class="ticker-karat">18K Gold</span>
+                    <span class="ticker-price down">AED 209/g ↓</span>
+                </div>
+                <div class="ticker-item">
+                    <i class="fas fa-coins"></i>
+                    <span class="ticker-karat">Silver</span>
+                    <span class="ticker-price up">AED 3.45/g ↑</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
