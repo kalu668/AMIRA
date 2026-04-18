@@ -1,0 +1,347 @@
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from django.http import JsonResponse
+from django.core.paginator import Paginator
+from django.db import transaction
+from .models import Category, Product, Wishlist, ProductInquiry, Cart, CartItem, Order, OrderItem
+
+
+def product_list(request):
+    """List all products with filtering - PROTECTED: Login required"""
+    # Redirect unauthenticated users to signup with context
+    if not request.user.is_authenticated:
+        messages.warning(request, 'Please create an account or login to browse our collection.')
+        return redirect('accounts:signup')
+    
+    products = Product.objects.filter(is_active=True).select_related('category')
+    categories = Category.objects.filter(is_active=True)
+    
+    # Filtering
+    category_slug = request.GET.get('category')
+    karat = request.GET.get('karat')
+    sort = request.GET.get('sort', '-created_at')
+    search = request.GET.get('search', '')
+    
+    if category_slug:
+        products = products.filter(category__slug=category_slug)
+    if karat:
+        products = products.filter(karat=karat)
+    if search:
+        products = products.filter(name__icontains=search)
+    
+    # Sorting
+    valid_sorts = ['price', '-price', 'name', '-created_at', 'weight_grams']
+    if sort in valid_sorts:
+        products = products.order_by(sort)
+    
+    # Pagination
+    paginator = Paginator(products, 12)
+    page = request.GET.get('page', 1)
+    products = paginator.get_page(page)
+    
+    context = {
+        'products': products,
+        'categories': categories,
+        'current_category': category_slug,
+        'current_karat': karat,
+        'current_sort': sort,
+        'search_query': search,
+    }
+    return render(request, 'store/product_list.html', context)
+
+
+def category_detail(request, slug):
+    """Products in a specific category - PROTECTED"""
+    if not request.user.is_authenticated:
+        messages.warning(request, 'Please create an account or login to browse our collection.')
+        return redirect('accounts:signup')
+    
+    category = get_object_or_404(Category, slug=slug, is_active=True)
+    products = Product.objects.filter(category=category, is_active=True)
+    
+    # Pagination
+    paginator = Paginator(products, 12)
+    page = request.GET.get('page', 1)
+    products = paginator.get_page(page)
+    
+    context = {
+        'category': category,
+        'products': products,
+    }
+    return render(request, 'store/category_detail.html', context)
+
+
+def product_detail(request, slug):
+    """Single product detail page - PROTECTED"""
+    if not request.user.is_authenticated:
+        messages.warning(request, 'Please create an account or login to view product details.')
+        return redirect('accounts:signup')
+    
+    product = get_object_or_404(Product, slug=slug, is_active=True)
+    
+    # Increment views
+    product.views += 1
+    product.save(update_fields=['views'])
+    
+    # Related products
+    related_products = Product.objects.filter(
+        category=product.category,
+        is_active=True
+    ).exclude(id=product.id)[:4]
+    
+    # Check if in wishlist
+    in_wishlist = False
+    if request.user.is_authenticated:
+        in_wishlist = Wishlist.objects.filter(user=request.user, product=product).exists()
+    
+    context = {
+        'product': product,
+        'related_products': related_products,
+        'in_wishlist': in_wishlist,
+    }
+    return render(request, 'store/product_detail.html', context)
+
+
+@login_required
+def wishlist_view(request):
+    """View user's wishlist"""
+    wishlist_items = Wishlist.objects.filter(user=request.user).select_related('product')
+    return render(request, 'store/wishlist.html', {'wishlist_items': wishlist_items})
+
+
+@login_required
+def add_to_wishlist(request, product_id):
+    """Add product to wishlist"""
+    product = get_object_or_404(Product, id=product_id, is_active=True)
+    wishlist, created = Wishlist.objects.get_or_create(user=request.user, product=product)
+    
+    if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+        return JsonResponse({'success': True, 'created': created})
+    
+    if created:
+        messages.success(request, f'{product.name} added to wishlist!')
+    else:
+        messages.info(request, f'{product.name} is already in your wishlist.')
+    
+    return redirect('store:product_detail', slug=product.slug)
+
+
+@login_required
+def remove_from_wishlist(request, product_id):
+    """Remove product from wishlist"""
+    product = get_object_or_404(Product, id=product_id)
+    Wishlist.objects.filter(user=request.user, product=product).delete()
+    
+    if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+        return JsonResponse({'success': True})
+    
+    messages.success(request, f'{product.name} removed from wishlist.')
+    return redirect('store:wishlist')
+
+
+def product_inquiry(request, product_id):
+    """Submit inquiry about a product"""
+    product = get_object_or_404(Product, id=product_id, is_active=True)
+    
+    if request.method == 'POST':
+        name = request.POST.get('name', '').strip()
+        email = request.POST.get('email', '').strip()
+        phone = request.POST.get('phone', '').strip()
+        message = request.POST.get('message', '').strip()
+        
+        if not all([name, email, phone, message]):
+            messages.error(request, 'Please fill in all fields.')
+            return redirect('store:product_detail', slug=product.slug)
+        
+        inquiry = ProductInquiry.objects.create(
+            product=product,
+            user=request.user if request.user.is_authenticated else None,
+            name=name,
+            email=email,
+            phone=phone,
+            message=message
+        )
+        
+        messages.success(request, 'Your inquiry has been submitted! We will contact you soon.')
+        return redirect('store:product_detail', slug=product.slug)
+    
+    return redirect('store:product_detail', slug=product.slug)
+
+
+def get_or_create_cart(user):
+    """Helper to get or create user cart"""
+    cart, created = Cart.objects.get_or_create(user=user)
+    return cart
+
+
+@login_required
+def cart_view(request):
+    """View shopping cart"""
+    cart = get_or_create_cart(request.user)
+    return render(request, 'store/cart.html', {'cart': cart})
+
+
+@login_required
+def add_to_cart(request, product_id):
+    """Add product to cart"""
+    product = get_object_or_404(Product, id=product_id, is_active=True)
+    cart = get_or_create_cart(request.user)
+    
+    cart_item, created = CartItem.objects.get_or_create(
+        cart=cart,
+        product=product,
+        defaults={'quantity': 1}
+    )
+    
+    if not created:
+        cart_item.quantity += 1
+        cart_item.save()
+    
+    if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+        return JsonResponse({
+            'success': True,
+            'cart_count': cart.total_items,
+            'message': f'{product.name} added to cart!'
+        })
+    
+    messages.success(request, f'{product.name} added to cart!')
+    return redirect('store:product_detail', slug=product.slug)
+
+
+@login_required
+def update_cart_item(request, item_id):
+    """Update cart item quantity"""
+    cart_item = get_object_or_404(CartItem, id=item_id, cart__user=request.user)
+    
+    if request.method == 'POST':
+        action = request.POST.get('action')
+        
+        if action == 'increase':
+            cart_item.quantity += 1
+            cart_item.save()
+        elif action == 'decrease':
+            if cart_item.quantity > 1:
+                cart_item.quantity -= 1
+                cart_item.save()
+            else:
+                cart_item.delete()
+                messages.success(request, 'Item removed from cart.')
+                return redirect('store:cart')
+        elif action == 'remove':
+            cart_item.delete()
+            messages.success(request, 'Item removed from cart.')
+            return redirect('store:cart')
+    
+    return redirect('store:cart')
+
+
+@login_required
+def remove_from_cart(request, item_id):
+    """Remove item from cart"""
+    cart_item = get_object_or_404(CartItem, id=item_id, cart__user=request.user)
+    product_name = cart_item.product.name
+    cart_item.delete()
+    
+    if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+        cart = get_or_create_cart(request.user)
+        return JsonResponse({
+            'success': True,
+            'cart_count': cart.total_items,
+            'cart_total': float(cart.total_price)
+        })
+    
+    messages.success(request, f'{product_name} removed from cart.')
+    return redirect('store:cart')
+
+
+@login_required
+def checkout(request):
+    """Checkout page"""
+    cart = get_or_create_cart(request.user)
+    
+    if cart.total_items == 0:
+        messages.warning(request, 'Your cart is empty.')
+        return redirect('store:cart')
+    
+    user = request.user
+    
+    if request.method == 'POST':
+        # Get form data
+        shipping_name = request.POST.get('shipping_name', '').strip()
+        shipping_phone = request.POST.get('shipping_phone', '').strip()
+        shipping_email = request.POST.get('shipping_email', '').strip()
+        shipping_address = request.POST.get('shipping_address', '').strip()
+        shipping_city = request.POST.get('shipping_city', '').strip()
+        shipping_country = request.POST.get('shipping_country', '').strip()
+        payment_method = request.POST.get('payment_method', 'cod')
+        notes = request.POST.get('notes', '').strip()
+        
+        # Validation
+        if not all([shipping_name, shipping_phone, shipping_email, shipping_address, shipping_city, shipping_country]):
+            messages.error(request, 'Please fill in all required fields.')
+            return render(request, 'store/checkout.html', {'cart': cart})
+        
+        with transaction.atomic():
+            # Create order
+            order = Order.objects.create(
+                user=user,
+                shipping_name=shipping_name,
+                shipping_phone=shipping_phone,
+                shipping_email=shipping_email,
+                shipping_address=shipping_address,
+                shipping_city=shipping_city,
+                shipping_country=shipping_country,
+                payment_method=payment_method,
+                notes=notes,
+                subtotal=cart.total_price,
+                shipping_cost=0,
+                total=cart.total_price
+            )
+            
+            # Create order items
+            for cart_item in cart.items.all():
+                OrderItem.objects.create(
+                    order=order,
+                    product=cart_item.product,
+                    product_name=cart_item.product.name,
+                    product_karat=cart_item.product.karat,
+                    product_weight=cart_item.product.weight_grams,
+                    price=cart_item.product.current_price,
+                    quantity=cart_item.quantity
+                )
+            
+            # Clear cart
+            cart.items.all().delete()
+        
+        messages.success(request, f'Order {order.order_number} placed successfully!')
+        return redirect('store:order_detail', order_id=order.id)
+    
+    context = {
+        'cart': cart,
+        'user': user,
+    }
+    return render(request, 'store/checkout.html', context)
+
+
+@login_required
+def order_history(request):
+    """View order history"""
+    orders = Order.objects.filter(user=request.user).order_by('-created_at')
+    return render(request, 'store/order_history.html', {'orders': orders})
+
+
+@login_required
+def order_detail(request, order_id):
+    """View order details"""
+    order = get_object_or_404(Order, id=order_id, user=request.user)
+    return render(request, 'store/order_detail.html', {'order': order})
+
+
+def cart_count(request):
+    """API to get cart count (for navbar)"""
+    if request.user.is_authenticated:
+        cart = get_or_create_cart(request.user)
+        return JsonResponse({'count': cart.total_items})
+    return JsonResponse({'count': 0})
+

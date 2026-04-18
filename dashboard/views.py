@@ -1,0 +1,81 @@
+from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+from store.models import Product, Category, Order
+from reviews.models import Review
+
+
+def home(request):
+    """Landing page"""
+    featured_products = Product.objects.filter(is_active=True, is_featured=True)[:8]
+    categories = Category.objects.filter(is_active=True)[:6]
+    reviews = Review.objects.filter(is_approved=True, show_on_homepage=True)[:6]
+    
+    # Get videos
+    from dashboard.models import LandingPageVideo, StoreVideo
+    landing_videos = LandingPageVideo.objects.filter(is_active=True).order_by('order')
+    featured_store_videos = StoreVideo.objects.filter(is_active=True, featured=True).order_by('order')
+    
+    context = {
+        'featured_products': featured_products,
+        'categories': categories,
+        'reviews': reviews,
+        'landing_videos': landing_videos,
+        'featured_store_videos': featured_store_videos,
+    }
+    return render(request, 'home.html', context)
+
+
+@login_required
+def dashboard(request):
+    """User dashboard with cart and wishlist integration"""
+    from store.models import Cart, Wishlist
+    
+    user = request.user
+    
+    # Get cart
+    cart, _ = Cart.objects.get_or_create(user=user)
+    
+    # Get wishlist items
+    wishlist_items = Wishlist.objects.filter(user=user).select_related('product')
+    wishlist_count = wishlist_items.count()
+    
+    # Get inquiries and orders
+    inquiries = user.productinquiry_set.all().order_by('-created_at')[:5]
+    orders = user.orders.all().order_by('-created_at')[:5]
+    order_count = user.orders.count()
+    
+    context = {
+        'cart': cart,
+        'wishlist_items': wishlist_items,
+        'wishlist_count': wishlist_count,
+        'inquiries': inquiries,
+        'orders': orders,
+        'order_count': order_count,
+    }
+    return render(request, 'dashboard/dashboard.html', context)
+
+
+def about(request):
+    """About us page"""
+    return render(request, 'dashboard/about.html')
+
+
+def contact(request):
+    """Contact page"""
+    return render(request, 'dashboard/contact.html')
+
+
+def faq(request):
+    """FAQ page"""
+    return render(request, 'dashboard/faq.html')
+
+
+def terms(request):
+    """Terms of service"""
+    return render(request, 'dashboard/terms.html')
+
+
+def privacy(request):
+    """Privacy policy"""
+    return render(request, 'dashboard/privacy.html')
+

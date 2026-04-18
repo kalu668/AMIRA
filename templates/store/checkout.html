@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Checkout - {{ COMPANY_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4"><i class="fas fa-lock me-2" style="color: var(--gold);"></i>Checkout</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-lg-8 mb-4">
+                <!-- Shipping Information -->
+                <div class="card border-0 shadow-sm mb-4" style="border-radius: 15px;">
+                    <div class="card-body p-4">
+                        <h5 class="mb-4"><i class="fas fa-truck me-2"></i>Shipping Information</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                                <input type="text" name="shipping_name" class="form-control" 
+                                       value="{{ user.full_name }}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phone Number <span class="text-danger">*</span></label>
+                                <input type="tel" name="shipping_phone" class="form-control" 
+                                       value="{{ user.phone }}" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Email <span class="text-danger">*</span></label>
+                                <input type="email" name="shipping_email" class="form-control" 
+                                       value="{{ user.email }}" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Shipping Address <span class="text-danger">*</span></label>
+                                <textarea name="shipping_address" class="form-control" rows="3" 
+                                          required>{{ user.address }}</textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">City <span class="text-danger">*</span></label>
+                                <input type="text" name="shipping_city" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Country <span class="text-danger">*</span></label>
+                                <input type="text" name="shipping_country" class="form-control" 
+                                       value="{{ user.country }}" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Payment Method -->
+                <div class="card border-0 shadow-sm mb-4" style="border-radius: 15px; background: linear-gradient(135deg, #f0f8ff 0%, #e6f7ff 100%);">
+                    <div class="card-body p-4">
+                        <h5 class="mb-4"><i class="fab fa-bitcoin me-2" style="color: #F7931A;"></i>Payment Method - Cryptocurrency Only</h5>
+                        <div class="alert alert-info" role="alert">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>How it works:</strong> Click "Complete Order" below, and our team will contact you via live chat to provide payment instructions and wallet details.
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="radio" name="payment_method" 
+                                   value="crypto" id="crypto" checked disabled>
+                            <label class="form-check-label" for="crypto">
+                                <i class="fab fa-bitcoin me-2" style="color: #F7931A;"></i><strong>Cryptocurrency Payment</strong>
+                                <small class="text-muted d-block">Bitcoin, Ethereum, or other crypto - Get wallet details via Tawk.to chat</small>
+                                <small class="text-success d-block mt-2"><i class="fas fa-check me-1"></i>50% Discount Already Applied to Your Order!</small>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Payment Plan Options -->
+                <div class="card border-0 shadow-sm mb-4" style="border-radius: 15px;">
+                    <div class="card-body p-4">
+                        <h5 class="mb-4"><i class="fas fa-calendar-alt me-2"></i>Payment Plan</h5>
+                        
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="radio" name="payment_plan" 
+                                   value="full" id="full_payment" checked onchange="updateOrderSummary()">
+                            <label class="form-check-label" for="full_payment">
+                                <strong>Full Payment Now (Recommended)</strong>
+                                <small class="text-muted d-block">Pay 100% upfront and we ship immediately</small>
+                                <small class="text-success d-block">✓ Fastest delivery</small>
+                            </label>
+                        </div>
+                        
+                        <hr>
+                        
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="payment_plan" 
+                                   value="deposit" id="deposit_payment" onchange="updateOrderSummary()">
+                            <label class="form-check-label" for="deposit_payment">
+                                <strong>50% Deposit - 50% After 1 Week</strong>
+                                <small class="text-muted d-block">
+                                    <i class="fas fa-info-circle me-1"></i>Pay 50% now in crypto, remaining 50% due within 7 days
+                                </small>
+                                <small class="text-warning d-block">⏰ We hold your order while awaiting final payment</small>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Order Notes -->
+                <div class="card border-0 shadow-sm" style="border-radius: 15px;">
+                    <div class="card-body p-4">
+                        <h5 class="mb-4"><i class="fas fa-sticky-note me-2"></i>Order Notes (Optional)</h5>
+                        <textarea name="notes" class="form-control" rows="3" 
+                                  placeholder="Special instructions for your order..."></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <!-- Order Summary -->
+                <div class="card border-0 shadow-sm" style="border-radius: 15px; position: sticky; top: 100px;">
+                    <div class="card-body p-4">
+                        <h5 class="mb-4">Order Summary</h5>
+                        
+                        <div class="order-items mb-4">
+                            {% for item in cart.items.all %}
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" 
+                                     class="rounded" style="width: 50px; height: 50px; object-fit: cover;">
+                                <div class="ms-3 flex-grow-1">
+                                    <small class="fw-bold d-block">{{ item.product.name|truncatechars:20 }}</small>
+                                    <small class="text-muted">Qty: {{ item.quantity }}</small>
+                                </div>
+                                <small class="fw-bold">${{ item.subtotal|intcomma }}</small>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        
+                        <hr>
+                        
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal</span>
+                            <span>${{ cart.total_price|intcomma }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Shipping</span>
+                            <span class="text-success">Free</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-4">
+                            <strong>Total</strong>
+                            <strong style="color: var(--gold); font-size: 1.5rem;">${{ cart.total_price|intcomma }}</strong>
+                        </div>
+                        
+                        <!-- Payment Plan Summary -->
+                        <div id="paymentSummary" class="alert alert-info mb-3" role="alert">
+                            <div id="paymentDetails">
+                                <strong>Full Payment Due:</strong><br>
+                                <div style="font-size: 1.3rem; color: #D4AF37; font-weight: 700;">
+                                    $<span id="totalAmount">{{ cart.total_price }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-gold w-100 py-3">
+                            <i class="fas fa-check me-2"></i>Place Order
+                        </button>
+                        <a href="{% url 'store:cart' %}" class="btn btn-link w-100 mt-2">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Cart
+                        </a>
+                        
+                        <div class="text-center mt-4">
+                            <small class="text-muted">
+                                <i class="fas fa-lock me-1"></i>Secure checkout
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+         </div>
+    </form>
+</div>
+
+<script>
+    const totalPrice = {{ cart.total_price }};
+    
+    function updateOrderSummary() {
+        const plan = document.querySelector('input[name="payment_plan"]:checked').value;
+        const paymentDetails = document.getElementById('paymentDetails');
+        
+        if (plan === 'deposit') {
+            const deposit = (totalPrice * 0.5).toFixed(2);
+            const remaining = (totalPrice * 0.5).toFixed(2);
+            
+            paymentDetails.innerHTML = `
+                <strong>50% Deposit Payment Plan:</strong><br>
+                <div style="margin: 10px 0;">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Deposit Due Now (50%):</span>
+                        <span style="font-weight: 700; color: #D4AF37;">$${deposit}</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span><small class="text-muted">Final Payment Due (50%):</small></span>
+                        <span><small style="font-weight: 700;">$${remaining}</small></span>
+                    </div>
+                </div>
+                <small class="text-warning"><i class="fas fa-info-circle me-1"></i>Final payment due within 7 days</small>
+            `;
+        } else {
+            paymentDetails.innerHTML = `
+                <strong>Full Payment Due:</strong><br>
+                <div style="font-size: 1.3rem; color: #D4AF37; font-weight: 700;">
+                    $${totalPrice.toFixed(2)}
+                </div>
+            `;
+        }
+    }
+    
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', updateOrderSummary);
+</script>
+{% endblock %}

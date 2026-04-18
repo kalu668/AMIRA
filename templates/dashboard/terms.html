@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Terms of Service - {{ COMPANY_NAME }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h1>Terms of Service</h1>
+    <p class="text-muted">Last updated: {% now "F Y" %}</p>
+    <hr>
+    <h4>1. Acceptance of Terms</h4>
+    <p>By accessing {{ COMPANY_NAME }}, you agree to be bound by these terms of service.</p>
+    <h4>2. Products</h4>
+    <p>All products displayed are subject to availability. Prices may change without notice.</p>
+    <h4>3. Purchases</h4>
+    <p>All purchases are made through direct contact with our support team. We will guide you through the payment process.</p>
+    <h4>4. Contact</h4>
+    <p>For questions about these terms, contact us at {{ COMPANY_EMAIL }}.</p>
+</div>
+{% endblock %}

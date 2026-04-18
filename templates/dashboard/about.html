@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}About Us - {{ COMPANY_NAME }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6 mb-4"><img src="https://via.placeholder.com/600x400?text=Amira+Jewelers" class="img-fluid rounded shadow"></div>
+        <div class="col-lg-6">
+            <h1>About {{ COMPANY_NAME }}</h1>
+            <p class="lead">Your trusted destination for premium gold jewelry.</p>
+            <p>We are passionate about bringing you the finest gold jewelry with exceptional craftsmanship and timeless elegance. Each piece in our collection is carefully selected to ensure the highest quality and authenticity.</p>
+            <p>Our commitment to excellence and customer satisfaction has made us a trusted name in the jewelry industry.</p>
+        </div>
+    </div>
+    <div class="row text-center py-5 bg-light rounded">
+        <div class="col-md-3 mb-3"><h2 style="color: #D4AF37;">500+</h2><p>Happy Customers</p></div>
+        <div class="col-md-3 mb-3"><h2 style="color: #D4AF37;">100%</h2><p>Authentic Gold</p></div>
+        <div class="col-md-3 mb-3"><h2 style="color: #D4AF37;">24/7</h2><p>Customer Support</p></div>
+        <div class="col-md-3 mb-3"><h2 style="color: #D4AF37;">5★</h2><p>Customer Rating</p></div>
+    </div>
+</div>
+{% endblock %}

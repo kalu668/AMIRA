@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Amina Jewelers - Premium Gold Jewelry</title>
+    <meta name="description" content="Discover exquisite gold jewelry at Amina Jewelers. Premium quality rings, necklaces, bracelets, and more.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/static/images/logo.png">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #B8860B;
+            --black: #1a1a1a;
+            --white: #ffffff;
+        }
+        
+        body { 
+            font-family: 'Inter', sans-serif;
+            background-color: #fafafa;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--gold) !important;
+        }
+        
+        .navbar-brand img {
+            height: 45px;
+            margin-right: 10px;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 500;
+            padding: 10px 18px !important;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--gold) !important;
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--black);
+            border: none;
+            font-weight: 600;
+            padding: 10px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+            color: var(--black);
+        }
+        
+        .btn-outline-gold {
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+            font-weight: 600;
+            padding: 8px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-gold:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            color: #fff;
+            padding: 60px 0 30px;
+        }
+        
+        .footer h5 {
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .footer a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer a:hover {
+            color: var(--gold);
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+        
+        /* Review Popup */
+        .review-popup {
+            position: fixed;
+            bottom: 100px;
+            left: 20px;
+            max-width: 320px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            padding: 20px;
+            z-index: 1000;
+            animation: slideIn 0.5s ease;
+            display: none;
+        }
+        
+        .review-popup.show {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .review-popup .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: #999;
+            cursor: pointer;
+        }
+        
+        .review-popup .stars {
+            color: var(--gold);
+        }
+        
+        /* Mobile Navbar */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: #1a1a1a;
+                padding: 20px;
+                margin-top: 15px;
+                border-radius: 10px;
+            }
+        }
+        
+        /* Alert Messages */
+        .alert {
+            border-radius: 10px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="/static/images/logo.png" alt="Amina Jewelers" onerror="this.style.display='none'">
+                Amina Jewelers
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-home me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/store/"><i class="fas fa-gem me-1"></i>Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about/"><i class="fas fa-info-circle me-1"></i>About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reviews/"><i class="fas fa-star me-1"></i>Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contact/"><i class="fas fa-envelope me-1"></i>Contact</a>
+                    </li>
+                    
+                    
+                        <li class="nav-item ms-lg-2">
+                            <a class="nav-link" href="/login/">Login</a>
+                        </li>
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-gold" href="/signup/">Sign Up</a>
+                        </li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    
+
+    <!-- Main Content -->
+    <main>
+        
+<!-- Hero Section -->
+<section class="hero" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); padding: 100px 0;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 text-white mb-5 mb-lg-0">
+                <h1 class="display-4 fw-bold mb-4" style="color: #D4AF37;">Exquisite Gold Jewelry</h1>
+                <p class="lead mb-4">Discover our stunning collection of premium gold pieces. Handcrafted with passion, designed for elegance.</p>
+                <a href="/store/" class="btn btn-gold btn-lg me-3">Shop Now</a>
+                <a href="/contact/" class="btn btn-outline-gold btn-lg">Contact Us</a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="/static/images/hero-gold.png" alt="Gold Jewelry" class="img-fluid" style="max-height: 400px;" onerror="this.src='https://via.placeholder.com/400x400?text=Gold+Jewelry'">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Shop by Category</h2>
+        <div class="row g-4">
+            
+            <div class="col-md-4 col-6">
+                <a href="/store/category/rings/" class="text-decoration-none">
+                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                        
+                        <img src="/media/categories/rings.jpg" class="card-img-top" alt="Rings" style="height: 200px; object-fit: cover;">
+                        
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-dark">Rings</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-4 col-6">
+                <a href="/store/category/necklaces/" class="text-decoration-none">
+                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                        
+                        <img src="/media/categories/necklaces.jpg" class="card-img-top" alt="Necklaces" style="height: 200px; object-fit: cover;">
+                        
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-dark">Necklaces</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-4 col-6">
+                <a href="/store/category/bracelets/" class="text-decoration-none">
+                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                        
+                        <img src="/media/categories/bracelets.jpg" class="card-img-top" alt="Bracelets" style="height: 200px; object-fit: cover;">
+                        
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-dark">Bracelets</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-4 col-6">
+                <a href="/store/category/earrings/" class="text-decoration-none">
+                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                        
+                        <img src="/media/categories/earrings.jpg" class="card-img-top" alt="Earrings" style="height: 200px; object-fit: cover;">
+                        
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-dark">Earrings</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-4 col-6">
+                <a href="/store/category/pendants/" class="text-decoration-none">
+                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                        
+                        <img src="/media/categories/pendants.jpg" class="card-img-top" alt="Pendants" style="height: 200px; object-fit: cover;">
+                        
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-dark">Pendants</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-4 col-6">
+                <a href="/store/category/sets/" class="text-decoration-none">
+                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                        
+                        <img src="/media/categories/sets.jpg" class="card-img-top" alt="Sets" style="height: 200px; object-fit: cover;">
+                        
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-dark">Sets</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Featured Collection</h2>
+        <div class="row g-4">
+            
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                    <a href="/store/product/bridal-set-complete/">
+                        <img src="/media/products/set1.jpg" class="card-img-top" alt="Bridal Set Complete" style="height: 220px; object-fit: cover;">
+                    </a>
+                    
+                    <span class="badge bg-danger position-absolute" style="top: 10px; right: 10px;">-10%</span>
+                    
+                    <div class="card-body">
+                        <h6 class="card-title mb-1">Bridal Set Complete</h6>
+                        <p class="text-muted small mb-2">22k | 80.00g</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                
+                                <span class="text-decoration-line-through text-muted small">$12000.00</span>
+                                <span class="fw-bold" style="color: #D4AF37;">$10800.00</span>
+                                
+                            </div>
+                            <a href="/store/product/bridal-set-complete/" class="btn btn-sm btn-outline-dark">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                    <a href="/store/product/heart-pendant-classic/">
+                        <img src="/media/products/pendant1.jpg" class="card-img-top" alt="Heart Pendant Classic" style="height: 220px; object-fit: cover;">
+                    </a>
+                    
+                    <div class="card-body">
+                        <h6 class="card-title mb-1">Heart Pendant Classic</h6>
+                        <p class="text-muted small mb-2">22k | 6.00g</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                
+                                <span class="fw-bold" style="color: #D4AF37;">$920.00</span>
+                                
+                            </div>
+                            <a href="/store/product/heart-pendant-classic/" class="btn btn-sm btn-outline-dark">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                    <a href="/store/product/classic-hoop-earrings/">
+                        <img src="/media/products/earring1.jpg" class="card-img-top" alt="Classic Hoop Earrings" style="height: 220px; object-fit: cover;">
+                    </a>
+                    
+                    <div class="card-body">
+                        <h6 class="card-title mb-1">Classic Hoop Earrings</h6>
+                        <p class="text-muted small mb-2">22k | 8.00g</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                
+                                <span class="fw-bold" style="color: #D4AF37;">$1200.00</span>
+                                
+                            </div>
+                            <a href="/store/product/classic-hoop-earrings/" class="btn btn-sm btn-outline-dark">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                    <a href="/store/product/tennis-bracelet-classic/">
+                        <img src="/media/products/bracelet1.jpg" class="card-img-top" alt="Tennis Bracelet Classic" style="height: 220px; object-fit: cover;">
+                    </a>
+                    
+                    <div class="card-body">
+                        <h6 class="card-title mb-1">Tennis Bracelet Classic</h6>
+                        <p class="text-muted small mb-2">18k | 12.00g</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                
+                                <span class="fw-bold" style="color: #D4AF37;">$1850.00</span>
+                                
+                            </div>
+                            <a href="/store/product/tennis-bracelet-classic/" class="btn btn-sm btn-outline-dark">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                    <a href="/store/product/herringbone-choker/">
+                        <img src="/media/products/necklace5.jpg" class="card-img-top" alt="Herringbone Choker" style="height: 220px; object-fit: cover;">
+                    </a>
+                    
+                    <div class="card-body">
+                        <h6 class="card-title mb-1">Herringbone Choker</h6>
+                        <p class="text-muted small mb-2">22k | 15.00g</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                
+                                <span class="fw-bold" style="color: #D4AF37;">$2300.00</span>
+                                
+                            </div>
+                            <a href="/store/product/herringbone-choker/" class="btn btn-sm btn-outline-dark">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                    <a href="/store/product/cuban-link-chain-22/">
+                        <img src="/media/products/necklace1.jpg" class="card-img-top" alt="Cuban Link Chain 22&quot;" style="height: 220px; object-fit: cover;">
+                    </a>
+                    
+                    <div class="card-body">
+                        <h6 class="card-title mb-1">Cuban Link Chain 22&quot;</h6>
+                        <p class="text-muted small mb-2">22k | 45.00g</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                
+                                <span class="fw-bold" style="color: #D4AF37;">$6800.00</span>
+                                
+                            </div>
+                            <a href="/store/product/cuban-link-chain-22/" class="btn btn-sm btn-outline-dark">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                    <a href="/store/product/diamond-accent-engagement-ring/">
+                        <img src="/media/products/ring2.jpg" class="card-img-top" alt="Diamond Accent Engagement Ring" style="height: 220px; object-fit: cover;">
+                    </a>
+                    
+                    <span class="badge bg-danger position-absolute" style="top: 10px; right: 10px;">-12%</span>
+                    
+                    <div class="card-body">
+                        <h6 class="card-title mb-1">Diamond Accent Engagement Ring</h6>
+                        <p class="text-muted small mb-2">18k | 4.20g</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                
+                                <span class="text-decoration-line-through text-muted small">$1200.00</span>
+                                <span class="fw-bold" style="color: #D4AF37;">$1050.00</span>
+                                
+                            </div>
+                            <a href="/store/product/diamond-accent-engagement-ring/" class="btn btn-sm btn-outline-dark">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                    <a href="/store/product/classic-gold-band-ring/">
+                        <img src="/media/products/ring1.jpg" class="card-img-top" alt="Classic Gold Band Ring" style="height: 220px; object-fit: cover;">
+                    </a>
+                    
+                    <div class="card-body">
+                        <h6 class="card-title mb-1">Classic Gold Band Ring</h6>
+                        <p class="text-muted small mb-2">22k | 5.50g</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                
+                                <span class="fw-bold" style="color: #D4AF37;">$850.00</span>
+                                
+                            </div>
+                            <a href="/store/product/classic-gold-band-ring/" class="btn btn-sm btn-outline-dark">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="/store/" class="btn btn-gold btn-lg">View All Products</a>
+        </div>
+        
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Why Choose Us</h2>
+        <div class="row g-4">
+            <div class="col-md-3 col-6 text-center">
+                <div class="p-4">
+                    <i class="fas fa-gem fa-3x mb-3" style="color: #D4AF37;"></i>
+                    <h5>Authentic Gold</h5>
+                    <p class="text-muted small">100% certified genuine gold jewelry</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+                <div class="p-4">
+                    <i class="fas fa-shipping-fast fa-3x mb-3" style="color: #D4AF37;"></i>
+                    <h5>Fast Delivery</h5>
+                    <p class="text-muted small">Quick and secure shipping</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+                <div class="p-4">
+                    <i class="fas fa-headset fa-3x mb-3" style="color: #D4AF37;"></i>
+                    <h5>24/7 Support</h5>
+                    <p class="text-muted small">Always here to help you</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+                <div class="p-4">
+                    <i class="fas fa-shield-alt fa-3x mb-3" style="color: #D4AF37;"></i>
+                    <h5>Secure Purchase</h5>
+                    <p class="text-muted small">Safe and trusted transactions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reviews -->
+
+
+<!-- CTA -->
+<section class="py-5" style="background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);">
+    <div class="container text-center">
+        <h2 class="text-white mb-4">Ready to Find Your Perfect Piece?</h2>
+        <p class="text-white mb-4">Browse our collection or chat with us for personalized recommendations</p>
+        <a href="/store/" class="btn btn-light btn-lg me-2">Shop Now</a>
+        <a href="/contact/" class="btn btn-outline-light btn-lg">Contact Us</a>
+    </div>
+</section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5>Amina Jewelers</h5>
+                    <p class="text-white-50">Your trusted destination for premium gold jewelry. Quality, authenticity, and elegance in every piece.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/store/">Shop</a></li>
+                        <li><a href="/about/">About Us</a></li>
+                        <li><a href="/reviews/">Reviews</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5>Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/contact/">Contact</a></li>
+                        <li><a href="/faq/">FAQ</a></li>
+                        <li><a href="/terms/">Terms</a></li>
+                        <li><a href="/privacy/">Privacy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4 mb-4">
+                    <h5>Contact Us</h5>
+                    <p class="text-white-50 mb-2"><i class="fas fa-envelope me-2"></i>info@aminajewelers.com</p>
+                    <p class="text-white-50 mb-2"><i class="fas fa-phone me-2"></i>+1-XXX-XXX-XXXX</p>
+                    <p class="text-white-50"><i class="fas fa-map-marker-alt me-2"></i>Your Business Address</p>
+                </div>
+            </div>
+            <hr class="bg-secondary my-4">
+            <div class="text-center text-white-50">
+                <p class="mb-0">&copy; 2026 Amina Jewelers. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Review Popup -->
+    <div class="review-popup" id="reviewPopup">
+        <button class="close-btn" onclick="closeReviewPopup()">&times;</button>
+        <div class="d-flex align-items-center mb-2">
+            <img src="" alt="" class="rounded-circle me-2" width="40" height="40" id="popupCustomerImage">
+            <div>
+                <strong id="popupCustomerName"></strong>
+                <small class="text-muted d-block" id="popupCustomerLocation"></small>
+            </div>
+        </div>
+        <div class="stars mb-2" id="popupStars"></div>
+        <p class="mb-0 small" id="popupContent"></p>
+    </div>
+
+    <!-- Tawk.to Live Chat Widget -->
+    
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Review Popup Script -->
+    <script>
+        let reviews = [];
+        let currentReviewIndex = 0;
+        
+        async function loadReviews() {
+            try {
+                const response = await fetch('/reviews/popup/');
+                const data = await response.json();
+                reviews = data.reviews;
+                if (reviews.length > 0) {
+                    showNextReview();
+                }
+            } catch (e) {
+                console.log('Could not load reviews');
+            }
+        }
+        
+        function showNextReview() {
+            if (reviews.length === 0) return;
+            
+            const review = reviews[currentReviewIndex];
+            document.getElementById('popupCustomerName').textContent = review.customer_name;
+            document.getElementById('popupCustomerLocation').textContent = review.customer_location || '';
+            document.getElementById('popupContent').textContent = review.content.substring(0, 150) + (review.content.length > 150 ? '...' : '');
+            
+            let stars = '';
+            for (let i = 0; i < 5; i++) {
+                stars += i < review.rating ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
+            }
+            document.getElementById('popupStars').innerHTML = stars;
+            
+            const popup = document.getElementById('reviewPopup');
+            popup.classList.add('show');
+            
+            setTimeout(() => {
+                popup.classList.remove('show');
+                currentReviewIndex = (currentReviewIndex + 1) % reviews.length;
+                setTimeout(showNextReview, 10000);
+            }, 5000);
+        }
+        
+        function closeReviewPopup() {
+            document.getElementById('reviewPopup').classList.remove('show');
+        }
+        
+        // Load reviews after page load
+        setTimeout(loadReviews, 3000);
+    </script>
+    
+    <!-- Cart Count Script -->
+    
+    
+    
+</body>
+</html>
+

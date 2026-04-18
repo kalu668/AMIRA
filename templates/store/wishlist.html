@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}My Wishlist - {{ COMPANY_NAME }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4">My Wishlist</h2>
+    <div class="row g-4">
+        {% for item in wishlist_items %}
+        <div class="col-md-3 col-6">
+            <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                <a href="{% url 'store:product_detail' item.product.slug %}"><img src="{{ item.product.image.url }}" class="card-img-top" style="height: 200px; object-fit: cover;"></a>
+                <div class="card-body">
+                    <h6>{{ item.product.name|truncatechars:25 }}</h6>
+                    <span class="fw-bold" style="color: #D4AF37;">${{ item.product.current_price }}</span>
+                    <div class="mt-2">
+                        <a href="{% url 'store:remove_from_wishlist' item.product.id %}" class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></a>
+                        <a href="{% url 'store:product_detail' item.product.slug %}" class="btn btn-sm btn-gold">View</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <i class="fas fa-heart fa-4x text-muted mb-3"></i>
+            <h5>Your wishlist is empty</h5>
+            <a href="{% url 'store:product_list' %}" class="btn btn-gold mt-3">Browse Products</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}FAQ - {{ COMPANY_NAME }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-5">Frequently Asked Questions</h1>
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item border-0 mb-3 shadow-sm" style="border-radius: 10px;">
+                    <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">How do I purchase gold jewelry?</button></h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">Browse our collection, select the piece you love, and click "Contact to Purchase". Our team will reach out to assist you with the purchase process.</div></div>
+                </div>
+                <div class="accordion-item border-0 mb-3 shadow-sm" style="border-radius: 10px;">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Is the gold authentic?</button></h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes! All our gold jewelry is 100% authentic and comes with certification. We offer 22K, 24K, and 18K gold options.</div></div>
+                </div>
+                <div class="accordion-item border-0 mb-3 shadow-sm" style="border-radius: 10px;">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Do you offer shipping?</button></h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes, we offer secure shipping. Contact our support team for shipping details and rates to your location.</div></div>
+                </div>
+                <div class="accordion-item border-0 mb-3 shadow-sm" style="border-radius: 10px;">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">How can I contact support?</button></h2>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Use the live chat button on our website for instant support, or email us at {{ COMPANY_EMAIL }}.</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

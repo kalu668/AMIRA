@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Shopping Cart - {{ COMPANY_NAME }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    @media (max-width: 768px) {
+        .cart-container {
+            padding: 12px !important;
+        }
+        
+        .cart-item {
+            padding: 12px !important;
+            margin-bottom: 8px;
+            background: #f8f8f8;
+            border-radius: 8px;
+        }
+        
+        .sticky-checkout {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 2px solid #D4AF37;
+            padding: 12px;
+            box-shadow: 0 -3px 15px rgba(0,0,0,0.15);
+            z-index: 100;
+        }
+        
+        .main-content {
+            padding-bottom: 130px;
+        }
+    }
+    
+    @media (min-width: 769px) {
+        .main-content {
+            padding-bottom: 0;
+        }
+        
+        .sticky-checkout {
+            display: none !important;
+        }
+    }
+    
+    .btn-quantity {
+        width: 36px;
+        height: 36px;
+        padding: 4px !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid cart-container">
+    <div class="main-content">
+        <h2 class="mb-4" style="margin-top: 20px;"><i class="fas fa-shopping-cart me-2" style="color: var(--gold);"></i>Shopping Cart</h2>
+        
+        {% if cart.items.all %}
+        <div class="row gy-3">
+            <div class="col-lg-8 col-12">
+                <div class="card border-0 shadow-sm" style="border-radius: 12px;">
+                    <div class="card-body p-0">
+                        {% for item in cart.items.all %}
+                        <div class="cart-item d-flex gap-3">
+                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" 
+                                 class="rounded" style="width: 90px; height: 90px; object-fit: cover; flex-shrink: 0;">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">{{ item.product.name }}</h6>
+                                <small class="text-muted d-block mb-2">{{ item.product.karat }} • {{ item.product.weight_grams }}g</small>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <form action="{% url 'store:update_cart_item' item.id %}" method="post" class="d-inline">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="decrease">
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary btn-quantity">
+                                                <i class="fas fa-minus" style="font-size: 0.75rem;"></i>
+                                            </button>
+                                        </form>
+                                        <span class="fw-bold" style="min-width: 32px; text-align: center;">{{ item.quantity }}</span>
+                                        <form action="{% url 'store:update_cart_item' item.id %}" method="post" class="d-inline">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="increase">
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary btn-quantity">
+                                                <i class="fas fa-plus" style="font-size: 0.75rem;"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                    <div class="text-end">
+                                        <div style="color: var(--gold); font-weight: 700; font-size: 1.05rem;">${{ item.subtotal|intcomma }}</div>
+                                        <form action="{% url 'store:update_cart_item' item.id %}" method="post" class="d-inline">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="remove">
+                                            <button type="submit" class="btn btn-sm btn-link text-danger p-0">Remove</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order Summary -->
+            <div class="col-lg-4 col-12">
+                <div class="card border-0 shadow-sm" style="border-radius: 12px; position: sticky; top: 100px;">
+                    <div class="card-body p-4">
+                        <h5 class="mb-4">Order Summary</h5>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Items ({{ cart.total_items }})</span>
+                            <span>${{ cart.total_price|intcomma }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Shipping</span>
+                            <span class="text-success">Calculated at checkout</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-4" style="padding-top: 12px; border-top: 1px solid #e0e0e0;">
+                            <strong>Total</strong>
+                            <strong style="color: var(--gold); font-size: 1.3rem;">${{ cart.total_price|intcomma }}</strong>
+                        </div>
+                        <a href="{% url 'store:checkout' %}" class="btn btn-gold w-100 py-3 fw-600 d-none d-lg-block">
+                            <i class="fas fa-lock me-2"></i>Proceed to Checkout
+                        </a>
+                        <a href="{% url 'store:product_list' %}" class="btn btn-outline-secondary w-100 mt-3">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sticky Checkout Button (Mobile Only) -->
+        <div class="sticky-checkout d-lg-none">
+            <a href="{% url 'store:checkout' %}" class="btn btn-gold w-100 py-2" style="font-weight: 600; font-size: 1rem;">
+                <i class="fas fa-lock me-2"></i>Checkout • ${{ cart.total_price|intcomma }}
+            </a>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-shopping-cart fa-4x mb-4 text-muted"></i>
+            <h4>Your cart is empty</h4>
+            <p class="text-muted mb-4">Looks like you haven't added any items yet.</p>
+            <a href="{% url 'store:product_list' %}" class="btn btn-gold">
+                <i class="fas fa-gem me-2"></i>Browse Products
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
