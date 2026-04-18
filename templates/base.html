@@ -22,6 +22,14 @@
     
     <!-- Main Stylesheet (Mobile-First) -->
     <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'css/hero-section.css' %}">
+    <link rel="stylesheet" href="{% static 'css/curated-collections.css' %}">
+    <link rel="stylesheet" href="{% static 'css/signup-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'css/faq-section.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer-enhanced.css' %}">
+    <link rel="stylesheet" href="{% static 'css/reviews-carousel.css' %}">
+    <link rel="stylesheet" href="{% static 'css/live-activity.css' %}">
+    <link rel="stylesheet" href="{% static 'css/whatsapp-float.css' %}">
     
     <!-- PWA Manifest -->
     <link rel="manifest" href="{% static 'manifest.json' %}">
@@ -499,6 +507,9 @@
     
     <!-- Signup Popup -->
     {% include '_signup_popup.html' %}
+    
+    <!-- WhatsApp Floating Button -->
+    {% include '_whatsapp_button.html' %}
 
     <!-- Review Popup -->
     <div class="review-popup" id="reviewPopup">

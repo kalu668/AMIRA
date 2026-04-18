@@ -9,7 +9,15 @@ def home(request):
     featured_products = Product.objects.filter(is_active=True, is_featured=True)[:8]
     categories = Category.objects.filter(is_active=True)[:6]
     
-    # Get rotating reviews (top 5 with photos)
+    # Get reviews for "What Our Customers Say" section (top 6 with highest ratings)
+    reviews = Review.objects.filter(
+        is_approved=True,
+        rating__gte=4  # 4+ stars only
+    ).select_related('product').order_by('-rating', '-created_at')[:6]
+    
+    total_reviews = Review.objects.filter(is_approved=True).count()
+    
+    # Get rotating reviews (top 5 with photos for carousel)
     rotating_reviews = Review.objects.filter(
         is_approved=True, 
         show_on_homepage=True
@@ -26,7 +34,9 @@ def home(request):
     context = {
         'featured_products': featured_products,
         'categories': categories,
-        'rotating_reviews': rotating_reviews,
+        'reviews': reviews,  # For "What Our Customers Say" section
+        'total_reviews': total_reviews,
+        'rotating_reviews': rotating_reviews,  # For top carousel
         'landing_videos': landing_videos,
         'featured_store_videos': featured_store_videos,
     }
