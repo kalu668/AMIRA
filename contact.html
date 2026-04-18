@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Amira Store. Get in touch for enquiries, custom orders, or customer support.">
+  <meta name="theme-color" content="#c9a84c">
+  <title>Contact Us – Amira Store</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="contact">
+
+  <!-- Promo banner -->
+  <div class="promo-banner" role="banner">
+    ✨ Free shipping on orders over $500 &nbsp;·&nbsp; Use code
+    <a href="cart.html">AMIRA10</a> for 10% off your first order
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Amira Store – Home">
+        <span class="logo-name">Amira</span>
+        <span class="logo-tagline">Gold &amp; Jewellery</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="index.html"    class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Shop</a>
+        <a href="contact.html"  class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="View cart">
+          🛒
+          <span class="cart-badge" aria-live="polite" style="display:none">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Hero -->
+    <div class="page-hero" aria-labelledby="contact-heading">
+      <h1 id="contact-heading">Contact Us</h1>
+      <p>We'd love to hear from you. Custom orders welcome.</p>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">Contact</span>
+      </nav>
+    </div>
+
+    <!-- Contact layout -->
+    <section class="contact-page container" aria-label="Contact information and form">
+      <div class="contact-layout">
+        <!-- Info side -->
+        <div class="contact-info">
+          <h2>Get in Touch</h2>
+          <p>
+            Whether you have a question about a product, want to place a custom order,
+            or simply want to know more about Amira Store — we're here to help.
+            We typically respond within 24 hours.
+          </p>
+
+          <div class="contact-detail">
+            <span class="contact-detail-icon" aria-hidden="true">📍</span>
+            <div class="contact-detail-text">
+              <strong>Address</strong>
+              123 Jewellery Lane, Gold District<br>
+              Dubai, UAE 00000
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <span class="contact-detail-icon" aria-hidden="true">📞</span>
+            <div class="contact-detail-text">
+              <strong>Phone</strong>
+              <a href="tel:+97100000000">+971 00 000 0000</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <span class="contact-detail-icon" aria-hidden="true">✉️</span>
+            <div class="contact-detail-text">
+              <strong>Email</strong>
+              <a href="mailto:hello@amirastore.com">hello@amirastore.com</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <span class="contact-detail-icon" aria-hidden="true">🕐</span>
+            <div class="contact-detail-text">
+              <strong>Business Hours</strong>
+              Sunday–Thursday: 9 AM – 6 PM (GST)<br>
+              Friday–Saturday: Closed
+            </div>
+          </div>
+
+          <div style="margin-top:2rem">
+            <h3 style="font-family:var(--font-serif);color:var(--gold-dark);margin-bottom:.8rem">Custom Orders</h3>
+            <p style="color:var(--gray-600);font-size:.9rem;line-height:1.7">
+              Looking for a bespoke piece? We craft custom jewellery to your exact
+              specifications. Describe your vision in the form and our master jewellers
+              will reach out with a personalised quote.
+            </p>
+          </div>
+        </div>
+
+        <!-- Form side -->
+        <div class="contact-form-card">
+          <h3>Send Us a Message</h3>
+          <form id="contact-form" novalidate aria-label="Contact form">
+            <div class="form-group">
+              <label class="form-label" for="contact-name">
+                Full Name <span class="required" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="contact-name"
+                class="form-control"
+                placeholder="Your full name"
+                autocomplete="name"
+                required
+                aria-required="true"
+                aria-describedby="name-error"
+              >
+              <span class="form-error" id="name-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-email">
+                Email Address <span class="required" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="email"
+                id="contact-email"
+                class="form-control"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+                aria-required="true"
+                aria-describedby="email-error"
+              >
+              <span class="form-error" id="email-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-subject">
+                Subject <span class="required" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="contact-subject"
+                class="form-control"
+                placeholder="How can we help?"
+                required
+                aria-required="true"
+                aria-describedby="subject-error"
+              >
+              <span class="form-error" id="subject-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-message">
+                Message <span class="required" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="contact-message"
+                class="form-control"
+                placeholder="Tell us about your enquiry or custom order idea…"
+                rows="5"
+                required
+                aria-required="true"
+                aria-describedby="message-error"
+              ></textarea>
+              <span class="form-error" id="message-error" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;padding:.8rem">
+              Send Message ✉️
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter" aria-labelledby="newsletter-heading">
+      <div class="container">
+        <h2 id="newsletter-heading">Join the Amira Circle</h2>
+        <p>Subscribe for exclusive offers and jewellery inspiration.</p>
+        <form class="newsletter-form" novalidate aria-label="Newsletter signup">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input
+            type="email"
+            id="newsletter-email"
+            class="newsletter-input"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            required
+          >
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="Amira Store">
+            <span class="logo-name">Amira</span>
+            <span class="logo-tagline">Gold &amp; Jewellery</span>
+          </a>
+          <p class="footer-desc">
+            Handcrafted gold and jewellery for every occasion.
+          </p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="#" class="social-link" aria-label="Follow us on Instagram">📸</a>
+            <a href="#" class="social-link" aria-label="Follow us on Facebook">📘</a>
+            <a href="#" class="social-link" aria-label="Follow us on Pinterest">📌</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-heading">Shop</h3>
+          <ul class="footer-links">
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="products.html">Rings</a></li>
+            <li><a href="products.html">Necklaces</a></li>
+            <li><a href="products.html">Bangles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Help</h3>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#">Shipping &amp; Returns</a></li>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Company</h3>
+          <ul class="footer-links">
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year"></span> Amira Store. All rights reserved.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

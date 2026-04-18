@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse Amira Store's full collection of gold rings, necklaces, bangles, earrings and bracelets.">
+  <meta name="theme-color" content="#c9a84c">
+  <title>Shop All Products – Amira Store</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="products">
+
+  <!-- Promo banner -->
+  <div class="promo-banner" role="banner">
+    ✨ Free shipping on orders over $500 &nbsp;·&nbsp; Use code
+    <a href="cart.html">AMIRA10</a> for 10% off your first order
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Amira Store – Home">
+        <span class="logo-name">Amira</span>
+        <span class="logo-tagline">Gold &amp; Jewellery</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="index.html"    class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Shop</a>
+        <a href="contact.html"  class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="View cart">
+          🛒
+          <span class="cart-badge" aria-live="polite" style="display:none">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Hero -->
+    <div class="page-hero" aria-labelledby="shop-heading">
+      <h1 id="shop-heading">Our Collection</h1>
+      <p>Handcrafted gold and gemstone jewellery for every occasion.</p>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">Shop</span>
+      </nav>
+    </div>
+
+    <!-- Category filter strip -->
+    <section class="categories" aria-label="Filter by category">
+      <div class="container">
+        <div class="category-grid" role="list">
+          <button class="category-card active" data-category-filter="all" role="listitem" aria-pressed="true">
+            <span class="category-icon" aria-hidden="true">🏆</span>
+            <span class="category-label">All</span>
+          </button>
+          <button class="category-card" data-category-filter="rings" role="listitem" aria-pressed="false">
+            <span class="category-icon" aria-hidden="true">💍</span>
+            <span class="category-label">Rings</span>
+          </button>
+          <button class="category-card" data-category-filter="necklaces" role="listitem" aria-pressed="false">
+            <span class="category-icon" aria-hidden="true">📿</span>
+            <span class="category-label">Necklaces</span>
+          </button>
+          <button class="category-card" data-category-filter="bangles" role="listitem" aria-pressed="false">
+            <span class="category-icon" aria-hidden="true">🟡</span>
+            <span class="category-label">Bangles</span>
+          </button>
+          <button class="category-card" data-category-filter="earrings" role="listitem" aria-pressed="false">
+            <span class="category-icon" aria-hidden="true">✨</span>
+            <span class="category-label">Earrings</span>
+          </button>
+          <button class="category-card" data-category-filter="bracelets" role="listitem" aria-pressed="false">
+            <span class="category-icon" aria-hidden="true">💚</span>
+            <span class="category-label">Bracelets</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products layout -->
+    <section class="container products-page-layout" aria-label="Products and filters">
+      <!-- Sidebar filter -->
+      <aside class="filter-sidebar" id="filter-sidebar" aria-label="Filter products">
+        <div class="filter-group">
+          <p class="filter-group-title">Price Range (USD)</p>
+          <div class="price-range-inputs">
+            <input type="number" id="price-min" class="price-input" placeholder="Min" min="0" aria-label="Minimum price">
+            <input type="number" id="price-max" class="price-input" placeholder="Max" min="0" aria-label="Maximum price">
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <p class="filter-group-title">Material</p>
+          <label class="filter-option">
+            <input type="checkbox" name="material" value="22k" checked> 22K Gold
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" name="material" value="18k" checked> 18K Gold
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" name="material" value="14k" checked> 14K Gold
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" name="material" value="diamond"> Diamond
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" name="material" value="pearl"> Pearl
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <p class="filter-group-title">Availability</p>
+          <label class="filter-option">
+            <input type="radio" name="availability" value="all" checked> All Items
+          </label>
+          <label class="filter-option">
+            <input type="radio" name="availability" value="sale"> On Sale
+          </label>
+          <label class="filter-option">
+            <input type="radio" name="availability" value="new"> New Arrivals
+          </label>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <div>
+        <div class="products-header">
+          <div style="display:flex;align-items:center;gap:.8rem;flex-wrap:wrap">
+            <button class="btn btn-outline" id="filter-toggle" style="display:none;font-size:.82rem;padding:.45rem 1rem" aria-expanded="false" aria-controls="filter-sidebar">
+              ⚙ Filters
+            </button>
+            <span class="products-count" id="products-count" aria-live="polite">Loading…</span>
+          </div>
+          <label for="sort-select" class="sr-only">Sort products by</label>
+          <select class="sort-select" id="sort-select" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Best Rated</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+
+        <div class="products-grid" id="products-grid" aria-label="Product listing"></div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter" aria-labelledby="newsletter-heading">
+      <div class="container">
+        <h2 id="newsletter-heading">Get Early Access to New Arrivals</h2>
+        <p>Subscribe for exclusive member pricing and first access to new collections.</p>
+        <form class="newsletter-form" novalidate aria-label="Newsletter signup">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input
+            type="email"
+            id="newsletter-email"
+            class="newsletter-input"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            required
+          >
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="Amira Store">
+            <span class="logo-name">Amira</span>
+            <span class="logo-tagline">Gold &amp; Jewellery</span>
+          </a>
+          <p class="footer-desc">
+            Handcrafted gold and jewellery for every occasion.
+          </p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="#" class="social-link" aria-label="Follow us on Instagram">📸</a>
+            <a href="#" class="social-link" aria-label="Follow us on Facebook">📘</a>
+            <a href="#" class="social-link" aria-label="Follow us on Pinterest">📌</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-heading">Shop</h3>
+          <ul class="footer-links">
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="products.html">Rings</a></li>
+            <li><a href="products.html">Necklaces</a></li>
+            <li><a href="products.html">Bangles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Help</h3>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#">Shipping &amp; Returns</a></li>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Company</h3>
+          <ul class="footer-links">
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year"></span> Amira Store. All rights reserved.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // Show filter toggle on mobile
+    function checkMobile() {
+      const btn = document.getElementById('filter-toggle');
+      if (btn) btn.style.display = window.innerWidth <= 900 ? 'inline-flex' : 'none';
+    }
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+
+    // Update aria-pressed on category buttons
+    document.querySelectorAll('[data-category-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-category-filter]').forEach(b =>
+          b.setAttribute('aria-pressed', String(b === btn))
+        );
+      });
+    });
+  </script>
+</body>
+</html>
