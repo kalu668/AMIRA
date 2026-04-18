@@ -1430,6 +1430,77 @@ textarea.form-control {
   }
 }
 
+/* ── Utility classes used by JS-rendered content ────── */
+
+/* products-grid empty-state message */
+.no-products-msg {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--gray-600);
+  padding: 3rem;
+}
+
+/* product image fallback placeholder */
+.product-img-fallback {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  height: 100%;
+  background: var(--gray-100);
+}
+
+/* free shipping label in cart summary */
+.shipping-free {
+  color: var(--success);
+  font-weight: 700;
+}
+
+/* "add X more for free shipping" hint */
+.shipping-hint {
+  font-size: .78rem;
+  color: var(--gray-600);
+  margin-bottom: .5rem;
+}
+
+/* filter-toggle button (hidden by default, shown on mobile via media query) */
+.filter-toggle-btn {
+  display: none;
+  font-size: .82rem;
+  padding: .45rem 1rem;
+}
+
+@media (max-width: 900px) {
+  .filter-toggle-btn {
+    display: inline-flex;
+  }
+}
+
+/* products-header flex row wrapper */
+.products-header-left {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  flex-wrap: wrap;
+}
+
+/* contact-info custom orders block */
+.contact-custom-orders {
+  margin-top: 2rem;
+}
+
+.contact-custom-orders h3 {
+  font-family: var(--font-serif);
+  color: var(--gold-dark);
+  margin-bottom: .8rem;
+}
+
+.contact-custom-orders p {
+  color: var(--gray-600);
+  font-size: .9rem;
+  line-height: 1.7;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;

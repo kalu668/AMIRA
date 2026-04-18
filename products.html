@@ -134,8 +134,8 @@
       <!-- Main content -->
       <div>
         <div class="products-header">
-          <div style="display:flex;align-items:center;gap:.8rem;flex-wrap:wrap">
-            <button class="btn btn-outline" id="filter-toggle" style="display:none;font-size:.82rem;padding:.45rem 1rem" aria-expanded="false" aria-controls="filter-sidebar">
+          <div class="products-header-left">
+            <button class="btn btn-outline filter-toggle-btn" id="filter-toggle" aria-expanded="false" aria-controls="filter-sidebar">
               ⚙ Filters
             </button>
             <span class="products-count" id="products-count" aria-live="polite">Loading…</span>
@@ -234,14 +234,6 @@
   <script src="js/main.js"></script>
   <script>
     document.getElementById('footer-year').textContent = new Date().getFullYear();
-
-    // Show filter toggle on mobile
-    function checkMobile() {
-      const btn = document.getElementById('filter-toggle');
-      if (btn) btn.style.display = window.innerWidth <= 900 ? 'inline-flex' : 'none';
-    }
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
 
     // Update aria-pressed on category buttons
     document.querySelectorAll('[data-category-filter]').forEach(btn => {

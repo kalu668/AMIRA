@@ -209,7 +209,6 @@ function initNav() {
   }
 
   // Cart badge: initialise count
-  Cart.getCount(); // triggers badge update indirectly via DOM ready
   const count = Cart.getCount();
   document.querySelectorAll('.cart-badge').forEach(badge => {
     badge.textContent   = count > 99 ? '99+' : String(count);
@@ -270,7 +269,7 @@ function initProductsPage() {
     }
 
     if (list.length === 0) {
-      grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--gray-600);padding:3rem">No products match your filters.</p>';
+      grid.innerHTML = '<p class="no-products-msg">No products match your filters.</p>';
       return;
     }
 
@@ -398,9 +397,9 @@ function initCartPage() {
         </div>
         <div class="summary-row">
           <span>Shipping</span>
-          <span>${shipping === 0 ? '<strong style="color:var(--success)">Free</strong>' : formatPrice(shipping)}</span>
+          <span>${shipping === 0 ? '<strong class="shipping-free">Free</strong>' : formatPrice(shipping)}</span>
         </div>
-        ${shipping > 0 ? `<p style="font-size:.78rem;color:var(--gray-600);margin-bottom:.5rem">Add ${formatPrice(FREE_SHIP_AT - subtotal)} more for free shipping.</p>` : ''}
+        ${shipping > 0 ? `<p class="shipping-hint">Add ${formatPrice(FREE_SHIP_AT - subtotal)} more for free shipping.</p>` : ''}
         <div class="summary-row">
           <span>Tax (8%)</span>
           <span>${formatPrice(tax)}</span>

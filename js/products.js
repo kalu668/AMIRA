@@ -185,7 +185,7 @@ function createProductCard(product) {
         loading="lazy"
         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
       >
-      <div style="display:none;align-items:center;justify-content:center;font-size:3rem;height:100%;background:var(--gray-100)" aria-hidden="true">${product.imageFallback}</div>
+      <div class="product-img-fallback" aria-hidden="true">${product.imageFallback}</div>
       ${badgeHTML}
       <button class="product-wishlist" aria-label="Add ${escapeAttr(product.name)} to wishlist" data-id="${product.id}" title="Save to wishlist">♡</button>
     </div>
