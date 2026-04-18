@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
-# Exit on error
+# Build script for Render deployment
+
 set -o errexit
 
+# Install Python dependencies
+pip install --upgrade pip
 pip install -r requirements.txt
 
-python manage.py collectstatic --noinput
+# Collect static files
+python manage.py collectstatic --no-input --clear
 
+# Apply database migrations
 python manage.py migrate
