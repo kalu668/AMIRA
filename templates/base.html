@@ -449,7 +449,6 @@
                         <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
                         <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
                         <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
-                        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                     </div>
                 </div>
                 <div class="col-lg-2 col-md-4 mb-4">
@@ -486,12 +485,8 @@
         </div>
     </footer>
 
-    <!-- WhatsApp Floating Button (Mobile Priority) -->
-    <div class="whatsapp-float">
-        <a href="#" data-phone="971501234567" title="Chat with us on WhatsApp" aria-label="WhatsApp">
-            <i class="fab fa-whatsapp"></i>
-        </a>
-    </div>
+    <!-- Live Activity Feed (FOMO) -->
+    {% include '_live_activity.html' %}
 
     <!-- Review Popup -->
     <div class="review-popup" id="reviewPopup">
@@ -506,21 +501,6 @@
         <div class="stars mb-2" id="popupStars"></div>
         <p class="mb-0 small" id="popupContent"></p>
     </div>
-
-    <!-- Tawk.to Live Chat Widget -->
-    {% if TAWK_PROPERTY_ID and TAWK_WIDGET_ID %}
-    <script type="text/javascript">
-        var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-        (function(){
-            var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-            s1.async=true;
-            s1.src='https://embed.tawk.to/{{ TAWK_PROPERTY_ID }}/{{ TAWK_WIDGET_ID }}';
-            s1.charset='UTF-8';
-            s1.setAttribute('crossorigin','*');
-            s0.parentNode.insertBefore(s1,s0);
-        })();
-    </script>
-    {% endif %}
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -602,21 +582,16 @@
     
     {% block extra_js %}{% endblock %}
     
-    <!-- Tawk.to Chat Widget -->
-    {% if tawk_settings.is_enabled %}
-        {% if tawk_settings.widget_id %}
-            <script type="text/javascript">
-                var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-                (function(){
-                    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-                    s1.async=true;
-                    s1.src='https://embed.tawk.to/{{ tawk_settings.widget_id }}/{{ tawk_settings.property_id }}';
-                    s1.charset='UTF-8';
-                    s1.setAttribute('crossorigin','*');
-                    s0.parentNode.insertBefore(s1,s0);
-                })();
-            </script>
-        {% endif %}
-    {% endif %}
+    <!-- Smartsupp Live Chat -->
+    <script type="text/javascript">
+        var _smartsupp = _smartsupp || {};
+        _smartsupp.key = '{{ SMARTSUPP_KEY|default:"your-smartsupp-key-here" }}';
+        window.smartsupp||(function(d) {
+            var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+            s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+            c.type='text/javascript';c.charset='utf-8';c.async=true;
+            c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+        })(document);
+    </script>
 </body>
 </html>

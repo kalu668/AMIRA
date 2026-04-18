@@ -84,25 +84,11 @@
         }
     }
 
-    // WhatsApp Click Handler
-    function initWhatsApp() {
-        const btn = document.querySelector('.whatsapp-float a');
-        if (btn) {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                const phone = btn.dataset.phone || '971501234567';
-                const message = encodeURIComponent('Hi, I am interested in your gold jewelry collection!');
-                window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
-            });
-        }
-    }
-
     // Initialize on DOM ready
     document.addEventListener('DOMContentLoaded', () => {
         initReviewPopup();
         initMobileMenu();
         initLazyLoad();
-        initWhatsApp();
     });
 
 })();

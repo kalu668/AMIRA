@@ -1,9 +1,14 @@
 from django.urls import path
 from . import views
+from .api_views import live_activities_api
 
 app_name = 'store'
 
 urlpatterns = [
+    # API Endpoints
+    path('api/live-activities/', live_activities_api, name='live_activities_api'),
+    
+    # Store Pages
     path('', views.product_list, name='product_list'),
     path('category/<slug:slug>/', views.category_detail, name='category_detail'),
     path('product/<slug:slug>/', views.product_detail, name='product_detail'),

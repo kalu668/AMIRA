@@ -365,42 +365,7 @@ img {
 }
 
 /* ===================================
-   7. WHATSAPP FLOATING BUTTON (Mobile Priority)
-   =================================== */
-.whatsapp-float {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: var(--z-modal);
-    animation: pulse 2s infinite;
-}
-
-.whatsapp-float a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 60px;
-    height: 60px;
-    background: #25D366;
-    border-radius: var(--radius-round);
-    box-shadow: var(--shadow-lg);
-    color: var(--white);
-    font-size: 2rem;
-    transition: all var(--transition-normal);
-}
-
-.whatsapp-float a:hover {
-    transform: scale(1.1);
-    box-shadow: 0 8px 32px rgba(37, 211, 102, 0.4);
-}
-
-@keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-}
-
-/* ===================================
-   8. REVIEW POPUP - MOBILE
+   7. REVIEW POPUP - MOBILE
    =================================== */
 .review-popup {
     position: fixed;
