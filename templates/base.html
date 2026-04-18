@@ -472,41 +472,50 @@
                 <img src="{% static 'images/amira_logo.jpg' %}" alt="{{ COMPANY_NAME }}" style="height: 50px; object-fit: contain;">
                 <span style="display: inline-block; margin-left: 10px; font-size: 1.3rem;">{{ COMPANY_NAME }}</span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
+            
+            <!-- Mobile Overlay -->
+            <div class="mobile-overlay" id="mobileOverlay"></div>
+            
             <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Mobile Close Button -->
+                <button class="mobile-close-btn d-lg-none" id="mobileCloseBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+                
                 <ul class="navbar-nav ms-auto align-items-center">
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'home' %}"><i class="fas fa-home me-1"></i>Home</a>
+                        <a class="nav-link" href="{% url 'home' %}"><i class="fas fa-home me-2"></i>Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'store:product_list' %}"><i class="fas fa-gem me-1"></i>Shop</a>
+                        <a class="nav-link" href="{% url 'store:product_list' %}"><i class="fas fa-gem me-2"></i>Shop</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'dashboard:about' %}"><i class="fas fa-info-circle me-1"></i>About</a>
+                        <a class="nav-link" href="{% url 'dashboard:about' %}"><i class="fas fa-info-circle me-2"></i>About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'reviews:list' %}"><i class="fas fa-star me-1"></i>Reviews</a>
+                        <a class="nav-link" href="{% url 'reviews:list' %}"><i class="fas fa-star me-2"></i>Reviews</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'dashboard:contact' %}"><i class="fas fa-envelope me-1"></i>Contact</a>
+                        <a class="nav-link" href="{% url 'dashboard:contact' %}"><i class="fas fa-envelope me-2"></i>Contact</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'dashboard:stores' %}"><i class="fas fa-store me-1"></i>Stores</a>
+                        <a class="nav-link" href="{% url 'dashboard:stores' %}"><i class="fas fa-store me-2"></i>Stores</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'dashboard:partners' %}"><i class="fas fa-handshake me-1"></i>Partners</a>
+                        <a class="nav-link" href="{% url 'dashboard:partners' %}"><i class="fas fa-handshake me-2"></i>Partners</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/certificate"><i class="fas fa-certificate me-1"></i>Certificate</a>
+                        <a class="nav-link" href="{% url 'dashboard:certificate' %}"><i class="fas fa-certificate me-2"></i>Certificate</a>
                     </li>
                     
                     {% if user.is_authenticated %}
                         <!-- Cart Icon -->
                         <li class="nav-item">
                             <a class="nav-link position-relative" href="{% url 'store:cart' %}">
-                                <i class="fas fa-shopping-cart"></i>
+                                <i class="fas fa-shopping-cart me-2"></i><span class="d-lg-none">Cart</span>
                                 <span class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark" 
                                       id="cartBadge" style="font-size: 0.65rem; display: none;">0</span>
                             </a>
@@ -514,7 +523,7 @@
                         
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
-                                <i class="fas fa-user-circle me-1"></i>{{ user.first_name }}
+                                <i class="fas fa-user-circle me-2"></i>{{ user.first_name }}
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <li><a class="dropdown-item" href="{% url 'dashboard:dashboard' %}"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</a></li>
@@ -528,10 +537,10 @@
                         </li>
                     {% else %}
                         <li class="nav-item ms-lg-2">
-                            <a class="nav-link" href="{% url 'accounts:login' %}">Login</a>
+                            <a class="nav-link" href="{% url 'accounts:login' %}"><i class="fas fa-sign-in-alt me-2"></i>Login</a>
                         </li>
                         <li class="nav-item ms-lg-2">
-                            <a class="btn btn-gold" href="{% url 'accounts:signup' %}">Sign Up</a>
+                            <a class="btn btn-gold" href="{% url 'accounts:signup' %}"><i class="fas fa-user-plus me-2"></i>Sign Up</a>
                         </li>
                     {% endif %}
                 </ul>
@@ -777,6 +786,54 @@
             c.type='text/javascript';c.charset='utf-8';c.async=true;
             c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
         })(document);
+    </script>
+    
+    <!-- Mobile Drawer Navigation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbarCollapse = document.getElementById('navbarNav');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            
+            // Show overlay when menu opens
+            navbarCollapse.addEventListener('show.bs.collapse', function() {
+                mobileOverlay.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Hide overlay when menu closes
+            navbarCollapse.addEventListener('hide.bs.collapse', function() {
+                mobileOverlay.classList.remove('show');
+                document.body.style.overflow = '';
+            });
+            
+            // Close menu when clicking overlay
+            mobileOverlay.addEventListener('click', function() {
+                const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                    toggle: true
+                });
+            });
+            
+            // Close menu when clicking close button
+            mobileCloseBtn.addEventListener('click', function() {
+                const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                    toggle: true
+                });
+            });
+            
+            // Close menu when clicking a nav link (except dropdown toggles)
+            const navLinks = navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth < 992) {
+                        const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                            toggle: true
+                        });
+                    }
+                });
+            });
+        });
     </script>
 </body>
 </html>
