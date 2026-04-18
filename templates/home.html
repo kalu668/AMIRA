@@ -30,9 +30,9 @@
                     <a href="{% url 'store:product_detail' product.slug %}" style="text-decoration: none; color: inherit;">
                         <div class="position-relative" style="overflow: hidden;">
                             {% if product.image %}
-                                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover; transition: transform 0.5s ease;" onload="this.style.opacity=1" onerror="this.src='https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800'; this.onerror=null;">
+                                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover; transition: transform 0.5s ease;" onload="this.style.opacity=1" onerror="this.onerror=null; this.src='{% static "images/hero-gold-jewelry.jpg" %}';">
                             {% else %}
-                                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;">
+                                <img src="{% static 'images/hero-gold-jewelry.jpg' %}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;">
                             {% endif %}
                             
                             {% if product.availability == 'low_stock' %}
@@ -99,9 +99,9 @@
                 <a href="{% url 'store:category_detail' category.slug %}" style="text-decoration: none;">
                     <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden; transition: all 0.3s ease;">
                         {% if category.image %}
-                            <img src="{{ category.image.url }}" class="card-img-top" alt="{{ category.name }}" style="height: 200px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400';">
+                            <img src="{{ category.image.url }}" class="card-img-top" alt="{{ category.name }}" style="height: 200px; object-fit: cover;" onerror="this.onerror=null; this.src='{% static "images/hero-gold-jewelry.jpg" %}';">
                         {% else %}
-                            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400" class="card-img-top" alt="{{ category.name }}" style="height: 200px; object-fit: cover;">
+                            <img src="{% static 'images/hero-gold-jewelry.jpg' %}" class="card-img-top" alt="{{ category.name }}" style="height: 200px; object-fit: cover;">
                         {% endif %}
                         <div class="card-body text-center">
                             <h5 class="card-title" style="font-weight: 700; color: #1a1a1a;">{{ category.name }}</h5>

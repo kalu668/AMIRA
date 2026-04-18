@@ -1,3 +1,4 @@
+{% load static %}
 <!-- Enhanced Hero Section with Auto-Rotating Carousel -->
 <section class="hero-section">
     <div class="hero-carousel">
@@ -5,7 +6,8 @@
         <div class="hero-slide active">
             <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1920" 
                  alt="Premium Gold Jewelry" 
-                 class="hero-background">
+                 class="hero-background"
+                 onerror="this.onerror=null; this.src='{% static "images/hero-gold-jewelry.jpg" %}'">
             <div class="hero-overlay"></div>
             <div class="hero-particles"></div>
             <div class="hero-content">
@@ -29,7 +31,8 @@
         <div class="hero-slide">
             <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=1920" 
                  alt="New Gold Arrivals" 
-                 class="hero-background">
+                 class="hero-background"
+                 onerror="this.onerror=null; this.src='{% static "images/hero-gold-jewelry.jpg" %}'">
             <div class="hero-overlay"></div>
             <div class="hero-particles"></div>
             <div class="hero-content">
@@ -50,7 +53,8 @@
         <div class="hero-slide">
             <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=1920" 
                  alt="Gold Jewelry Sale" 
-                 class="hero-background">
+                 class="hero-background"
+                 onerror="this.onerror=null; this.src='{% static "images/hero-gold-jewelry.jpg" %}'">
             <div class="hero-overlay"></div>
             <div class="hero-particles"></div>
             <div class="hero-content">
@@ -85,7 +89,8 @@
         <div class="hero-slide">
             <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=1920" 
                  alt="Wedding Gold Jewelry" 
-                 class="hero-background">
+                 class="hero-background"
+                 onerror="this.onerror=null; this.src='{% static "images/hero-gold-jewelry.jpg" %}'">
             <div class="hero-overlay"></div>
             <div class="hero-particles"></div>
             <div class="hero-content">

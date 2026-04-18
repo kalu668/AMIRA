@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}{{ product.name }} - {{ COMPANY_NAME }}{% endblock %}
 {% block content %}
 <div class="container py-5">
@@ -17,10 +18,11 @@
                 <div style="position: relative; overflow: hidden; height: 400px; background: #f8f8f8;">
                     <img 
                         id="mainImage" 
-                        src="{% if product.gallery_images.all %}{{ product.gallery_images.first.image.url }}{% else %}{{ product.image.url }}{% endif %}" 
+                        src="{% if product.gallery_images.all %}{{ product.gallery_images.first.image.url }}{% elif product.image %}{{ product.image.url }}{% else %}{% static 'images/hero-gold-jewelry.jpg' %}{% endif %}" 
                         class="img-fluid" 
                         alt="{{ product.name }}"
                         style="width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; transition: transform 0.3s ease;"
+                        onerror="this.onerror=null; this.src='{% static "images/hero-gold-jewelry.jpg" %}'"
                     >
                 </div>
                 
