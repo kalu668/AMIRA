@@ -67,55 +67,99 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.4);
         }
         
+        .navbar .container-fluid {
+            padding: 0;
+            max-width: 100%;
+            margin: 0;
+        }
+        
         .navbar-brand {
             font-family: 'Playfair Display', serif;
             font-weight: 700;
-            font-size: 1.4rem;
             color: var(--gold) !important;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
+            padding-left: 20px;
+            margin-right: auto;
         }
         
         .navbar-brand img {
-            height: 45px;
-            width: 45px;
-            object-fit: contain;
+            height: 42px;
+            width: 42px;
+            object-fit: cover;
             background: transparent;
             border-radius: 50%;
-            padding: 2px;
-            border: 2px solid var(--gold);
+            padding: 0;
+            border: none;
         }
         
         .navbar-brand .brand-text {
             display: flex;
             flex-direction: column;
-            line-height: 1.2;
+            line-height: 1.1;
         }
         
         .navbar-brand .brand-name {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 700;
             letter-spacing: 0.5px;
+            color: var(--gold);
         }
         
         .navbar-brand .brand-tagline {
-            font-size: 0.65rem;
-            color: rgba(212, 175, 55, 0.8);
+            font-size: 0.6rem;
+            color: rgba(212, 175, 55, 0.7);
             font-weight: 400;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
+            margin-top: 2px;
         }
         
         .nav-link {
             color: rgba(255,255,255,0.9) !important;
             font-weight: 500;
-            padding: 10px 18px !important;
+            padding: 10px 12px !important;
             transition: all 0.3s ease;
+            font-size: 0.9rem;
         }
         
         .nav-link:hover {
             color: var(--gold) !important;
+            transform: translateY(-2px);
+        }
+        
+        .navbar-nav {
+            gap: 2px;
+            padding-right: 20px;
+        }
+        
+        .navbar-nav .nav-link i {
+            margin-right: 5px !important;
+        }
+        
+        @media (min-width: 992px) {
+            .navbar-nav .nav-item {
+                margin: 0;
+            }
+            
+            .navbar-collapse {
+                flex-grow: 0;
+            }
+        }
+        
+        @media (max-width: 1200px) {
+            .nav-link {
+                padding: 10px 10px !important;
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-width: 1400px) {
+            .nav-link {
+                padding: 10px 11px !important;
+                font-size: 0.88rem;
+            }
         }
         
         .btn-gold {
@@ -363,12 +407,14 @@
             border-bottom: 2px solid #D4AF37;
             overflow: hidden;
             box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            white-space: nowrap;
         }
         
         .ticker-content {
-            display: flex;
-            animation: scroll-left 40s linear infinite;
+            display: inline-flex;
+            animation: scroll-left 50s linear infinite;
             gap: 50px;
+            white-space: nowrap;
         }
         
         .ticker-content:hover {
@@ -376,7 +422,7 @@
         }
         
         .ticker-item {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 10px;
             white-space: nowrap;
@@ -384,23 +430,27 @@
             font-weight: 500;
             min-width: max-content;
             font-size: 0.95rem;
+            flex-shrink: 0;
         }
         
         .ticker-item i {
             color: #D4AF37;
             font-size: 1.1rem;
+            flex-shrink: 0;
         }
         
         .ticker-karat {
             color: #D4AF37;
             font-weight: 700;
             font-size: 1rem;
+            flex-shrink: 0;
         }
         
         .ticker-price {
             color: #e0e0e0;
             font-size: 0.9rem;
             font-weight: 600;
+            flex-shrink: 0;
         }
         
         .ticker-price.up {
@@ -417,18 +467,19 @@
         
         @keyframes scroll-left {
             0% {
-                transform: translateX(100%);
+                transform: translateX(0);
             }
             100% {
-                transform: translateX(-100%);
+                transform: translateX(-50%);
             }
         }
         
         .ticker-item::after {
             content: '•';
-            margin-left: 60px;
+            margin-left: 50px;
             color: #D4AF37;
-            font-size: 1.5rem;
+            font-size: 1.2rem;
+            flex-shrink: 0;
         }
         
         .ticker-item:last-child::after {
@@ -577,7 +628,7 @@
     
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
-        <div class="container">
+        <div class="container-fluid">
             <a class="navbar-brand" href="{% url 'home' %}">
                 <img src="{% static 'images/amira_logo.jpg' %}" alt="{{ COMPANY_NAME }}">
                 <div class="brand-text">
@@ -892,7 +943,7 @@
     <!-- Smartsupp Live Chat -->
     <script type="text/javascript">
         var _smartsupp = _smartsupp || {};
-        _smartsupp.key = '{{ SMARTSUPP_KEY|default:"your-smartsupp-key-here" }}';
+        _smartsupp.key = 'e35a508516e03ae24346d3212646ffb7b1109255';
         window.smartsupp||(function(d) {
             var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
             s=d.getElementsByTagName('script')[0];c=d.createElement('script');
@@ -900,6 +951,7 @@
             c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
         })(document);
     </script>
+    <noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
     
     <!-- Mobile Drawer Navigation Script -->
     <script>
