@@ -77,6 +77,17 @@
         border-radius: 10px;
     }
 
+    .partner-icon-placeholder {
+        width: 120px;
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 10px;
+    }
+
     .partner-name {
         font-size: 1.1rem;
         font-weight: 600;
@@ -158,7 +169,13 @@
         <div class="partners-grid">
             {% for partner in delivery_partners %}
             <div class="partner-card">
+                {% if partner.logo %}
                 <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="partner-logo">
+                {% else %}
+                <div class="partner-icon-placeholder">
+                    <i class="fas fa-truck fa-3x" style="color: #D4AF37;"></i>
+                </div>
+                {% endif %}
                 <div class="partner-name">{{ partner.name }}</div>
                 <div class="partner-description">{{ partner.description }}</div>
                 {% if partner.website_url %}
@@ -182,7 +199,13 @@
         <div class="partners-grid">
             {% for partner in payment_partners %}
             <div class="partner-card">
+                {% if partner.logo %}
                 <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="partner-logo">
+                {% else %}
+                <div class="partner-icon-placeholder">
+                    <i class="fas fa-credit-card fa-3x" style="color: #D4AF37;"></i>
+                </div>
+                {% endif %}
                 <div class="partner-name">{{ partner.name }}</div>
                 <div class="partner-description">{{ partner.description }}</div>
                 {% if partner.website_url %}
@@ -206,7 +229,13 @@
         <div class="partners-grid">
             {% for partner in crypto_partners %}
             <div class="partner-card">
+                {% if partner.logo %}
                 <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="partner-logo">
+                {% else %}
+                <div class="partner-icon-placeholder">
+                    <i class="fab fa-bitcoin fa-3x" style="color: #D4AF37;"></i>
+                </div>
+                {% endif %}
                 <div class="partner-name">{{ partner.name }}</div>
                 <div class="partner-description">{{ partner.description }}</div>
                 {% if partner.website_url %}
@@ -230,7 +259,13 @@
         <div class="partners-grid">
             {% for partner in insurance_partners %}
             <div class="partner-card">
+                {% if partner.logo %}
                 <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="partner-logo">
+                {% else %}
+                <div class="partner-icon-placeholder">
+                    <i class="fas fa-shield-alt fa-3x" style="color: #D4AF37;"></i>
+                </div>
+                {% endif %}
                 <div class="partner-name">{{ partner.name }}</div>
                 <div class="partner-description">{{ partner.description }}</div>
                 {% if partner.website_url %}
