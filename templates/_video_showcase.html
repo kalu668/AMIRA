@@ -1,4 +1,4 @@
-<!-- Product Showcase Video Section (Works without database videos) -->
+<!-- Product Showcase Video Section -->
 <section class="py-5" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);">
     <div class="container">
         <div class="text-center mb-5">
@@ -6,166 +6,39 @@
             <p class="lead" style="color: rgba(255,255,255,0.8);">Watch how our gold jewelry sparkles and shines</p>
         </div>
         
-        <div class="row g-4">
-            <!-- Video 1: Gold Jewelry Showcase -->
-            <div class="col-lg-4 col-md-6">
+        <div class="row g-4" id="videoShowcaseRow">
+            {% for slot in showcase_slots %}
+            <div class="col-lg-4 col-md-6 video-showcase-card" data-slot="{{ slot.n }}">
                 <div class="video-card" style="border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: transform 0.3s ease;">
                     <div class="ratio ratio-16x9" style="background: #000;">
-                        <video controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px 20px 0 0;">
-                            <source src="{{ MEDIA_URL }}videos/showcase_1.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
+                        <video controls preload="none" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px 20px 0 0;">
+                            <source src="{{ MEDIA_URL }}videos/showcase_{{ slot.n }}.mp4" type="video/mp4">
                         </video>
                     </div>
                     <div style="background: #fff; padding: 20px;">
-                        <h5 style="font-weight: 700; margin-bottom: 10px; color: #1a1a1a;">Gold Ring Collection</h5>
-                        <p style="color: #666; font-size: 0.9rem; margin: 0;">Explore our stunning range of 22K and 24K gold rings</p>
+                        <h5 style="font-weight: 700; margin-bottom: 10px; color: #1a1a1a;">{{ slot.title }}</h5>
+                        <p style="color: #666; font-size: 0.9rem; margin: 0;">{{ slot.desc }}</p>
                     </div>
                 </div>
             </div>
-            
-            <!-- Video 2: Necklace Collection -->
-            <div class="col-lg-4 col-md-6">
+            {% empty %}
+            {# Fallback: render 10 generic slots when context is missing #}
+            {% for n in "1234567890" %}
+            <div class="col-lg-4 col-md-6 video-showcase-card" data-slot="{{ forloop.counter }}">
                 <div class="video-card" style="border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: transform 0.3s ease;">
                     <div class="ratio ratio-16x9" style="background: #000;">
-                        <video controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px 20px 0 0;">
-                            <source src="{{ MEDIA_URL }}videos/showcase_2.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
+                        <video controls preload="none" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px 20px 0 0;">
+                            <source src="{{ MEDIA_URL }}videos/showcase_{{ forloop.counter }}.mp4" type="video/mp4">
                         </video>
                     </div>
                     <div style="background: #fff; padding: 20px;">
-                        <h5 style="font-weight: 700; margin-bottom: 10px; color: #1a1a1a;">Necklace Collection</h5>
-                        <p style="color: #666; font-size: 0.9rem; margin: 0;">Beautiful gold necklaces for every occasion</p>
+                        <h5 style="font-weight: 700; margin-bottom: 10px; color: #1a1a1a;">Gold Jewelry Showcase</h5>
+                        <p style="color: #666; font-size: 0.9rem; margin: 0;">Premium gold jewelry from Amira Jewelers</p>
                     </div>
                 </div>
             </div>
-            
-            <!-- Video 3: Bracelet Showcase -->
-            <div class="col-lg-4 col-md-6">
-                <div class="video-card" style="border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: transform 0.3s ease;">
-                    <div class="ratio ratio-16x9" style="background: #000;">
-                        <video controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px 20px 0 0;">
-                            <source src="{{ MEDIA_URL }}videos/showcase_3.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-                    <div style="background: #fff; padding: 20px;">
-                        <h5 style="font-weight: 700; margin-bottom: 10px; color: #1a1a1a;">Bracelet Collection</h5>
-                        <p style="color: #666; font-size: 0.9rem; margin: 0;">Elegant gold bracelets and bangles</p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Video 4: Wedding Collection -->
-            <div class="col-lg-4 col-md-6">
-                <div class="video-card" style="border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: transform 0.3s ease;">
-                    <div class="ratio ratio-16x9" style="background: #000;">
-                        <video controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px 20px 0 0;">
-                            <source src="{{ MEDIA_URL }}videos/showcase_4.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-                    <div style="background: #fff; padding: 20px;">
-                        <h5 style="font-weight: 700; margin-bottom: 10px; color: #1a1a1a;">Wedding Collection</h5>
-                        <p style="color: #666; font-size: 0.9rem; margin: 0;">Bridal jewelry for your special day</p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Video 5: Earrings Collection -->
-            <div class="col-lg-4 col-md-6">
-                <div class="video-card" style="border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: transform 0.3s ease;">
-                    <div class="ratio ratio-16x9" style="background: #000;">
-                        <video controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px 20px 0 0;">
-                            <source src="{{ MEDIA_URL }}videos/showcase_5.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-                    <div style="background: #fff; padding: 20px;">
-                        <h5 style="font-weight: 700; margin-bottom: 10px; color: #1a1a1a;">Earrings Collection</h5>
-                        <p style="color: #666; font-size: 0.9rem; margin: 0;">Gold earrings in classic and modern styles</p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Video 6: Store Tour -->
-            <div class="col-lg-4 col-md-6">
-                <div class="video-card" style="border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: transform 0.3s ease;">
-                    <div class="ratio ratio-16x9" style="background: #000;">
-                        <video controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px 20px 0 0;">
-                            <source src="{{ MEDIA_URL }}videos/showcase_6.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-                    <div style="background: #fff; padding: 20px;">
-                        <h5 style="font-weight: 700; margin-bottom: 10px; color: #1a1a1a;">Visit Our Store</h5>
-                        <p style="color: #666; font-size: 0.9rem; margin: 0;">Take a virtual tour of our Dubai showroom</p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Video 7: Additional Showcase -->
-            <div class="col-lg-4 col-md-6">
-                <div class="video-card" style="border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: transform 0.3s ease;">
-                    <div class="ratio ratio-16x9" style="background: #000;">
-                        <video controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px 20px 0 0;">
-                            <source src="{{ MEDIA_URL }}videos/showcase_7.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-                    <div style="background: #fff; padding: 20px;">
-                        <h5 style="font-weight: 700; margin-bottom: 10px; color: #1a1a1a;">Luxury Collection</h5>
-                        <p style="color: #666; font-size: 0.9rem; margin: 0;">Premium gold pieces from our exclusive collection</p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Video 8: Additional Showcase -->
-            <div class="col-lg-4 col-md-6">
-                <div class="video-card" style="border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: transform 0.3s ease;">
-                    <div class="ratio ratio-16x9" style="background: #000;">
-                        <video controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px 20px 0 0;">
-                            <source src="{{ MEDIA_URL }}videos/showcase_8.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-                    <div style="background: #fff; padding: 20px;">
-                        <h5 style="font-weight: 700; margin-bottom: 10px; color: #1a1a1a;">Craftsmanship</h5>
-                        <p style="color: #666; font-size: 0.9rem; margin: 0;">Watch our artisans create perfect gold jewelry</p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Video 9: Additional Showcase -->
-            <div class="col-lg-4 col-md-6">
-                <div class="video-card" style="border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: transform 0.3s ease;">
-                    <div class="ratio ratio-16x9" style="background: #000;">
-                        <video controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px 20px 0 0;">
-                            <source src="{{ MEDIA_URL }}videos/showcase_9.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-                    <div style="background: #fff; padding: 20px;">
-                        <h5 style="font-weight: 700; margin-bottom: 10px; color: #1a1a1a;">Gold Details</h5>
-                        <p style="color: #666; font-size: 0.9rem; margin: 0;">Close-up views of intricate gold work</p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Video 10: Additional Showcase -->
-            <div class="col-lg-4 col-md-6">
-                <div class="video-card" style="border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: transform 0.3s ease;">
-                    <div class="ratio ratio-16x9" style="background: #000;">
-                        <video controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px 20px 0 0;">
-                            <source src="{{ MEDIA_URL }}videos/showcase_10.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-                    <div style="background: #fff; padding: 20px;">
-                        <h5 style="font-weight: 700; margin-bottom: 10px; color: #1a1a1a;">Special Occasions</h5>
-                        <p style="color: #666; font-size: 0.9rem; margin: 0;">Perfect jewelry for weddings and celebrations</p>
-                    </div>
-                </div>
-            </div>
+            {% endfor %}
+            {% endfor %}
         </div>
         
         <!-- CTA -->
@@ -189,3 +62,22 @@
     }
 }
 </style>
+
+<script>
+/* Hide video cards whose media file does not exist on the server */
+(function () {
+    document.querySelectorAll('.video-showcase-card').forEach(function (card) {
+        var source = card.querySelector('source');
+        if (!source) return;
+        var xhr = new XMLHttpRequest();
+        xhr.open('HEAD', source.src, true);
+        xhr.onload = function () {
+            if (xhr.status === 404 || xhr.status >= 500) {
+                card.style.display = 'none';
+            }
+        };
+        xhr.onerror = function () { card.style.display = 'none'; };
+        xhr.send();
+    });
+})();
+</script>

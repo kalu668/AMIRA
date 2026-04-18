@@ -78,7 +78,10 @@ class Command(BaseCommand):
                 self.stdout.write(self.style.WARNING(f'⚠️  Category folder not found: {folder_name}'))
                 continue
             
-            image_files = sorted([f for f in category_path.glob('*.jpg')])
+            image_files = sorted([
+                f for f in category_path.iterdir()
+                if f.suffix.lower() in ('.jpg', '.jpeg', '.png', '.webp')
+            ])
             self.stdout.write(f'\n📁 {folder_name}: {len(image_files)} images for {len(products)} products')
             
             if not image_files:
@@ -142,13 +145,11 @@ class Command(BaseCommand):
                     if not dry_run:
                         product_image = ProductImage(
                             product=product,
-                            image=image_content,
                             variation_type=variation_type,
                             is_primary=is_primary,
                             alt_text=f'{product.name} - {variation_type}',
                             order=image_idx,
                         )
-                        # Save with file content
                         product_image.image.save(image_file.name, image_content, save=True)
                         self.stdout.write(
                             f'   ✅ {product.name}: {image_file.name} ({variation_type})'

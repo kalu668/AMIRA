@@ -30,6 +30,20 @@ def home(request):
     from dashboard.models import LandingPageVideo, StoreVideo
     landing_videos = LandingPageVideo.objects.filter(is_active=True).order_by('order')
     featured_store_videos = StoreVideo.objects.filter(is_active=True, featured=True).order_by('order')
+
+    # Showcase video slot metadata (used by _video_showcase.html)
+    showcase_slots = [
+        {'n': 1,  'title': 'Gold Ring Collection',   'desc': 'Explore our stunning range of 22K and 24K gold rings'},
+        {'n': 2,  'title': 'Necklace Collection',     'desc': 'Beautiful gold necklaces for every occasion'},
+        {'n': 3,  'title': 'Bracelet Collection',     'desc': 'Elegant gold bracelets and bangles'},
+        {'n': 4,  'title': 'Wedding Collection',      'desc': 'Bridal jewelry for your special day'},
+        {'n': 5,  'title': 'Earrings Collection',     'desc': 'Gold earrings in classic and modern styles'},
+        {'n': 6,  'title': 'Visit Our Store',         'desc': 'Take a virtual tour of our Dubai showroom'},
+        {'n': 7,  'title': 'Luxury Collection',       'desc': 'Premium gold pieces from our exclusive collection'},
+        {'n': 8,  'title': 'Craftsmanship',           'desc': 'Watch our artisans create perfect gold jewelry'},
+        {'n': 9,  'title': 'Gold Details',            'desc': 'Close-up views of intricate gold work'},
+        {'n': 10, 'title': 'Special Occasions',       'desc': 'Perfect jewelry for weddings and celebrations'},
+    ]
     
     context = {
         'featured_products': featured_products,
@@ -39,6 +53,7 @@ def home(request):
         'rotating_reviews': rotating_reviews,  # For top carousel
         'landing_videos': landing_videos,
         'featured_store_videos': featured_store_videos,
+        'showcase_slots': showcase_slots,
     }
     return render(request, 'home.html', context)
 

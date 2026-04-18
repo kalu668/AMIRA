@@ -10,7 +10,7 @@ from pathlib import Path
 from django.conf import settings
 
 # Setup Django
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'amina_jewelers.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'amira_jewelers.settings')
 django.setup()
 
 from store.models import Product, ProductImage, Category
