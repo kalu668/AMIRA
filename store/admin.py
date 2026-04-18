@@ -1,5 +1,8 @@
 from django.contrib import admin
-from .models import Category, Product, Wishlist, ProductInquiry, Cart, CartItem, Order, OrderItem, ProductImage
+from .models import (
+    Category, Product, Wishlist, ProductInquiry, Cart, CartItem, 
+    Order, OrderItem, ProductImage, SocialMediaPost, ProductView
+)
 
 
 class ProductImageInline(admin.TabularInline):
@@ -21,21 +24,23 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('name', 'category', 'karat', 'weight_grams', 'price', 'availability', 'is_featured', 'is_active', 'views')
-    list_filter = ('category', 'karat', 'availability', 'is_featured', 'is_active')
-    search_fields = ('name', 'description')
+    list_display = ('name', 'category', 'gold_color', 'karat', 'style', 'price', 'stock_quantity', 'availability', 'is_featured', 'is_active', 'views', 'purchases')
+    list_filter = ('category', 'gold_color', 'karat', 'style', 'availability', 'is_featured', 'is_active')
+    search_fields = ('name', 'description', 'tags', 'ai_tags')
     prepopulated_fields = {'slug': ('name',)}
-    list_editable = ('is_featured', 'is_active', 'availability')
-    readonly_fields = ('views', 'created_at', 'updated_at')
+    list_editable = ('stock_quantity', 'availability', 'is_featured', 'is_active')
+    readonly_fields = ('views', 'purchases', 'created_at', 'updated_at')
     inlines = [ProductImageInline]
     
     fieldsets = (
         ('Basic Info', {'fields': ('name', 'slug', 'category', 'description')}),
-        ('Gold Specifications', {'fields': ('karat', 'weight_grams')}),
+        ('Gold Specifications', {'fields': ('karat', 'gold_color', 'weight_grams', 'style')}),
+        ('Search & Discovery', {'fields': ('tags', 'ai_tags'), 'description': 'Tags help customers find products. Separate with commas.'}),
         ('Pricing', {'fields': ('price', 'discount_price')}),
+        ('Inventory', {'fields': ('stock_quantity', 'availability')}),
         ('Legacy Images', {'fields': ('image', 'image_2', 'image_3', 'image_4', 'video'), 'description': 'Use the Gallery section below for additional images'}),
-        ('Status', {'fields': ('availability', 'is_featured', 'is_active')}),
-        ('Stats', {'fields': ('views',), 'classes': ('collapse',)}),
+        ('Status', {'fields': ('is_featured', 'is_active')}),
+        ('Stats', {'fields': ('views', 'purchases'), 'classes': ('collapse',)}),
         ('Timestamps', {'fields': ('created_at', 'updated_at'), 'classes': ('collapse',)}),
     )
 
@@ -116,3 +121,36 @@ class CartItemAdmin(admin.ModelAdmin):
     list_display = ('cart', 'product', 'quantity', 'subtotal', 'added_at')
     list_filter = ('added_at',)
     search_fields = ('cart__user__email', 'product__name')
+
+
+@admin.register(SocialMediaPost)
+class SocialMediaPostAdmin(admin.ModelAdmin):
+    list_display = ('platform', 'author_username', 'media_type', 'likes_count', 'is_approved', 'is_featured', 'posted_at')
+    list_filter = ('platform', 'media_type', 'is_approved', 'is_featured', 'posted_at')
+    search_fields = ('author_username', 'caption', 'post_id')
+    list_editable = ('is_approved', 'is_featured')
+    filter_horizontal = ('products',)
+    readonly_fields = ('imported_at', 'updated_at')
+    
+    fieldsets = (
+        ('Platform Info', {'fields': ('platform', 'post_id', 'post_url')}),
+        ('Author', {'fields': ('author_username', 'author_profile_url')}),
+        ('Content', {'fields': ('caption', 'media_url', 'media_type')}),
+        ('Associated Products', {'fields': ('products',)}),
+        ('Engagement', {'fields': ('likes_count', 'comments_count')}),
+        ('Display Settings', {'fields': ('is_approved', 'is_featured')}),
+        ('Timestamps', {'fields': ('posted_at', 'imported_at', 'updated_at')}),
+    )
+
+
+@admin.register(ProductView)
+class ProductViewAdmin(admin.ModelAdmin):
+    list_display = ('product', 'user', 'session_key', 'viewed_at')
+    list_filter = ('viewed_at',)
+    search_fields = ('product__name', 'user__email', 'session_key')
+    readonly_fields = ('product', 'user', 'session_key', 'viewed_at')
+    date_hierarchy = 'viewed_at'
+    
+    def has_add_permission(self, request):
+        return False  # Views are auto-created
+
