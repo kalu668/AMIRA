@@ -16,15 +16,21 @@ def reviews_popup_data(request):
     reviews = Review.objects.filter(
         is_approved=True, 
         is_featured=True
-    ).values(
-        'customer_name', 
-        'customer_location', 
-        'rating', 
-        'content',
-        'customer_image'
     )[:10]
     
-    return JsonResponse({'reviews': list(reviews)})
+    # Serialize reviews with image URLs
+    reviews_data = []
+    for review in reviews:
+        review_dict = {
+            'customer_name': review.customer_name,
+            'customer_location': review.customer_location,
+            'rating': review.rating,
+            'content': review.content,
+            'customer_image': review.customer_image.url if review.customer_image else None
+        }
+        reviews_data.append(review_dict)
+    
+    return JsonResponse({'reviews': reviews_data})
 
 
 @login_required
