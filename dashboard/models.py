@@ -66,22 +66,17 @@ class FAQ(models.Model):
         return self.question
 
 
-class TawkSettings(models.Model):
-    """Tawk.to chat widget configuration"""
-    
-    widget_id = models.CharField(
+class SmartsuppSettings(models.Model):
+    """Smartsupp live chat widget configuration"""
+
+    api_key = models.CharField(
         max_length=255,
         blank=True,
-        help_text="Tawk.to widget ID (found in Tawk account settings)"
-    )
-    property_id = models.CharField(
-        max_length=255,
-        blank=True,
-        help_text="Tawk.to property ID (found in Tawk account settings)"
+        help_text="Smartsupp API token (found in Smartsupp dashboard under Settings > Chat box > API key)"
     )
     is_enabled = models.BooleanField(
         default=True,
-        help_text="Enable/disable Tawk widget on all pages"
+        help_text="Enable/disable Smartsupp widget on all pages"
     )
     show_on_mobile = models.BooleanField(
         default=True,
@@ -93,19 +88,19 @@ class TawkSettings(models.Model):
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    
+
     class Meta:
-        verbose_name = 'Tawk.to Settings'
-        verbose_name_plural = 'Tawk.to Settings'
-    
+        verbose_name = 'Smartsupp Settings'
+        verbose_name_plural = 'Smartsupp Settings'
+
     def __str__(self):
-        return 'Tawk.to Widget Settings'
-    
+        return 'Smartsupp Widget Settings'
+
     def save(self, *args, **kwargs):
         # Ensure only one instance exists
         self.pk = 1
         super().save(*args, **kwargs)
-    
+
     @classmethod
     def get_settings(cls):
         obj, created = cls.objects.get_or_create(pk=1)

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import SiteSettings, FAQ, TawkSettings, LandingPageVideo, StoreVideo, Partner, StoreLocation
+from .models import SiteSettings, FAQ, SmartsuppSettings, LandingPageVideo, StoreVideo, Partner, StoreLocation
 
 
 @admin.register(SiteSettings)
@@ -19,18 +19,18 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         return False
 
 
-@admin.register(TawkSettings)
-class TawkSettingsAdmin(admin.ModelAdmin):
+@admin.register(SmartsuppSettings)
+class SmartsuppSettingsAdmin(admin.ModelAdmin):
     fieldsets = (
-        ('Widget Configuration', {'fields': ('widget_id', 'property_id', 'is_enabled')}),
+        ('Widget Configuration', {'fields': ('api_key', 'is_enabled')}),
         ('Display Settings', {'fields': ('show_on_mobile', 'offline_message')}),
         ('Info', {'fields': ('created_at', 'updated_at'), 'classes': ('collapse',)}),
     )
     readonly_fields = ('created_at', 'updated_at')
-    
+
     def has_add_permission(self, request):
-        return not TawkSettings.objects.exists()
-    
+        return not SmartsuppSettings.objects.exists()
+
     def has_delete_permission(self, request, obj=None):
         return False
 

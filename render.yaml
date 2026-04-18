@@ -28,8 +28,7 @@ services:
       # EMAIL_BACKEND
       # EMAIL_HOST_USER
       # EMAIL_HOST_PASSWORD
-      # TAWK_PROPERTY_ID
-      # TAWK_WIDGET_ID
+      # SMARTSUPP_KEY
 
 databases:
   - name: amira-store-db
