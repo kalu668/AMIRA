@@ -8,7 +8,15 @@ def home(request):
     """Landing page"""
     featured_products = Product.objects.filter(is_active=True, is_featured=True)[:8]
     categories = Category.objects.filter(is_active=True)[:6]
-    reviews = Review.objects.filter(is_approved=True, show_on_homepage=True)[:6]
+    
+    # Get rotating reviews (top 5 with photos)
+    rotating_reviews = Review.objects.filter(
+        is_approved=True, 
+        show_on_homepage=True
+    ).exclude(
+        customer_image__isnull=True, 
+        customer_image__exact=''
+    ).select_related('product')[:5]
     
     # Get videos
     from dashboard.models import LandingPageVideo, StoreVideo
@@ -18,7 +26,7 @@ def home(request):
     context = {
         'featured_products': featured_products,
         'categories': categories,
-        'reviews': reviews,
+        'rotating_reviews': rotating_reviews,
         'landing_videos': landing_videos,
         'featured_store_videos': featured_store_videos,
     }
