@@ -62,22 +62,3 @@
     }
 }
 </style>
-
-<script>
-/* Hide video cards whose media file does not exist on the server */
-(function () {
-    document.querySelectorAll('.video-showcase-card').forEach(function (card) {
-        var source = card.querySelector('source');
-        if (!source) return;
-        var xhr = new XMLHttpRequest();
-        xhr.open('HEAD', source.src, true);
-        xhr.onload = function () {
-            if (xhr.status === 404 || xhr.status >= 500) {
-                card.style.display = 'none';
-            }
-        };
-        xhr.onerror = function () { card.style.display = 'none'; };
-        xhr.send();
-    });
-})();
-</script>

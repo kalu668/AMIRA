@@ -207,7 +207,7 @@ class Command(BaseCommand):
                             alt_text=f'{product.name} — {variation_type}',
                             order=image_idx,
                         )
-                        pi.image.save(image_file.name, content, save=True)
+                        pi.image.save(image_file.name, content)
                         total_imported += 1
                         self.stdout.write(
                             f'      ✅ [{folder_name}] {product.name} ← {image_file.name}'

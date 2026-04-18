@@ -28,11 +28,13 @@ def home(request):
     
     # Get videos
     from dashboard.models import LandingPageVideo, StoreVideo
+    from django.conf import settings as django_settings
     landing_videos = LandingPageVideo.objects.filter(is_active=True).order_by('order')
     featured_store_videos = StoreVideo.objects.filter(is_active=True, featured=True).order_by('order')
 
-    # Showcase video slot metadata (used by _video_showcase.html)
-    showcase_slots = [
+    # Showcase video slot metadata (used by _video_showcase.html).
+    # Only include slots whose showcase_N.mp4 file actually exists in MEDIA_ROOT/videos/.
+    _video_meta = [
         {'n': 1,  'title': 'Gold Ring Collection',   'desc': 'Explore our stunning range of 22K and 24K gold rings'},
         {'n': 2,  'title': 'Necklace Collection',     'desc': 'Beautiful gold necklaces for every occasion'},
         {'n': 3,  'title': 'Bracelet Collection',     'desc': 'Elegant gold bracelets and bangles'},
@@ -44,6 +46,15 @@ def home(request):
         {'n': 9,  'title': 'Gold Details',            'desc': 'Close-up views of intricate gold work'},
         {'n': 10, 'title': 'Special Occasions',       'desc': 'Perfect jewelry for weddings and celebrations'},
     ]
+    import os as _os
+    _videos_dir = _os.path.join(django_settings.MEDIA_ROOT, 'videos')
+    showcase_slots = [
+        slot for slot in _video_meta
+        if _os.path.isfile(_os.path.join(_videos_dir, f'showcase_{slot["n"]}.mp4'))
+    ]
+    # If no videos have been imported yet, show all slots (browser will hide missing ones)
+    if not showcase_slots:
+        showcase_slots = _video_meta
     
     context = {
         'featured_products': featured_products,
