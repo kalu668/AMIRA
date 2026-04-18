@@ -510,6 +510,7 @@
             const flagElement = document.getElementById('popupCountryFlag');
             const location = review.customer_location || '';
             const flagMap = {
+                // Original
                 'Canada': '🇨🇦', 'Toronto': '🇨🇦',
                 'UK': '🇬🇧', 'London': '🇬🇧',
                 'Spain': '🇪🇸', 'Barcelona': '🇪🇸', 'Madrid': '🇪🇸',
@@ -521,14 +522,42 @@
                 'UAE': '🇦🇪', 'Dubai': '🇦🇪', 'Abu Dhabi': '🇦🇪',
                 'Egypt': '🇪🇬', 'Cairo': '🇪🇬',
                 'Singapore': '🇸🇬',
-                'Saudi Arabia': '🇸🇦', 'Riyadh': '🇸🇦',
-                'India': '🇮🇳', 'Mumbai': '🇮🇳',
-                'USA': '🇺🇸', 'United States': '🇺🇸',
+                'Saudi Arabia': '🇸🇦', 'Riyadh': '🇸🇦', 'Jeddah': '🇸🇦',
+                'India': '🇮🇳', 'Mumbai': '🇮🇳', 'Delhi': '🇮🇳',
+                // Europe
+                'Italy': '🇮🇹', 'Rome': '🇮🇹',
                 'France': '🇫🇷', 'Paris': '🇫🇷',
                 'Germany': '🇩🇪', 'Berlin': '🇩🇪',
-                'Italy': '🇮🇹', 'Rome': '🇮🇹',
+                'Poland': '🇵🇱', 'Warsaw': '🇵🇱',
+                'Denmark': '🇩🇰', 'Copenhagen': '🇩🇰',
+                'Czech': '🇨🇿', 'Prague': '🇨🇿',
+                'Romania': '🇷🇴', 'Bucharest': '🇷🇴',
+                'Russia': '🇷🇺', 'Moscow': '🇷🇺',
+                'Portugal': '🇵🇹', 'Lisbon': '🇵🇹',
+                // Asia
                 'Japan': '🇯🇵', 'Tokyo': '🇯🇵',
-                'Australia': '🇦🇺', 'Sydney': '🇦🇺',
+                'Korea': '🇰🇷', 'Seoul': '🇰🇷',
+                'China': '🇨🇳', 'Shanghai': '🇨🇳',
+                'Vietnam': '🇻🇳', 'Hanoi': '🇻🇳',
+                'Indonesia': '🇮🇩', 'Jakarta': '🇮🇩',
+                'Pakistan': '🇵🇰', 'Islamabad': '🇵🇰',
+                'Oman': '🇴🇲', 'Muscat': '🇴🇲',
+                'Bahrain': '🇧🇭', 'Manama': '🇧🇭',
+                'Iraq': '🇮🇶', 'Baghdad': '🇮🇶',
+                'Syria': '🇸🇾', 'Damascus': '🇸🇾',
+                // Americas
+                'USA': '🇺🇸', 'United States': '🇺🇸', 'Los Angeles': '🇺🇸', 'New York': '🇺🇸', 'Miami': '🇺🇸', 'Chicago': '🇺🇸',
+                'Brazil': '🇧🇷', 'Sao Paulo': '🇧🇷',
+                'Mexico': '🇲🇽', 'Mexico City': '🇲🇽',
+                'Argentina': '🇦🇷', 'Buenos Aires': '🇦🇷',
+                // Africa
+                'Kenya': '🇰🇪', 'Nairobi': '🇰🇪',
+                'Nigeria': '🇳🇬', 'Lagos': '🇳🇬',
+                'Senegal': '🇸🇳', 'Dakar': '🇸🇳',
+                'Mali': '🇲🇱', 'Bamako': '🇲🇱',
+                // Oceania
+                'Australia': '🇦🇺', 'Sydney': '🇦🇺', 'Melbourne': '🇦🇺',
+                'Zealand': '🇳🇿', 'Auckland': '🇳🇿',
             };
             
             let flag = '🌍';
