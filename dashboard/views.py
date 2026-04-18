@@ -71,32 +71,57 @@ def home(request):
     # Get sample collection images (one product image per collection)
     collection_images = {}
     try:
-        # Get random products with gallery images for each collection theme
+        # Get DIFFERENT products with gallery images for each collection theme
         from django.db.models import Q
+        
+        # Wedding - Sets category
         collection_images['wedding'] = Product.objects.filter(
-            Q(name__icontains='bridal') | Q(name__icontains='wedding') | Q(category__name='Sets'),
+            category__name='Sets',
             gallery_images__isnull=False
         ).distinct().first()
+        
+        # Luxury - High weight or high price
         collection_images['luxury'] = Product.objects.filter(
-            Q(weight_grams__gte=20) | Q(price__gte=2000),
+            weight_grams__gte=30,
             gallery_images__isnull=False
+        ).exclude(
+            id=collection_images['wedding'].id if collection_images.get('wedding') else None
         ).distinct().first()
+        
+        # Affordable - Rings category, lower price
         collection_images['affordable'] = Product.objects.filter(
-            price__lte=1000,
+            category__name='Rings',
+            price__lte=1500,
             gallery_images__isnull=False
+        ).exclude(
+            id__in=[p.id for p in collection_images.values() if p]
         ).distinct().first()
+        
+        # New - Earrings (most recent)
         collection_images['new'] = Product.objects.filter(
+            category__name='Earrings',
             gallery_images__isnull=False
+        ).exclude(
+            id__in=[p.id for p in collection_images.values() if p]
         ).distinct().order_by('-created_at').first()
+        
+        # Sale - Bracelets
         collection_images['sale'] = Product.objects.filter(
+            category__name='Bracelets',
             gallery_images__isnull=False
-        ).distinct().order_by('?').first()
-        collection_images['limited'] = Product.objects.filter(
-            Q(karat='24k') | Q(weight_grams__gte=30),
-            gallery_images__isnull=False
+        ).exclude(
+            id__in=[p.id for p in collection_images.values() if p]
         ).distinct().first()
-    except Exception:
-        pass
+        
+        # Limited - Necklaces or Pendants with 24K
+        collection_images['limited'] = Product.objects.filter(
+            Q(category__name='Necklaces') | Q(category__name='Pendants'),
+            gallery_images__isnull=False
+        ).exclude(
+            id__in=[p.id for p in collection_images.values() if p]
+        ).distinct().first()
+    except Exception as e:
+        print(f"Error getting collection images: {e}")
     
     context = {
         'featured_products': featured_products,
