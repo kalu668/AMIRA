@@ -38,5 +38,5 @@ databases:
   - name: amira-store-db
     databaseName: amira_store_db
     user: amira_store_db_user
-    plan: starter
+    plan: free
     region: oregon
