@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Shop - {{ COMPANY_NAME }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="card border-0 shadow-sm" style="border-radius: 15px;">
+                <div class="card-body">
+                    <h5 class="mb-3">Categories</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="{% url 'shop:product_list' %}" class="text-decoration-none {% if not current_category %}fw-bold{% endif %}" style="color: #333;">All Products</a></li>
+                        {% for cat in categories %}
+                        <li class="mb-2"><a href="?category={{ cat.slug }}" class="text-decoration-none {% if current_category == cat.slug %}fw-bold{% endif %}" style="color: #333;">{{ cat.name }}</a></li>
+                        {% endfor %}
+                    </ul>
+                    <hr>
+                    <h5 class="mb-3">Gold Karat</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="?karat=24k" class="text-decoration-none">24K Pure Gold</a></li>
+                        <li class="mb-2"><a href="?karat=22k" class="text-decoration-none">22K Gold</a></li>
+                        <li class="mb-2"><a href="?karat=18k" class="text-decoration-none">18K Gold</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="mb-0">{% if search_query %}Results for "{{ search_query }}"{% else %}All Products{% endif %}</h4>
+                <select class="form-select" style="width: auto;" onchange="location.href='?sort='+this.value">
+                    <option value="-created_at" {% if current_sort == '-created_at' %}selected{% endif %}>Newest</option>
+                    <option value="price" {% if current_sort == 'price' %}selected{% endif %}>Price: Low to High</option>
+                    <option value="-price" {% if current_sort == '-price' %}selected{% endif %}>Price: High to Low</option>
+                </select>
+            </div>
+            <div class="row g-4">
+                {% for product in products %}
+                <div class="col-md-4 col-6">
+                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden; transition: transform 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <a href="{% url 'shop:product_detail' product.slug %}" style="text-decoration: none; color: inherit;">
+                            <div style="position: relative; height: 200px; overflow: hidden; background: #f8f8f8;">
+                                <img 
+                                    src="{% if product.gallery_images.all %}{{ product.gallery_images.first.image.url }}{% elif product.image %}{{ product.image.url }}{% else %}{% static 'images/hero-gold-jewelry.jpg' %}{% endif %}" 
+                                    class="card-img-top" 
+                                    alt="{{ product.name }}" 
+                                    style="height: 100%; object-fit: cover; transition: transform 0.3s ease;"
+                                    onmouseover="this.style.transform='scale(1.05)'"
+                                    onmouseout="this.style.transform='scale(1)'"
+                                    onerror="this.onerror=null; this.src='{% static "images/hero-gold-jewelry.jpg" %}'"
+                                >
+                            </div>
+                        </a>
+                        {% if product.has_discount %}<span class="badge bg-danger position-absolute" style="top: 10px; right: 10px;">-{{ product.discount_percent }}%</span>{% endif %}
+                        <div class="card-body">
+                            <h6>{{ product.name|truncatechars:25 }}</h6>
+                            <p class="text-muted small mb-2">{{ product.category.name }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a href="{% url 'shop:product_detail' product.slug %}" class="btn btn-sm btn-gold w-100">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-gem fa-4x text-muted mb-3"></i>
+                    <h5>No products found</h5>
+                    <p class="text-muted">Check back soon for new arrivals!</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% if products.has_other_pages %}
+            <nav class="mt-5">
+                <ul class="pagination justify-content-center">
+                    {% if products.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ products.previous_page_number }}">Previous</a></li>{% endif %}
+                    <li class="page-item active"><span class="page-link">{{ products.number }}</span></li>
+                    {% if products.has_next %}<li class="page-item"><a class="page-link" href="?page={{ products.next_page_number }}">Next</a></li>{% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

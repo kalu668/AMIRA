@@ -1,0 +1,197 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Shopping Cart - {{ COMPANY_NAME }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    @keyframes pulse {
+        0%, 100% { 
+            transform: translateY(-50%) scale(1);
+            opacity: 1;
+        }
+        50% { 
+            transform: translateY(-50%) scale(1.2);
+            opacity: 0.8;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .cart-container {
+            padding: 12px !important;
+        }
+        
+        .cart-item {
+            padding: 12px !important;
+            margin-bottom: 8px;
+            background: #f8f8f8;
+            border-radius: 8px;
+        }
+        
+        .sticky-checkout {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 2px solid #D4AF37;
+            padding: 12px;
+            box-shadow: 0 -3px 15px rgba(0,0,0,0.15);
+            z-index: 100;
+        }
+        
+        .main-content {
+            padding-bottom: 130px;
+        }
+    }
+    
+    @media (min-width: 769px) {
+        .main-content {
+            padding-bottom: 0;
+        }
+        
+        .sticky-checkout {
+            display: none !important;
+        }
+    }
+    
+    .btn-quantity {
+        width: 36px;
+        height: 36px;
+        padding: 4px !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid cart-container">
+    <div class="main-content">
+        <h2 class="mb-4" style="margin-top: 20px;"><i class="fas fa-shopping-cart me-2" style="color: var(--gold);"></i>Shopping Cart</h2>
+        
+        {% if cart.items.all %}
+        <div class="row gy-3">
+            <div class="col-lg-8 col-12">
+                <div class="card border-0 shadow-sm" style="border-radius: 12px;">
+                    <div class="card-body p-0">
+                        {% for item in cart.items.all %}
+                        <div class="cart-item d-flex gap-3">
+                            {% include '_product_image.html' with product=item.product size='90px' classes='rounded' extra_style='flex-shrink: 0;' %}
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">{{ item.product.name }}</h6>
+                                <small class="text-muted d-block mb-2">{{ item.product.category.name }}</small>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <form action="{% url 'shop:update_cart_item' item.id %}" method="post" class="d-inline">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="decrease">
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary btn-quantity">
+                                                <i class="fas fa-minus" style="font-size: 0.75rem;"></i>
+                                            </button>
+                                        </form>
+                                        <span class="fw-bold" style="min-width: 32px; text-align: center;">{{ item.quantity }}</span>
+                                        <form action="{% url 'shop:update_cart_item' item.id %}" method="post" class="d-inline">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="increase">
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary btn-quantity">
+                                                <i class="fas fa-plus" style="font-size: 0.75rem;"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                    <div class="text-end">
+                                        <form action="{% url 'shop:update_cart_item' item.id %}" method="post" class="d-inline">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="remove">
+                                            <button type="submit" class="btn btn-sm btn-link text-danger p-0">Remove</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order Summary -->
+            <div class="col-lg-4 col-12">
+                <div class="card border-0 shadow-sm" style="border-radius: 12px; position: sticky; top: 100px;">
+                    <div class="card-body p-4">
+                        <h5 class="mb-4">Order Summary</h5>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Items</span>
+                            <span class="fw-bold">{{ cart.total_items }} item{{ cart.total_items|pluralize }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Shipping</span>
+                            <span class="text-muted"><small>You pay shipping company</small></span>
+                        </div>
+                        <div class="mb-4" style="padding-top: 12px; border-top: 1px solid #e0e0e0;">
+                            <p class="text-muted mb-0"><small><i class="fas fa-info-circle me-1"></i>Final pricing will be calculated based on current gold rates</small></p>
+                        </div>
+                        
+                        <!-- Crypto Payment Notice -->
+                        <div class="alert mb-3" style="background: linear-gradient(135deg, #16213e 0%, #0f0f1e 100%); border: 2px solid #D4AF37; border-radius: 12px; padding: 15px;">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="fab fa-bitcoin" style="font-size: 1.5rem; color: #D4AF37; margin-top: 3px;"></i>
+                                <div style="color: #fff; font-size: 0.9rem;">
+                                    <h6 class="mb-1" style="color: #D4AF37; font-weight: 700; font-size: 1rem;">Crypto Payment Only</h6>
+                                    <p class="mb-2" style="line-height: 1.5; margin-bottom: 8px;">
+                                        We accept <strong>BTC, ETH, USDT, USDC, BNB, LTC & XRP</strong>. Click below to proceed with payment.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Proceed to Payment Button -->
+                        <a href="{% url 'shop:payment_details' %}" class="btn btn-gold w-100 py-3 fw-bold d-none d-lg-block" style="position: relative; margin-bottom: 12px; font-size: 1.1rem;">
+                            <i class="fas fa-lock me-2"></i>Proceed to Payment
+                        </a>
+                        
+                        <button onclick="openSmartsuppChat()" class="btn btn-outline-secondary w-100 py-3 fw-600 d-none d-lg-block" style="position: relative;">
+                            <i class="fas fa-comments me-2"></i>Need Help? Chat Support
+                        </button>
+                        <a href="{% url 'shop:product_list' %}" class="btn btn-outline-secondary w-100 mt-3">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sticky Payment Button (Mobile Only) -->
+        <div class="sticky-checkout d-lg-none">
+            <a href="{% url 'shop:payment_details' %}" class="btn btn-gold w-100 py-3" style="font-weight: 700; font-size: 1.1rem;">
+                <i class="fas fa-lock me-2"></i>Proceed to Payment ({{ cart.total_items }} item{{ cart.total_items|pluralize }})
+            </a>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-shopping-cart fa-4x mb-4 text-muted"></i>
+            <h4>Your cart is empty</h4>
+            <p class="text-muted mb-4">Looks like you haven't added any items yet.</p>
+            <a href="{% url 'shop:product_list' %}" class="btn btn-gold">
+                <i class="fas fa-gem me-2"></i>Browse Products
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+function openSmartsuppChat() {
+    // Check if Smartsupp is loaded
+    if (typeof smartsupp === 'function') {
+        smartsupp('chat:open');
+        console.log('✅ Smartsupp chat opened');
+    } else {
+        console.error('❌ Smartsupp not loaded yet');
+        alert('Chat widget is loading... Please try again in a moment or refresh the page.');
+    }
+}
+</script>
+{% endblock %}

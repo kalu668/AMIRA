@@ -1,0 +1,757 @@
+<!-- Modern Premium Footer -->
+<footer class="footer-premium">
+    <!-- Newsletter CTA Section -->
+    <div class="footer-newsletter-section">
+        <div class="footer-newsletter-container">
+            <div class="newsletter-content">
+                <div class="newsletter-icon">💌</div>
+                <div class="newsletter-text">
+                    <h3>Join Our VIP Gold Club</h3>
+                    <p>Get 15% off your first order + exclusive access to new collections</p>
+                </div>
+            </div>
+            <form class="newsletter-form-modern" method="post" action="{% url 'shop:newsletter_signup' %}">
+                {% csrf_token %}
+                <div class="newsletter-input-group">
+                    <i class="fas fa-envelope newsletter-input-icon"></i>
+                    <input 
+                        type="email" 
+                        name="email" 
+                        class="newsletter-input-modern" 
+                        placeholder="Enter your email address"
+                        required
+                    >
+                    <button type="submit" class="newsletter-btn-modern">
+                        <span>Subscribe Now</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <p class="newsletter-privacy">🔒 100% privacy protected. Unsubscribe anytime.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Footer Content -->
+    <div class="footer-main-premium">
+        <div class="footer-grid">
+            <!-- About Column -->
+            <div class="footer-col footer-about">
+                <div class="footer-logo">
+                    <i class="fas fa-gem"></i>
+                    <span>{{ COMPANY_NAME|default:"Amira Jewelers" }}</span>
+                </div>
+                <p class="footer-tagline">
+                    Your trusted destination for premium gold jewelry.<br>
+                    Quality, authenticity, and elegance since 1995.
+                </p>
+                
+                <!-- Trust Badges -->
+                <div class="trust-badges">
+                    <div class="trust-badge">
+                        <i class="fas fa-certificate"></i>
+                        <span>Certified</span>
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure</span>
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Authentic</span>
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fas fa-award"></i>
+                        <span>Premium</span>
+                    </div>
+                </div>
+
+                <!-- Social Media -->
+                <div class="footer-social-premium">
+                    <h4>Follow Our Journey</h4>
+                    <div class="social-links-premium">
+                        <a href="https://facebook.com/amirajewelers" target="_blank" class="social-link-premium facebook" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com/amirajewelers" target="_blank" class="social-link-premium instagram" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://tiktok.com/@amirajewelers" target="_blank" class="social-link-premium tiktok" aria-label="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://twitter.com/amirajewelers" target="_blank" class="social-link-premium twitter" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://youtube.com/@amirajewelers" target="_blank" class="social-link-premium youtube" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-col">
+                <h4 class="footer-heading">
+                    <i class="fas fa-compass"></i>
+                    Quick Links
+                </h4>
+                <ul class="footer-links-premium">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'shop:product_list' %}">Shop All Jewelry</a></li>
+                    <li><a href="{% url 'shop:product_list' %}?collection=wedding">Wedding Collection</a></li>
+                    <li><a href="{% url 'shop:product_list' %}?sale=true">Special Offers</a></li>
+                    <li><a href="{% url 'dashboard:about' %}">About Us</a></li>
+                    <li><a href="{% url 'reviews:review_list' %}">Customer Reviews</a></li>
+                    <li><a href="{% url 'dashboard:stores' %}">Store Locations</a></li>
+                    <li><a href="{% url 'dashboard:partners' %}">Our Partners</a></li>
+                </ul>
+            </div>
+
+            <!-- Customer Care -->
+            <div class="footer-col">
+                <h4 class="footer-heading">
+                    <i class="fas fa-headset"></i>
+                    Customer Care
+                </h4>
+                <ul class="footer-links-premium">
+                    <li><a href="{% url 'dashboard:contact' %}">Contact Us</a></li>
+                    <li><a href="{% url 'dashboard:faq' %}">FAQs</a></li>
+                    <li><a href="#">Shipping Information</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="{% url 'dashboard:certificate' %}">Certificate Verification</a></li>
+                    <li><a href="{% url 'dashboard:terms' %}">Terms & Conditions</a></li>
+                    <li><a href="{% url 'dashboard:privacy' %}">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="footer-col">
+                <h4 class="footer-heading">
+                    <i class="fas fa-phone-alt"></i>
+                    Get In Touch
+                </h4>
+                
+                <div class="contact-info-premium">
+                    <div class="contact-item-premium">
+                        <div class="contact-icon-wrapper">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <strong>Call Us</strong>
+                            <p>{{ COMPANY_PHONE|default:"+1 (234) 567-8900" }}</p>
+                            <small>Mon-Sat: 9AM - 6PM</small>
+                        </div>
+                    </div>
+
+                    <div class="contact-item-premium">
+                        <div class="contact-icon-wrapper">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <strong>Email Us</strong>
+                            <p>{{ COMPANY_EMAIL|default:"info@amirajewelers.com" }}</p>
+                            <small>24h response time</small>
+                        </div>
+                    </div>
+
+                    <div class="contact-item-premium">
+                        <div class="contact-icon-wrapper">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <strong>Visit Us</strong>
+                            <p>{{ COMPANY_ADDRESS|default:"Dubai Gold Souk, UAE" }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="payment-section">
+                    <h5>We Accept</h5>
+                    <div class="payment-icons-premium">
+                        <div class="payment-icon-premium" title="Credit Cards">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="payment-icon-premium" title="PayPal">
+                            <i class="fab fa-paypal"></i>
+                        </div>
+                        <div class="payment-icon-premium" title="Bitcoin">
+                            <i class="fab fa-bitcoin"></i>
+                        </div>
+                        <div class="payment-icon-premium" title="Ethereum">
+                            <i class="fab fa-ethereum"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Bottom Bar -->
+    <div class="footer-bottom-premium">
+        <div class="footer-bottom-container">
+            <div class="footer-copyright-premium">
+                <i class="fas fa-gem"></i>
+                <span>&copy; {% now "Y" %} {{ COMPANY_NAME|default:"Amira Jewelers" }}. All rights reserved.</span>
+            </div>
+            <div class="footer-legal-links">
+                <a href="{% url 'dashboard:terms' %}">Terms</a>
+                <span class="separator">•</span>
+                <a href="{% url 'dashboard:privacy' %}">Privacy</a>
+                <span class="separator">•</span>
+                <a href="#">Sitemap</a>
+                <span class="separator">•</span>
+                <a href="#">Accessibility</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Premium Footer Styles -->
+<style>
+/* Newsletter CTA Section */
+.footer-newsletter-section {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 60px 20px;
+    border-top: 3px solid #D4AF37;
+}
+
+.footer-newsletter-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.newsletter-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+    min-width: 300px;
+}
+
+.newsletter-icon {
+    font-size: 3.5rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.newsletter-text h3 {
+    color: #D4AF37;
+    font-size: 1.8rem;
+    margin: 0 0 8px 0;
+    font-weight: 700;
+}
+
+.newsletter-text p {
+    color: rgba(255,255,255,0.8);
+    margin: 0;
+    font-size: 1rem;
+}
+
+.newsletter-form-modern {
+    flex: 1;
+    min-width: 300px;
+    max-width: 500px;
+}
+
+.newsletter-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 50px;
+    padding: 8px 8px 8px 20px;
+    border: 2px solid rgba(212,175,55,0.3);
+    transition: all 0.3s ease;
+}
+
+.newsletter-input-group:focus-within {
+    border-color: #D4AF37;
+    box-shadow: 0 0 30px rgba(212,175,55,0.3);
+}
+
+.newsletter-input-icon {
+    color: #D4AF37;
+    margin-right: 12px;
+    font-size: 1.1rem;
+}
+
+.newsletter-input-modern {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1rem;
+    padding: 12px 0;
+    outline: none;
+}
+
+.newsletter-input-modern::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+
+.newsletter-btn-modern {
+    background: linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%);
+    color: #1a1a2e;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+}
+
+.newsletter-btn-modern:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(212,175,55,0.4);
+}
+
+.newsletter-btn-modern i {
+    transition: transform 0.3s ease;
+}
+
+.newsletter-btn-modern:hover i {
+    transform: translateX(5px);
+}
+
+.newsletter-privacy {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.85rem;
+    margin: 10px 0 0 0;
+    text-align: center;
+}
+
+/* Main Footer */
+.footer-premium {
+    background: #0f0f1e;
+}
+
+.footer-main-premium {
+    background: linear-gradient(180deg, #16213e 0%, #0f0f1e 100%);
+    padding: 60px 20px;
+}
+
+.footer-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 50px;
+}
+
+/* Footer About Column */
+.footer-about {
+    padding-right: 20px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.footer-logo i {
+    font-size: 2rem;
+    color: #D4AF37;
+}
+
+.footer-logo span {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+.footer-tagline {
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+}
+
+/* Trust Badges */
+.trust-badges {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.trust-badge {
+    background: rgba(212,175,55,0.1);
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.trust-badge:hover {
+    background: rgba(212,175,55,0.2);
+    border-color: #D4AF37;
+    transform: translateY(-3px);
+}
+
+.trust-badge i {
+    color: #D4AF37;
+    font-size: 1.3rem;
+}
+
+.trust-badge span {
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Social Media Premium */
+.footer-social-premium {
+    margin-top: 30px;
+}
+
+.footer-social-premium h4 {
+    color: rgba(255,255,255,0.9);
+    font-size: 1rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.social-links-premium {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.social-link-premium {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 2px solid transparent;
+}
+
+.social-link-premium.facebook {
+    background: #1877f2;
+    color: #fff;
+}
+
+.social-link-premium.instagram {
+    background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: #fff;
+}
+
+.social-link-premium.tiktok {
+    background: #000;
+    color: #fff;
+}
+
+.social-link-premium.twitter {
+    background: #1da1f2;
+    color: #fff;
+}
+
+.social-link-premium.youtube {
+    background: #ff0000;
+    color: #fff;
+}
+
+.social-link-premium:hover {
+    transform: scale(1.15) rotate(5deg);
+    box-shadow: 0 8px 25px rgba(212,175,55,0.4);
+    border-color: #D4AF37;
+}
+
+/* Footer Headings */
+.footer-heading {
+    color: #D4AF37;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-heading i {
+    font-size: 1.2rem;
+}
+
+/* Footer Links */
+.footer-links-premium {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links-premium li {
+    margin-bottom: 12px;
+}
+
+.footer-links-premium a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    display: inline-block;
+    position: relative;
+    padding-left: 15px;
+}
+
+.footer-links-premium a::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    opacity: 0;
+    transition: all 0.3s ease;
+    color: #D4AF37;
+}
+
+.footer-links-premium a:hover {
+    color: #D4AF37;
+    padding-left: 20px;
+}
+
+.footer-links-premium a:hover::before {
+    opacity: 1;
+}
+
+/* Contact Info Premium */
+.contact-info-premium {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-item-premium {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.contact-icon-wrapper {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-icon-wrapper i {
+    color: #0f0f1e;
+    font-size: 1.1rem;
+}
+
+.contact-details strong {
+    color: rgba(255,255,255,0.9);
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.contact-details p {
+    color: #D4AF37;
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.contact-details small {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.85rem;
+}
+
+/* Payment Section */
+.payment-section {
+    margin-top: 30px;
+}
+
+.payment-section h5 {
+    color: rgba(255,255,255,0.9);
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.payment-icons-premium {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.payment-icon-premium {
+    width: 50px;
+    height: 35px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.payment-icon-premium i {
+    color: #D4AF37;
+    font-size: 1.3rem;
+}
+
+.payment-icon-premium:hover {
+    background: rgba(212,175,55,0.1);
+    border-color: #D4AF37;
+    transform: translateY(-3px);
+}
+
+/* Footer Bottom */
+.footer-bottom-premium {
+    background: #0a0a15;
+    padding: 25px 20px;
+    border-top: 1px solid rgba(212,175,55,0.2);
+}
+
+.footer-bottom-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-copyright-premium {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-copyright-premium i {
+    color: #D4AF37;
+}
+
+.footer-legal-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-legal-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.footer-legal-links a:hover {
+    color: #D4AF37;
+}
+
+.footer-legal-links .separator {
+    color: rgba(255,255,255,0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-newsletter-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .newsletter-content {
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .newsletter-text h3 {
+        font-size: 1.5rem;
+    }
+
+    .newsletter-form-modern {
+        width: 100%;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .footer-about {
+        padding-right: 0;
+    }
+
+    .trust-badges {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .footer-bottom-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-legal-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-newsletter-section {
+        padding: 40px 15px;
+    }
+
+    .newsletter-icon {
+        font-size: 2.5rem;
+    }
+
+    .newsletter-text h3 {
+        font-size: 1.3rem;
+    }
+
+    .newsletter-btn-modern span {
+        display: none;
+    }
+
+    .newsletter-btn-modern {
+        padding: 12px 20px;
+    }
+
+    .trust-badges {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .social-links-premium {
+        justify-content: center;
+    }
+}
+</style>

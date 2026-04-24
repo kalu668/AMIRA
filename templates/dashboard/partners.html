@@ -1,0 +1,315 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Partners - Amira Jewelers{% endblock %}
+
+{% block content %}
+<style>
+    .partners-hero {
+        background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 100%);
+        padding: 60px 0;
+        text-align: center;
+        color: #1a1a1a;
+        margin-bottom: 60px;
+    }
+
+    .partners-hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .partners-hero p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .partner-section {
+        margin-bottom: 80px;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #D4AF37;
+        margin-bottom: 40px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .section-title i {
+        font-size: 2.5rem;
+    }
+
+    .partners-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+    }
+
+    .partner-card {
+        background: white;
+        border: 2px solid #f0f0f0;
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .partner-card:hover {
+        transform: translateY(-8px);
+        border-color: #D4AF37;
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+    }
+
+    .partner-logo {
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+        margin-bottom: 15px;
+        background: #f9f9f9;
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .partner-icon-placeholder {
+        width: 120px;
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 10px;
+    }
+
+    .partner-name {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #1a1a1a;
+        margin-bottom: 10px;
+    }
+
+    .partner-description {
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 15px;
+        min-height: 60px;
+    }
+
+    .partner-link {
+        display: inline-block;
+        color: #D4AF37;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .partner-link:hover {
+        color: #B8860B;
+        text-decoration: underline;
+    }
+
+    .partner-link i {
+        margin-left: 5px;
+    }
+
+    .empty-section {
+        text-align: center;
+        padding: 40px;
+        background: #f9f9f9;
+        border-radius: 15px;
+        color: #999;
+    }
+
+    .empty-section i {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        opacity: 0.5;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .partners-hero h1 {
+            font-size: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+        }
+
+        .partners-grid {
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<div class="partners-hero">
+    <div class="container">
+        <h1><i class="fas fa-handshake" style="color: #B8860B;"></i> Our Partners</h1>
+        <p>We partner with the best delivery, payment, and cryptocurrency providers worldwide to ensure your jewelry arrives safely and securely.</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <!-- Delivery Partners -->
+    {% if delivery_partners %}
+    <div class="partner-section">
+        <h2 class="section-title">
+            <i class="fas fa-truck"></i>
+            Delivery & Shipping
+        </h2>
+        <div class="partners-grid">
+            {% for partner in delivery_partners %}
+            <div class="partner-card">
+                {% if partner.logo %}
+                <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="partner-logo">
+                {% else %}
+                <div class="partner-icon-placeholder">
+                    <i class="fas fa-truck fa-3x" style="color: #D4AF37;"></i>
+                </div>
+                {% endif %}
+                <div class="partner-name">{{ partner.name }}</div>
+                <div class="partner-description">{{ partner.description }}</div>
+                {% if partner.website_url %}
+                <a href="{{ partner.website_url }}" target="_blank" rel="noopener noreferrer" class="partner-link">
+                    Visit <i class="fas fa-external-link-alt"></i>
+                </a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Payment Partners -->
+    {% if payment_partners %}
+    <div class="partner-section">
+        <h2 class="section-title">
+            <i class="fas fa-credit-card"></i>
+            Payment Methods
+        </h2>
+        <div class="partners-grid">
+            {% for partner in payment_partners %}
+            <div class="partner-card">
+                {% if partner.logo %}
+                <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="partner-logo">
+                {% else %}
+                <div class="partner-icon-placeholder">
+                    <i class="fas fa-credit-card fa-3x" style="color: #D4AF37;"></i>
+                </div>
+                {% endif %}
+                <div class="partner-name">{{ partner.name }}</div>
+                <div class="partner-description">{{ partner.description }}</div>
+                {% if partner.website_url %}
+                <a href="{{ partner.website_url }}" target="_blank" rel="noopener noreferrer" class="partner-link">
+                    Learn More <i class="fas fa-external-link-alt"></i>
+                </a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Crypto Partners -->
+    {% if crypto_partners %}
+    <div class="partner-section">
+        <h2 class="section-title">
+            <i class="fas fa-bitcoin"></i>
+            Cryptocurrency Partners
+        </h2>
+        <div class="partners-grid">
+            {% for partner in crypto_partners %}
+            <div class="partner-card">
+                {% if partner.logo %}
+                <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="partner-logo">
+                {% else %}
+                <div class="partner-icon-placeholder">
+                    <i class="fab fa-bitcoin fa-3x" style="color: #D4AF37;"></i>
+                </div>
+                {% endif %}
+                <div class="partner-name">{{ partner.name }}</div>
+                <div class="partner-description">{{ partner.description }}</div>
+                {% if partner.website_url %}
+                <a href="{{ partner.website_url }}" target="_blank" rel="noopener noreferrer" class="partner-link">
+                    Visit <i class="fas fa-external-link-alt"></i>
+                </a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Insurance Partners -->
+    {% if insurance_partners %}
+    <div class="partner-section">
+        <h2 class="section-title">
+            <i class="fas fa-shield-alt"></i>
+            Insurance & Protection
+        </h2>
+        <div class="partners-grid">
+            {% for partner in insurance_partners %}
+            <div class="partner-card">
+                {% if partner.logo %}
+                <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="partner-logo">
+                {% else %}
+                <div class="partner-icon-placeholder">
+                    <i class="fas fa-shield-alt fa-3x" style="color: #D4AF37;"></i>
+                </div>
+                {% endif %}
+                <div class="partner-name">{{ partner.name }}</div>
+                <div class="partner-description">{{ partner.description }}</div>
+                {% if partner.website_url %}
+                <a href="{{ partner.website_url }}" target="_blank" rel="noopener noreferrer" class="partner-link">
+                    Learn More <i class="fas fa-external-link-alt"></i>
+                </a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- No Partners Message -->
+    {% if not delivery_partners and not payment_partners and not crypto_partners and not insurance_partners %}
+    <div class="empty-section">
+        <i class="fas fa-briefcase"></i>
+        <h3>Partners Coming Soon</h3>
+        <p>We're adding amazing partners to make your shopping experience even better!</p>
+    </div>
+    {% endif %}
+
+    <!-- Why Choose Our Partners -->
+    <div style="background: #f9f9f9; padding: 60px 0; margin-top: 80px;">
+        <div class="container">
+            <h2 class="text-center mb-5" style="color: #D4AF37; font-size: 2rem;">Why Our Partners?</h2>
+            <div class="row">
+                <div class="col-md-4 text-center mb-4">
+                    <i class="fas fa-check-circle" style="font-size: 3rem; color: #D4AF37; margin-bottom: 20px;"></i>
+                    <h4>Trusted & Reliable</h4>
+                    <p>Each partner is carefully selected for their reliability and commitment to excellence.</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <i class="fas fa-lock" style="font-size: 3rem; color: #D4AF37; margin-bottom: 20px;"></i>
+                    <h4>Secure & Safe</h4>
+                    <p>Your precious jewelry is protected every step of the way with insurance options.</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <i class="fas fa-globe" style="font-size: 3rem; color: #D4AF37; margin-bottom: 20px;"></i>
+                    <h4>Worldwide Coverage</h4>
+                    <p>We partner with providers who deliver to over 200 countries and territories.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

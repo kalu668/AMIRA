@@ -1,0 +1,46 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+.env
+.env.local
+*.log
+
+# Static and Media Files
+staticfiles/
+media/
+static/images/products/
+static/videos/
+
+# Keep only essential static files
+!static/css/
+!static/js/
+!static/images/amira_logo.jpg
+!static/images/hero-gold-jewelry.jpg
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+*.key
+*.pem

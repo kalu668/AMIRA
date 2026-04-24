@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Make Payment - {{ COMPANY_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Payment Header -->
+            <div class="text-center mb-5">
+                <i class="fas fa-lock" style="font-size: 3rem; color: #D4AF37; margin-bottom: 15px;"></i>
+                <h2 class="mb-2">Complete Your Payment</h2>
+                <p class="text-muted">Secure Cryptocurrency Payment</p>
+            </div>
+
+            <!-- Order Summary Card -->
+            <div class="card border-0 shadow-sm mb-4" style="border-radius: 15px;">
+                <div class="card-body p-4">
+                    <h5 class="mb-4"><i class="fas fa-shopping-cart me-2" style="color: #D4AF37;"></i>Order Summary</h5>
+                    
+                    <!-- Cart Items -->
+                    {% for item in cart.items.all %}
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-3" style="border-bottom: 1px solid #f0f0f0;">
+                        <div class="d-flex align-items-center gap-3">
+                            {% include '_product_image.html' with product=item.product size='60px' classes='rounded' %}
+                            <div>
+                                <h6 class="mb-1" style="font-size: 0.95rem;">{{ item.product.name }}</h6>
+                                <small class="text-muted">{{ item.product.category.name }} • Qty: {{ item.quantity }}</small>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    
+                    <!-- Note -->
+                    <div class="mt-4 pt-3" style="border-top: 2px solid #D4AF37;">
+                        <p class="mb-0 text-center" style="color: #fff;"><i class="fas fa-info-circle me-2"></i>Final pricing based on current gold rates will be provided via chat</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Instructions Card -->
+            <div class="card border-0 shadow-sm mb-4" style="border-radius: 15px; background: linear-gradient(135deg, #16213e 0%, #0f0f1e 100%);">
+                <div class="card-body p-4">
+                    <h5 class="mb-4" style="color: #D4AF37;"><i class="fas fa-info-circle me-2"></i>How to Complete Payment</h5>
+                    
+                    <div class="payment-steps">
+                        <div class="step mb-4" style="color: #fff;">
+                            <div class="d-flex gap-3 align-items-start">
+                                <div style="width: 40px; height: 40px; background: #D4AF37; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <strong style="color: #0f0f1e;">1</strong>
+                                </div>
+                                <div>
+                                    <h6 style="color: #D4AF37; margin-bottom: 8px;">Click "Make Payment" Below</h6>
+                                    <p style="margin-bottom: 0; font-size: 0.9rem; line-height: 1.6;">This will open our live chat support</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step mb-4" style="color: #fff;">
+                            <div class="d-flex gap-3 align-items-start">
+                                <div style="width: 40px; height: 40px; background: #D4AF37; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <strong style="color: #0f0f1e;">2</strong>
+                                </div>
+                                <div>
+                                    <h6 style="color: #D4AF37; margin-bottom: 8px;">Get Crypto Wallet Address</h6>
+                                    <p style="margin-bottom: 0; font-size: 0.9rem; line-height: 1.6;">Our support team will provide you with the wallet address for your preferred cryptocurrency (BTC, ETH, USDT, USDC, BNB, LTC, or XRP)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step mb-4" style="color: #fff;">
+                            <div class="d-flex gap-3 align-items-start">
+                                <div style="width: 40px; height: 40px; background: #D4AF37; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <strong style="color: #0f0f1e;">3</strong>
+                                </div>
+                                <div>
+                                    <h6 style="color: #D4AF37; margin-bottom: 8px;">Send Payment</h6>
+                                    <p style="margin-bottom: 0; font-size: 0.9rem; line-height: 1.6;">Transfer the cryptocurrency amount (based on current gold rates) to the provided wallet address</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step" style="color: #fff;">
+                            <div class="d-flex gap-3 align-items-start">
+                                <div style="width: 40px; height: 40px; background: #D4AF37; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <strong style="color: #0f0f1e;">4</strong>
+                                </div>
+                                <div>
+                                    <h6 style="color: #D4AF37; margin-bottom: 8px;">Confirmation & Delivery</h6>
+                                    <p style="margin-bottom: 0; font-size: 0.9rem; line-height: 1.6;">Once payment is confirmed, our admin team will prepare your order and deliver to your location. <strong style="color: #D4AF37;">Shipping costs are paid directly to the shipping company.</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Supported Cryptocurrencies -->
+            <div class="card border-0 shadow-sm mb-4" style="border-radius: 15px;">
+                <div class="card-body p-4">
+                    <h6 class="mb-3"><i class="fab fa-bitcoin me-2" style="color: #D4AF37;"></i>We Accept</h6>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <span class="badge" style="background: #F7931A; padding: 8px 15px; font-size: 0.9rem;">
+                            <i class="fab fa-bitcoin"></i> Bitcoin
+                        </span>
+                        <span class="badge" style="background: #627EEA; padding: 8px 15px; font-size: 0.9rem;">
+                            <i class="fab fa-ethereum"></i> Ethereum
+                        </span>
+                        <span class="badge" style="background: #26A17B; padding: 8px 15px; font-size: 0.9rem;">
+                            💵 USDT
+                        </span>
+                        <span class="badge" style="background: #2775CA; padding: 8px 15px; font-size: 0.9rem;">
+                            💎 USDC
+                        </span>
+                        <span class="badge" style="background: #F3BA2F; padding: 8px 15px; font-size: 0.9rem;">
+                            💰 BNB
+                        </span>
+                        <span class="badge" style="background: #345D9D; padding: 8px 15px; font-size: 0.9rem;">
+                            <i class="fab fa-litecoin-sign"></i> Litecoin
+                        </span>
+                        <span class="badge" style="background: #23292F; padding: 8px 15px; font-size: 0.9rem;">
+                            ⚡ XRP
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-grid gap-3">
+                <button onclick="openSmartsuppChat()" class="btn btn-gold py-3" style="font-size: 1.1rem; font-weight: 600;">
+                    <i class="fas fa-comments me-2"></i>Make Payment ({{ cart.total_items }} item{{ cart.total_items|pluralize }})
+                </button>
+                <a href="{% url 'shop:cart' %}" class="btn btn-outline-secondary py-3">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Cart
+                </a>
+            </div>
+
+            <!-- Security Notice -->
+            <div class="text-center mt-4">
+                <p class="text-muted small mb-0">
+                    <i class="fas fa-shield-alt me-1" style="color: #D4AF37;"></i>
+                    Your payment is secure. We never store your cryptocurrency wallet information.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function openSmartsuppChat() {
+    if (typeof smartsupp === 'function') {
+        smartsupp('chat:open');
+        // Auto-send message
+        setTimeout(function() {
+            if (typeof smartsupp === 'function' && smartsupp.chatReady) {
+                smartsupp('chat:message', 'Hi! I would like to complete my payment for {{ cart.total_items }} item(s). Please provide the crypto wallet address and current pricing.');
+            }
+        }, 1500);
+        console.log('✅ Smartsupp chat opened with payment inquiry');
+    } else {
+        console.error('❌ Smartsupp not loaded yet');
+        alert('Chat widget is loading... Please try again in a moment or refresh the page.');
+    }
+}
+</script>
+{% endblock %}

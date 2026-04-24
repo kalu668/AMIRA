@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Support - {{ COMPANY_NAME }}{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+    <i class="fas fa-headset fa-5x mb-4" style="color: #D4AF37;"></i>
+    <h1>Need Help?</h1>
+    <p class="lead mb-4">Our support team is ready to assist you!</p>
+    <p>Click the <strong>chat button</strong> in the bottom corner to start a conversation with us.</p>
+    <p>Or email us at <a href="mailto:{{ COMPANY_EMAIL }}" style="color: #D4AF37;">{{ COMPANY_EMAIL }}</a></p>
+</div>
+{% endblock %}

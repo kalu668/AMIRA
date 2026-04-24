@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ product.name }} - {{ COMPANY_NAME }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'shop:product_list' %}">Shop</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'shop:category_detail' product.category.slug %}">{{ product.category.name }}</a></li>
+            <li class="breadcrumb-item active">{{ product.name }}</li>
+        </ol>
+    </nav>
+    <div class="row">
+        <!-- Image Gallery (Left) -->
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow-sm" style="border-radius: 15px; overflow: hidden; position: relative;">
+                <!-- Main Image with Zoom -->
+                <div style="position: relative; overflow: hidden; height: 400px; background: #f8f8f8;">
+                    <img 
+                        id="mainImage" 
+                        src="{% if product.gallery_images.all %}{{ product.gallery_images.first.image.url }}{% elif product.image %}{{ product.image.url }}{% else %}{% static 'images/hero-gold-jewelry.jpg' %}{% endif %}" 
+                        class="img-fluid" 
+                        alt="{{ product.name }}"
+                        style="width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; transition: transform 0.3s ease;"
+                        onerror="this.onerror=null; this.src='{% static "images/hero-gold-jewelry.jpg" %}'"
+                    >
+                </div>
+                
+                <!-- Zoom Modal -->
+                <div id="zoomModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; align-items: center; justify-content: center;">
+                    <button onclick="document.getElementById('zoomModal').style.display='none'" style="position: absolute; top: 20px; right: 30px; background: none; border: none; color: white; font-size: 28px; cursor: pointer;">&times;</button>
+                    <img id="zoomImage" src="" style="max-width: 90%; max-height: 90%; cursor: zoom-out;">
+                </div>
+                
+                <!-- Thumbnail Gallery -->
+                <div class="row g-2 mt-2" style="max-height: 120px; overflow-x: auto; padding: 10px;">
+                    {% for img in product.get_all_images %}
+                    <div class="col-3">
+                        <img 
+                            src="{{ img.url }}" 
+                            class="img-fluid rounded cursor-pointer thumbnail-image" 
+                            alt="{{ product.name }}"
+                            onclick="swapImage(this)"
+                            style="height: 90px; object-fit: cover; border: 2px solid transparent; transition: all 0.2s; cursor: pointer;"
+                            onmouseover="this.style.borderColor='#D4AF37'"
+                            onmouseout="if(this.src !== document.getElementById('mainImage').src) this.style.borderColor='transparent'"
+                        >
+                    </div>
+                    {% empty %}
+                    <p style="text-align: center; color: #999; padding: 20px;">No additional images available</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Details (Right) -->
+        <div class="col-lg-6">
+            <h1 class="mb-3">{{ product.name }}</h1>
+            <div class="mb-3 p-3 alert alert-info">
+                <i class="fas fa-info-circle"></i> <strong>Price shown on product image</strong> - Our prices include real-time gold rates. Contact us via chat for current pricing.
+            </div>
+            <table class="table">
+                <tr><th width="150">Category</th><td>{{ product.category.name }}</td></tr>
+                <tr><th>Availability</th><td><span class="badge {% if product.availability == 'in_stock' %}bg-success{% elif product.availability == 'low_stock' %}bg-warning{% else %}bg-secondary{% endif %}">{{ product.get_availability_display }}</span></td></tr>
+            </table>
+            <div class="d-grid gap-2">
+                {% if user.is_authenticated %}
+                <a href="{% url 'shop:add_to_cart' product.id %}" class="btn btn-gold btn-lg">
+                    <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                </a>
+                <a href="{% url 'shop:add_to_wishlist' product.id %}" class="btn btn-outline-gold">
+                    <i class="fas fa-heart me-2"></i>{% if in_wishlist %}In Wishlist{% else %}Add to Wishlist{% endif %}
+                </a>
+                {% else %}
+                <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-gold btn-lg">
+                    <i class="fas fa-shopping-cart me-2"></i>Login to Purchase
+                </a>
+                {% endif %}
+                <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#inquiryModal">
+                    <i class="fas fa-comments me-2"></i>Ask a Question
+                </button>
+            </div>
+        </div>
+    </div>
+
+    {% if related_products %}
+    <hr class="my-5">
+    <h3 class="mb-4">Related Products</h3>
+    <div class="row g-4">
+        {% for p in related_products %}
+        <div class="col-md-3 col-6">
+            <div class="card border-0 shadow-sm" style="border-radius: 15px; overflow: hidden;">
+                <a href="{% url 'shop:product_detail' p.slug %}"><img src="{% if p.gallery_images.all %}{{ p.gallery_images.first.image.url }}{% else %}{{ p.image.url }}{% endif %}" class="card-img-top" style="height: 180px; object-fit: cover;"></a>
+                <div class="card-body">
+                    <h6>{{ p.name|truncatechars:20 }}</h6>
+                    <a href="{% url 'shop:product_detail' p.slug %}" class="btn btn-sm btn-gold w-100 mt-2">View</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+<!-- Inquiry Modal -->
+<div class="modal fade" id="inquiryModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="border-radius: 15px;">
+            <div class="modal-header border-0">
+                <h5 class="modal-title">Inquire About This Product</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="{% url 'shop:product_inquiry' product.id %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <p class="text-muted small">Fill out the form below and we'll contact you about purchasing <strong>{{ product.name }}</strong></p>
+                    <div class="mb-3"><label class="form-label">Your Name</label><input type="text" name="name" class="form-control" value="{% if user.is_authenticated %}{{ user.full_name }}{% endif %}" required></div>
+                    <div class="mb-3"><label class="form-label">Email</label><input type="email" name="email" class="form-control" value="{% if user.is_authenticated %}{{ user.email }}{% endif %}" required></div>
+                    <div class="mb-3"><label class="form-label">Phone Number</label><input type="tel" name="phone" class="form-control" value="{% if user.is_authenticated %}{{ user.phone }}{% endif %}" required></div>
+                    <div class="mb-3"><label class="form-label">Message</label><textarea name="message" class="form-control" rows="3" required>I am interested in purchasing {{ product.name }}. Please contact me with more details.</textarea></div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="submit" class="btn btn-gold w-100">Send Inquiry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    #mainImage:hover {
+        transform: scale(1.05);
+    }
+    
+    .thumbnail-image {
+        transition: all 0.2s ease;
+    }
+    
+    .thumbnail-image:hover {
+        border-color: #D4AF37 !important;
+        transform: scale(1.05);
+    }
+</style>
+
+<script>
+    function swapImage(img) {
+        document.getElementById('mainImage').src = img.src;
+    }
+    
+    document.getElementById('mainImage').addEventListener('click', function() {
+        document.getElementById('zoomImage').src = this.src;
+        document.getElementById('zoomModal').style.display = 'flex';
+    });
+</script>
+{% endblock %}

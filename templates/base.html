@@ -1,0 +1,965 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>{% block title %}{{ COMPANY_NAME }} - Premium Gold Jewelry{% endblock %}</title>
+    <meta name="description" content="{% block description %}Discover exquisite gold jewelry at Amira Jewelers. Premium quality rings, necklaces, bracelets, and more.{% endblock %}">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="{% static 'images/amira_logo.jpg' %}">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Main Stylesheet (Mobile-First) -->
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'css/hero-section.css' %}">
+    <link rel="stylesheet" href="{% static 'css/curated-collections.css' %}">
+    <!-- Signup popup CSS removed -->
+    <link rel="stylesheet" href="{% static 'css/faq-section.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer-enhanced.css' %}">
+    <link rel="stylesheet" href="{% static 'css/reviews-carousel.css' %}">
+    <!-- Live activity removed - only using real review testimonials -->
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    
+    {% block extra_css %}{% endblock %}
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#D4AF37">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- Legacy inline styles for backward compatibility -->
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #B8860B;
+            --black: #1a1a1a;
+            --white: #ffffff;
+        }
+        
+        body { 
+            font-family: 'Inter', sans-serif;
+            background-color: #fafafa;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
+            padding: 12px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+        
+        .navbar .container-fluid {
+            padding: 0;
+            max-width: 100%;
+            margin: 0;
+        }
+        
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--gold) !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-left: 20px;
+            margin-right: auto;
+        }
+        
+        .navbar-brand img {
+            height: 42px;
+            width: 42px;
+            object-fit: cover;
+            background: transparent;
+            border-radius: 50%;
+            padding: 0;
+            border: none;
+        }
+        
+        .navbar-brand .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+        
+        .navbar-brand .brand-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--gold);
+        }
+        
+        .navbar-brand .brand-tagline {
+            font-size: 0.6rem;
+            color: rgba(212, 175, 55, 0.7);
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 500;
+            padding: 10px 12px !important;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .nav-link:hover {
+            color: var(--gold) !important;
+            transform: translateY(-2px);
+        }
+        
+        .navbar-nav {
+            gap: 2px;
+            padding-right: 20px;
+        }
+        
+        .navbar-nav .nav-link i {
+            margin-right: 5px !important;
+        }
+        
+        @media (min-width: 992px) {
+            .navbar-nav .nav-item {
+                margin: 0;
+            }
+            
+            .navbar-collapse {
+                flex-grow: 0;
+            }
+        }
+        
+        @media (max-width: 1200px) {
+            .nav-link {
+                padding: 10px 10px !important;
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-width: 1400px) {
+            .nav-link {
+                padding: 10px 11px !important;
+                font-size: 0.88rem;
+            }
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--black);
+            border: none;
+            font-weight: 600;
+            padding: 10px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+            color: var(--black);
+        }
+        
+        .btn-outline-gold {
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+            font-weight: 600;
+            padding: 8px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-gold:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            color: #fff;
+            padding: 60px 0 30px;
+        }
+        
+        .footer h5 {
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .footer a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer a:hover {
+            color: var(--gold);
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+        
+        /* Review Popup */
+        .review-popup {
+            position: fixed;
+            bottom: 100px;
+            left: 20px;
+            max-width: 320px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            padding: 20px;
+            z-index: 1000;
+            animation: slideIn 0.5s ease;
+            display: none;
+        }
+        
+        .review-popup.show {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .review-popup .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: #999;
+            cursor: pointer;
+        }
+        
+        .review-popup .stars {
+            color: var(--gold);
+        }
+        
+        /* Mobile Drawer Navigation - Premium Revamp */
+        @media (max-width: 991px) {
+            /* Full-screen mobile menu */
+            .navbar-collapse {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                max-width: 100%;
+                height: 100vh;
+                background: linear-gradient(160deg, #0a0a0a 0%, #1a1a1a 40%, #0f0f0f 100%);
+                padding: 0;
+                transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                z-index: 9999;
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+            
+            .navbar-collapse.show {
+                right: 0;
+            }
+            
+            .navbar-collapse.collapsing {
+                right: -100%;
+                transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            }
+            
+            /* Blurred overlay */
+            .mobile-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: rgba(0,0,0,0.85);
+                z-index: 9998;
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                transition: opacity 0.4s ease;
+            }
+            
+            .mobile-overlay.show {
+                display: block;
+            }
+            
+            /* Mobile menu header */
+            .navbar-collapse::before {
+                content: '';
+                position: sticky;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 80px;
+                background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.05) 100%);
+                border-bottom: 2px solid rgba(212, 175, 55, 0.25);
+                box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+                z-index: 1;
+                display: block;
+            }
+            
+            /* Navigation list */
+            .navbar-nav {
+                flex-direction: column;
+                width: 100%;
+                padding: 100px 20px 40px;
+                gap: 0;
+            }
+            
+            /* Animated nav items */
+            .nav-item {
+                width: 100%;
+                margin: 0 0 12px 0;
+                opacity: 0;
+                transform: translateX(50px) scale(0.95);
+            }
+            
+            /* Show navigation with stagger */
+            .navbar-collapse.show .nav-item {
+                animation: slideInMobile 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            }
+            
+            .navbar-collapse.show .nav-item:nth-child(1) { animation-delay: 0.05s; }
+            .navbar-collapse.show .nav-item:nth-child(2) { animation-delay: 0.1s; }
+            .navbar-collapse.show .nav-item:nth-child(3) { animation-delay: 0.15s; }
+            .navbar-collapse.show .nav-item:nth-child(4) { animation-delay: 0.2s; }
+            .navbar-collapse.show .nav-item:nth-child(5) { animation-delay: 0.25s; }
+            .navbar-collapse.show .nav-item:nth-child(6) { animation-delay: 0.3s; }
+            .navbar-collapse.show .nav-item:nth-child(7) { animation-delay: 0.35s; }
+            .navbar-collapse.show .nav-item:nth-child(8) { animation-delay: 0.4s; }
+            .navbar-collapse.show .nav-item:nth-child(9) { animation-delay: 0.45s; }
+            .navbar-collapse.show .nav-item:nth-child(10) { animation-delay: 0.5s; }
+            .navbar-collapse.show .nav-item:nth-child(11) { animation-delay: 0.55s; }
+            .navbar-collapse.show .nav-item:nth-child(12) { animation-delay: 0.6s; }
+            
+            @keyframes slideInMobile {
+                to {
+                    opacity: 1;
+                    transform: translateX(0) scale(1);
+                }
+            }
+            
+            /* Nav links - Large touch targets */
+            .nav-link {
+                padding: 18px 24px !important;
+                border-radius: 16px;
+                display: flex;
+                align-items: center;
+                font-size: 17px;
+                font-weight: 500;
+                background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+                margin-bottom: 0;
+                transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+                border: 1.5px solid rgba(255,255,255,0.08);
+                position: relative;
+                overflow: hidden;
+            }
+            
+            /* Shine effect on nav links */
+            .nav-link::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+                transition: left 0.6s;
+            }
+            
+            .nav-link:active::before {
+                left: 100%;
+            }
+            
+            .nav-link:hover,
+            .nav-link:active {
+                background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.1) 100%);
+                border-color: rgba(212, 175, 55, 0.4);
+                transform: translateX(10px) scale(1.02);
+                box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+            }
+            
+            /* Icons */
+            .nav-link i {
+                width: 32px;
+                font-size: 20px;
+                color: var(--gold);
+                margin-right: 16px !important;
+                transition: transform 0.3s;
+            }
+            
+            .nav-link:hover i {
+                transform: scale(1.2) rotate(5deg);
+            }
+            
+            /* Dropdown menu */
+            .dropdown-menu {
+                position: static !important;
+                transform: none !important;
+                background: rgba(0,0,0,0.3);
+                border: 1.5px solid rgba(212, 175, 55, 0.15);
+                border-radius: 14px;
+                margin-top: 12px;
+                padding: 10px;
+                box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+            }
+            
+            .dropdown-item {
+                color: rgba(255,255,255,0.9) !important;
+                padding: 16px 20px;
+                border-radius: 10px;
+                transition: all 0.25s;
+                font-size: 15px;
+                margin-bottom: 6px;
+            }
+            
+            .dropdown-item:last-child {
+                margin-bottom: 0;
+            }
+            
+            .dropdown-item:hover,
+            .dropdown-item:active {
+                background: linear-gradient(135deg, rgba(212, 175, 55, 0.25) 0%, rgba(212, 175, 55, 0.15) 100%);
+                color: var(--gold) !important;
+                transform: translateX(8px);
+            }
+            
+            .dropdown-item i {
+                color: var(--gold);
+                margin-right: 12px;
+                width: 20px;
+            }
+            
+            /* Sign Up button */
+            .btn-gold {
+                width: 100%;
+                margin-top: 20px;
+                padding: 18px 25px;
+                font-size: 18px;
+                font-weight: 700;
+                box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+                border-radius: 16px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+            
+            .btn-gold:active {
+                transform: scale(0.96);
+            }
+            
+            /* Close button - Floating */
+            .mobile-close-btn {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: rgba(212, 175, 55, 0.15);
+                border: 2px solid rgba(212, 175, 55, 0.4);
+                color: var(--gold);
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                font-size: 24px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                z-index: 10000;
+                box-shadow: 0 6px 25px rgba(212, 175, 55, 0.3);
+            }
+            
+            .mobile-close-btn:hover,
+            .mobile-close-btn:active {
+                background: var(--gold);
+                color: #0a0a0a;
+                transform: rotate(180deg) scale(1.1);
+                box-shadow: 0 8px 35px rgba(212, 175, 55, 0.6);
+            }
+            
+            /* Hamburger menu button */
+            .navbar-toggler {
+                border: 2px solid var(--gold);
+                padding: 10px 14px;
+                border-radius: 10px;
+                transition: all 0.3s;
+                background: rgba(212, 175, 55, 0.1);
+            }
+            
+            .navbar-toggler:hover {
+                background: rgba(212, 175, 55, 0.2);
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+                transform: scale(1.05);
+            }
+            
+            .navbar-toggler:focus {
+                box-shadow: 0 0 0 0.3rem rgba(212, 175, 55, 0.5);
+            }
+            
+            .navbar-toggler-icon {
+                background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(212, 175, 55, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='3' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+                width: 24px;
+                height: 24px;
+            }
+            
+            /* Hero section mobile adjustments */
+            .hero-section {
+                height: 500px;
+            }
+            
+            .hero-title {
+                font-size: 2rem !important;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem !important;
+            }
+            
+            .hero-btn {
+                font-size: 0.9rem !important;
+                padding: 12px 24px !important;
+            }
+            
+            /* Review popup mobile */
+            .review-popup {
+                bottom: 80px;
+                left: 10px;
+                right: 10px;
+                max-width: none;
+                border-radius: 12px;
+                padding: 16px;
+            }
+        }
+        
+        /* Alert Messages */
+        .alert {
+            border-radius: 10px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <img src="{% static 'images/amira_logo.jpg' %}" alt="{{ COMPANY_NAME }}">
+                <div class="brand-text">
+                    <span class="brand-name">{{ COMPANY_NAME }}</span>
+                    <span class="brand-tagline">Premium Gold Jewelry</span>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Mobile Overlay -->
+            <div class="mobile-overlay" id="mobileOverlay"></div>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Mobile Close Button -->
+                <button class="mobile-close-btn d-lg-none" id="mobileCloseBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+                
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}"><i class="fas fa-home me-2"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'shop:product_list' %}"><i class="fas fa-gem me-2"></i>Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'dashboard:about' %}"><i class="fas fa-info-circle me-2"></i>About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'reviews:review_list' %}"><i class="fas fa-star me-2"></i>Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'dashboard:contact' %}"><i class="fas fa-envelope me-2"></i>Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'dashboard:stores' %}"><i class="fas fa-store me-2"></i>Stores</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'dashboard:partners' %}"><i class="fas fa-handshake me-2"></i>Partners</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'dashboard:certificate' %}"><i class="fas fa-certificate me-2"></i>Certificate</a>
+                    </li>
+                    
+                    {% if user.is_authenticated %}
+                        <!-- Cart Icon -->
+                        <li class="nav-item">
+                            <a class="nav-link position-relative" href="{% url 'shop:cart' %}">
+                                <i class="fas fa-shopping-cart me-2"></i><span class="d-lg-none">Cart</span>
+                                <span class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark" 
+                                      id="cartBadge" style="font-size: 0.65rem; display: none;">0</span>
+                            </a>
+                        </li>
+                        
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle me-2"></i>{{ user.first_name }}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="{% url 'dashboard:dashboard' %}"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</a></li>
+                                <li><a class="dropdown-item" href="{% url 'shop:cart' %}"><i class="fas fa-shopping-cart me-2"></i>Cart</a></li>
+                                <li><a class="dropdown-item" href="{% url 'shop:order_history' %}"><i class="fas fa-box me-2"></i>My Orders</a></li>
+                                <li><a class="dropdown-item" href="{% url 'shop:wishlist' %}"><i class="fas fa-heart me-2"></i>Wishlist</a></li>
+                                <li><a class="dropdown-item" href="{% url 'accounts:profile' %}"><i class="fas fa-user me-2"></i>Profile</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{% url 'accounts:logout' %}"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item ms-lg-2">
+                            <a class="nav-link" href="{% url 'accounts:login' %}"><i class="fas fa-sign-in-alt me-2"></i>Login</a>
+                        </li>
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-gold" href="{% url 'accounts:signup' %}"><i class="fas fa-user-plus me-2"></i>Sign Up</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Enhanced Footer -->
+    {% include '_footer_revamped.html' %}
+
+    <!-- Live Activity Feed (FOMO) -->
+    {% include '_live_activity.html' %}
+    
+    
+    <!-- Review Popup -->
+    <div class="review-popup" id="reviewPopup">
+        <button class="close-btn" onclick="closeReviewPopup()">&times;</button>
+        <div class="d-flex align-items-center mb-2">
+            <img src="" alt="" class="rounded-circle me-2" width="40" height="40" id="popupCustomerImage">
+            <div class="flex-grow-1">
+                <div class="d-flex align-items-center">
+                    <strong id="popupCustomerName"></strong>
+                    <span id="popupCountryFlag" class="ms-2" style="font-size: 1.2rem;"></span>
+                </div>
+                <small class="text-muted d-block" id="popupCustomerLocation"></small>
+            </div>
+        </div>
+        <div class="stars mb-2" id="popupStars"></div>
+        <p class="mb-0 small" id="popupContent"></p>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Main JavaScript (Mobile-First) -->
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/reviews-carousel.js' %}"></script>
+    <!-- Live activity removed - only using real review testimonials -->
+    <script src="{% static 'js/hero-carousel.js' %}"></script>
+    <!-- Signup popup removed -->
+    <script src="{% static 'js/faq-accordion.js' %}"></script>
+    
+    <!-- Review Popup Script -->
+    <script>
+        let reviews = [];
+        let currentReviewIndex = 0;
+        
+        async function loadReviews() {
+            try {
+                const response = await fetch('{% url "reviews:popup_data" %}');
+                const data = await response.json();
+                reviews = data.reviews;
+                if (reviews.length > 0) {
+                    showNextReview();
+                }
+            } catch (e) {
+                console.log('Could not load reviews');
+            }
+        }
+        
+        function showNextReview() {
+            if (reviews.length === 0) return;
+            
+            const review = reviews[currentReviewIndex];
+            document.getElementById('popupCustomerName').textContent = review.customer_name;
+            document.getElementById('popupCustomerLocation').textContent = review.customer_location || '';
+            
+            // Set country flag based on location
+            const flagElement = document.getElementById('popupCountryFlag');
+            const location = review.customer_location || '';
+            const flagMap = {
+                // Original Middle East
+                'UAE': '🇦🇪', 'Dubai': '🇦🇪', 'Abu Dhabi': '🇦🇪', 'Sharjah': '🇦🇪',
+                'Saudi Arabia': '🇸🇦', 'Riyadh': '🇸🇦', 'Jeddah': '🇸🇦',
+                'Qatar': '🇶🇦', 'Doha': '🇶🇦',
+                'Kuwait': '🇰🇼', 'Kuwait City': '🇰🇼',
+                'Lebanon': '🇱🇧', 'Beirut': '🇱🇧',
+                'Jordan': '🇯🇴', 'Amman': '🇯🇴',
+                'Egypt': '🇪🇬', 'Cairo': '🇪🇬',
+                'Morocco': '🇲🇦', 'Casablanca': '🇲🇦',
+                'Oman': '🇴🇲', 'Muscat': '🇴🇲',
+                'Bahrain': '🇧🇭', 'Manama': '🇧🇭',
+                'Iraq': '🇮🇶', 'Baghdad': '🇮🇶',
+                'Syria': '🇸🇾', 'Damascus': '🇸🇾',
+                // Europe
+                'UK': '🇬🇧', 'London': '🇬🇧',
+                'France': '🇫🇷', 'Paris': '🇫🇷',
+                'Germany': '🇩🇪', 'Berlin': '🇩🇪',
+                'Italy': '🇮🇹', 'Rome': '🇮🇹', 'Milan': '🇮🇹',
+                'Spain': '🇪🇸', 'Barcelona': '🇪🇸', 'Madrid': '🇪🇸',
+                'Portugal': '🇵🇹', 'Lisbon': '🇵🇹',
+                'Poland': '🇵🇱', 'Warsaw': '🇵🇱',
+                'Denmark': '🇩🇰', 'Copenhagen': '🇩🇰',
+                'Czech': '🇨🇿', 'Prague': '🇨🇿',
+                'Romania': '🇷🇴', 'Bucharest': '🇷🇴',
+                'Russia': '🇷🇺', 'Moscow': '🇷🇺',
+                'Finland': '🇫🇮', 'Helsinki': '🇫🇮',
+                'Sweden': '🇸🇪', 'Stockholm': '🇸🇪',
+                'Norway': '🇳🇴', 'Oslo': '🇳🇴',
+                'Austria': '🇦🇹', 'Vienna': '🇦🇹',
+                'Belgium': '🇧🇪', 'Brussels': '🇧🇪',
+                'Netherlands': '🇳🇱', 'Amsterdam': '🇳🇱',
+                'Greece': '🇬🇷', 'Athens': '🇬🇷',
+                'Hungary': '🇭🇺', 'Budapest': '🇭🇺',
+                'Switzerland': '🇨🇭', 'Zurich': '🇨🇭',
+                // Asia
+                'Singapore': '🇸🇬',
+                'India': '🇮🇳', 'Mumbai': '🇮🇳', 'Delhi': '🇮🇳', 'Bangalore': '🇮🇳',
+                'Pakistan': '🇵🇰', 'Islamabad': '🇵🇰', 'Karachi': '🇵🇰',
+                'Japan': '🇯🇵', 'Tokyo': '🇯🇵', 'Osaka': '🇯🇵',
+                'Korea': '🇰🇷', 'Seoul': '🇰🇷', 'Busan': '🇰🇷',
+                'China': '🇨🇳', 'Shanghai': '🇨🇳', 'Beijing': '🇨🇳',
+                'Vietnam': '🇻🇳', 'Hanoi': '🇻🇳', 'Ho Chi Minh': '🇻🇳',
+                'Thailand': '🇹🇭', 'Bangkok': '🇹🇭',
+                'Indonesia': '🇮🇩', 'Jakarta': '🇮🇩',
+                'Bangladesh': '🇧🇩', 'Dhaka': '🇧🇩',
+                'Cambodia': '🇰🇭', 'Phnom Penh': '🇰🇭',
+                'Myanmar': '🇲🇲', 'Yangon': '🇲🇲',
+                // Americas
+                'USA': '🇺🇸', 'United States': '🇺🇸', 'Los Angeles': '🇺🇸', 'New York': '🇺🇸', 
+                'Miami': '🇺🇸', 'Chicago': '🇺🇸', 'Seattle': '🇺🇸', 'Boston': '🇺🇸', 
+                'San Francisco': '🇺🇸', 'Houston': '🇺🇸', 'Denver': '🇺🇸',
+                'Canada': '🇨🇦', 'Toronto': '🇨🇦', 'Vancouver': '🇨🇦',
+                'Brazil': '🇧🇷', 'Sao Paulo': '🇧🇷', 'Rio de Janeiro': '🇧🇷',
+                'Mexico': '🇲🇽', 'Mexico City': '🇲🇽', 'Monterrey': '🇲🇽',
+                'Argentina': '🇦🇷', 'Buenos Aires': '🇦🇷',
+                'Peru': '🇵🇪', 'Lima': '🇵🇪',
+                'Colombia': '🇨🇴', 'Bogota': '🇨🇴',
+                'Chile': '🇨🇱', 'Santiago': '🇨🇱',
+                // Africa
+                'Kenya': '🇰🇪', 'Nairobi': '🇰🇪',
+                'Nigeria': '🇳🇬', 'Lagos': '🇳🇬', 'Abuja': '🇳🇬',
+                'South Africa': '🇿🇦', 'Johannesburg': '🇿🇦',
+                'Ghana': '🇬🇭', 'Accra': '🇬🇭',
+                'Senegal': '🇸🇳', 'Dakar': '🇸🇳',
+                'Mali': '🇲🇱', 'Bamako': '🇲🇱',
+                'Tanzania': '🇹🇿', 'Dar es Salaam': '🇹🇿',
+                'Ethiopia': '🇪🇹', 'Addis Ababa': '🇪🇹',
+                'Ivory Coast': '🇨🇮', 'Abidjan': '🇨🇮',
+                'Sierra Leone': '🇸🇱', 'Freetown': '🇸🇱',
+                'Sudan': '🇸🇩', 'Khartoum': '🇸🇩',
+                // Oceania
+                'Australia': '🇦🇺', 'Sydney': '🇦🇺', 'Melbourne': '🇦🇺',
+                'Zealand': '🇳🇿', 'Auckland': '🇳🇿',
+            };
+            
+            let flag = '🌍';
+            for (const [key, emoji] of Object.entries(flagMap)) {
+                if (location.includes(key)) {
+                    flag = emoji;
+                    break;
+                }
+            }
+            flagElement.textContent = flag;
+            
+            // Set customer image
+            const customerImg = document.getElementById('popupCustomerImage');
+            if (review.customer_image) {
+                customerImg.src = review.customer_image;
+                customerImg.style.display = 'block';
+                customerImg.onerror = function() {
+                    this.style.display = 'none';
+                };
+            } else {
+                customerImg.style.display = 'none';
+            }
+            
+            document.getElementById('popupContent').textContent = review.content.substring(0, 150) + (review.content.length > 150 ? '...' : '');
+            
+            let stars = '';
+            for (let i = 0; i < 5; i++) {
+                stars += i < review.rating ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
+            }
+            document.getElementById('popupStars').innerHTML = stars;
+            
+            const popup = document.getElementById('reviewPopup');
+            popup.classList.add('show');
+            
+            // Fast rotation: 2 seconds visible, 2 seconds between popups
+            setTimeout(() => {
+                popup.classList.remove('show');
+                currentReviewIndex = (currentReviewIndex + 1) % reviews.length;
+                setTimeout(showNextReview, 2000); // Next popup in 2 seconds
+            }, 2000); // Show for 2 seconds (total 4s cycle)
+        }
+        
+        function closeReviewPopup() {
+            document.getElementById('reviewPopup').classList.remove('show');
+        }
+        
+        // Load reviews after page load
+        setTimeout(loadReviews, 3000);
+    </script>
+    
+    <!-- Cart Count Script -->
+    {% if user.is_authenticated %}
+    <script>
+        async function updateCartBadge() {
+            try {
+                const response = await fetch('{% url "shop:cart_count" %}');
+                const data = await response.json();
+                const badge = document.getElementById('cartBadge');
+                if (data.count > 0) {
+                    badge.textContent = data.count;
+                    badge.style.display = 'inline';
+                } else {
+                    badge.style.display = 'none';
+                }
+            } catch (e) {
+                console.log('Could not update cart count');
+            }
+        }
+        updateCartBadge();
+    </script>
+    {% endif %}
+    
+    {% block extra_js %}{% endblock %}
+    
+    <!-- Smartsupp Live Chat Widget -->
+    {% if smartsupp_enabled %}
+    <script type="text/javascript">
+        console.log('🔧 Loading Smartsupp widget...');
+        var _smartsupp = _smartsupp || {};
+        _smartsupp.key = '{{ smartsupp_api_key }}';
+        window.smartsupp||(function(d) {
+            var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+            s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+            c.type='text/javascript';c.charset='utf-8';c.async=true;
+            c.src='https://www.smartsuppchat.com/loader.js?';
+            c.onload = function() { console.log('✅ Smartsupp loaded successfully!'); };
+            c.onerror = function() { console.error('❌ Smartsupp failed to load'); };
+            s.parentNode.insertBefore(c,s);
+        })(document);
+    </script>
+    <noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
+    {% endif %}
+    
+    <!-- Mobile Drawer Navigation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbarCollapse = document.getElementById('navbarNav');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            
+            // Show overlay when menu opens
+            navbarCollapse.addEventListener('show.bs.collapse', function() {
+                mobileOverlay.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Hide overlay when menu closes
+            navbarCollapse.addEventListener('hide.bs.collapse', function() {
+                mobileOverlay.classList.remove('show');
+                document.body.style.overflow = '';
+            });
+            
+            // Close menu when clicking overlay
+            mobileOverlay.addEventListener('click', function() {
+                const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                    toggle: true
+                });
+            });
+            
+            // Close menu when clicking close button
+            mobileCloseBtn.addEventListener('click', function() {
+                const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                    toggle: true
+                });
+            });
+            
+            // Close menu when clicking a nav link (except dropdown toggles)
+            const navLinks = navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth < 992) {
+                        const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                            toggle: true
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+    
+    <!-- Media Rotation Script (Landing Page Only) -->
+    {% if request.path == '/' %}
+    <script src="{% static 'js/media-rotation.js' %}"></script>
+    {% endif %}
+</body>
+</html>
+

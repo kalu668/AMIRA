@@ -1,0 +1,114 @@
+{% load static %}
+<!-- Rotating Reviews Carousel -->
+{% if rotating_reviews %}
+<section class="reviews-carousel">
+    <div class="container">
+        <h2 class="reviews-carousel__title">
+            <i class="fas fa-star"></i>
+            What Our Customers Say
+            <i class="fas fa-star"></i>
+        </h2>
+        
+        <div class="reviews-carousel__container">
+            <div class="reviews-carousel__track" id="reviewsCarousel">
+                {% for review in rotating_reviews %}
+                <div class="review-card">
+                    <div class="review-card__header">
+                        {% if review.customer_image %}
+                            <img src="{{ review.customer_image.url }}" 
+                                 alt="{{ review.customer_name }}" 
+                                 class="review-card__customer-image"
+                                 loading="lazy">
+                        {% else %}
+                            <div class="review-card__customer-image" style="background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: bold;">
+                                {{ review.customer_name|slice:":1"|upper }}
+                            </div>
+                        {% endif %}
+                        
+                        <div class="review-card__customer-info">
+                            <div class="review-card__customer-name">
+                                {{ review.customer_name }}
+                            </div>
+                            
+                            {% if review.customer_location %}
+                            <div class="review-card__customer-location">
+                                {% if review.country_code %}
+                                    <span style="font-size: 1.1rem; margin-right: 5px;">{{ review.country_code|lower|add:".png"|make_list|join:""|add:"flag-icon-"|add:review.country_code|lower }}</span>
+                                    <img src="https://flagcdn.com/16x12/{{ review.country_code|lower }}.png" 
+                                         alt="{{ review.country_code }}" 
+                                         style="margin-right: 5px; vertical-align: middle;">
+                                {% else %}
+                                    <i class="fas fa-map-marker-alt"></i>
+                                {% endif %}
+                                {{ review.customer_location }}
+                            </div>
+                            {% endif %}
+                            
+                            <div class="review-card__stars">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= review.rating %}
+                                        <i class="fas fa-star"></i>
+                                    {% else %}
+                                        <i class="far fa-star"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card__body">
+                        <i class="fas fa-quote-left review-card__quote-icon"></i>
+                        
+                        <p class="review-card__content">
+                            {{ review.content|truncatewords:50 }}
+                        </p>
+                        
+                        {% if review.product %}
+                        <div class="review-card__product">
+                            {% if review.product.image %}
+                            <img src="{{ review.product.image.url }}" 
+                                 alt="{{ review.product.name }}"
+                                 class="review-card__product-image"
+                                 loading="lazy">
+                            {% endif %}
+                            
+                            <div>
+                                <div class="review-card__product-name">Purchased:</div>
+                                <a href="{% url 'shop:product_detail' review.product.slug %}" 
+                                   class="review-card__product-link">
+                                    {{ review.product.name }}
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div class="reviews-carousel__controls">
+                <button class="reviews-carousel__btn" data-action="prev" aria-label="Previous review">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="reviews-carousel__indicators">
+                    {% for review in rotating_reviews %}
+                    <button class="reviews-carousel__dot {% if forloop.first %}active{% endif %}" 
+                            data-index="{{ forloop.counter0 }}"
+                            aria-label="Go to review {{ forloop.counter }}"></button>
+                    {% endfor %}
+                </div>
+                
+                <button class="reviews-carousel__btn" data-action="next" aria-label="Next review">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Required CSS & JS -->
+<link rel="stylesheet" href="{% static 'css/reviews-carousel.css' %}">
+<script src="{% static 'js/reviews-carousel.js' %}"></script>

@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Amira Jewelers - Premium Gold Jewelry Dubai{% endblock %}
+
+{% block extra_css %}
+<!-- Page-specific CSS already loaded in base.html -->
+{% endblock %}
+
+{% block content %}
+
+<!-- Enhanced Hero Section with Auto-Rotating Carousel -->
+{% include '_hero_section.html' %}
+
+<!-- Rotating Reviews Carousel -->
+{% include '_rotating_reviews.html' %}
+
+<!-- Curated Collections -->
+{% include '_curated_collections.html' %}
+
+<!-- Featured Products -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">Featured Gold Jewelry</h2>
+            <p class="lead text-muted">Handpicked selections from our premium collection</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for product in featured_products %}
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden; transition: all 0.3s ease;">
+                    <a href="{% url 'shop:product_detail' product.slug %}" style="text-decoration: none; color: inherit;">
+                        <div class="position-relative" style="overflow: hidden;">
+                            {% if product.gallery_images.first %}
+                                <img src="{{ product.gallery_images.first.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover; transition: transform 0.5s ease;" onload="this.style.opacity=1" loading="lazy">
+                            {% elif product.image %}
+                                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover; transition: transform 0.5s ease;" onload="this.style.opacity=1" loading="lazy">
+                            {% else %}
+                                <img src="{% static 'images/hero-gold-jewelry.jpg' %}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;">
+                            {% endif %}
+                            
+                            {% if product.availability == 'low_stock' %}
+                                <span class="badge bg-warning text-dark" style="position: absolute; top: 10px; right: 10px;">Low Stock</span>
+                            {% elif product.availability == 'pre_order' %}
+                                <span class="badge bg-info" style="position: absolute; top: 10px; right: 10px;">Pre-Order</span>
+                            {% endif %}
+                            
+                            {% if product.gold_color %}
+                                <span class="badge" style="position: absolute; top: 10px; left: 10px; background: #D4AF37; color: #1a1a1a;">{{ product.get_gold_color_display }}</span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="card-body">
+                            <!-- Product name removed for cleaner look -->
+                            
+                            <div class="d-flex align-items-center mb-2">
+                                {% if product.karat %}
+                                    <span class="badge bg-light text-dark me-2">{{ product.get_karat_display }}</span>
+                                {% endif %}
+                                {% if product.weight_grams %}
+                                    <span class="text-muted" style="font-size: 0.85rem;">{{ product.weight_grams }}g</span>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="text-center mt-2">
+                                <a href="{% url 'shop:product_detail' product.slug %}" class="btn btn-sm w-100" style="background: #D4AF37; color: #1a1a1a; border: none; font-weight: 600;">
+                                    View Details <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">No products available at the moment.</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{% url 'shop:product_list' %}" class="btn btn-lg" style="background: #D4AF37; color: #1a1a1a; border: none; padding: 14px 40px; border-radius: 50px; font-weight: 700;">
+                View All Products <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">Shop by Category</h2>
+            <p class="lead text-muted">Explore our diverse range of gold jewelry</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for item in category_showcase %}
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="card border-0 shadow-sm h-100" style="border-radius: 20px; overflow: hidden; transition: all 0.3s ease;">
+                    <div class="card-body p-0">
+                        <!-- Category Header -->
+                        <div class="p-3 text-center" style="background: linear-gradient(135deg, #D4AF37 0%, #C9A858 100%);">
+                            <h4 class="mb-0 text-white fw-bold">{{ item.category.name }}</h4>
+                        </div>
+                        
+                        <!-- Product Image Grid (2x2) -->
+                        <div class="row g-2 p-2">
+                            {% for product in item.sample_products %}
+                            <div class="col-6">
+                                <div style="position: relative; padding-top: 100%; overflow: hidden; border-radius: 10px;">
+                                    {% if product.gallery_images.first %}
+                                        <img src="{{ product.gallery_images.first.image.url }}" 
+                                             alt="{{ product.name }}" 
+                                             style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;"
+                                             onmouseover="this.style.transform='scale(1.1)'" 
+                                             onmouseout="this.style.transform='scale(1)'"
+                                             loading="lazy">
+                                    {% elif product.image %}
+                                        <img src="{{ product.image.url }}" 
+                                             alt="{{ product.name }}" 
+                                             style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;"
+                                             onmouseover="this.style.transform='scale(1.1)'" 
+                                             onmouseout="this.style.transform='scale(1)'"
+                                             loading="lazy">
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        
+                        <!-- View All Button -->
+                        <div class="p-3 text-center">
+                            <a href="{% url 'shop:category_detail' item.category.slug %}" 
+                               class="btn btn-outline-dark btn-sm px-4 rounded-pill" 
+                               style="font-weight: 600; transition: all 0.3s ease;"
+                               onmouseover="this.style.background='#1a1a1a'; this.style.color='#fff'; this.style.borderColor='#1a1a1a';"
+                               onmouseout="this.style.background='transparent'; this.style.color='#1a1a1a'; this.style.borderColor='#1a1a1a';">
+                                <i class="fas fa-arrow-right me-2"></i>View All {{ item.category.name }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Video Showcase Section -->
+{% include '_video_showcase_simple.html' %}
+
+<!-- FAQ Section -->
+{% include '_faq_section_new.html' %}
+
+<!-- Why Choose Us Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-white">Why Choose Amira Jewelers?</h2>
+            <p class="lead" style="color: rgba(255,255,255,0.8);">Excellence in every detail</p>
+        </div>
+        
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6">
+                <div class="text-center p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-certificate fa-3x" style="color: #D4AF37;"></i>
+                    </div>
+                    <h5 class="text-white fw-bold">100% Authentic</h5>
+                    <p style="color: rgba(255,255,255,0.7);">Certified gold with authenticity guarantee</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="text-center p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-headset fa-3x" style="color: #D4AF37;"></i>
+                    </div>
+                    <h5 class="text-white fw-bold">24/7 Support</h5>
+                    <p style="color: rgba(255,255,255,0.7);">Expert jewelry consultants available</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5" style="background: linear-gradient(135deg, #F4E4BC 0%, #ffffff 100%);">
+    <div class="container text-center">
+        <h2 class="display-5 fw-bold mb-3">Ready to Find Your Perfect Piece?</h2>
+        <p class="lead mb-4">Explore our collection or get in touch with our jewelry experts</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{% url 'shop:product_list' %}" class="btn btn-lg" style="background: #D4AF37; color: #1a1a1a; border: none; padding: 14px 40px; border-radius: 50px; font-weight: 700;">
+                Browse Collection
+            </a>
+            <a href="{% url 'dashboard:contact' %}" class="btn btn-lg btn-outline-dark" style="padding: 14px 40px; border-radius: 50px; font-weight: 700;">
+                Contact Us
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- Page-specific JS already loaded in base.html -->
+{% endblock %}
+
+

@@ -1,0 +1,132 @@
+{% load static %}
+<!-- Enhanced Hero Section with Auto-Rotating Carousel -->
+<section class="hero-section">
+    <div class="hero-carousel">
+        <!-- Slide 1: Premium Collection -->
+        <div class="hero-slide active">
+            <img src="{% static 'images/hero-gold-jewelry.jpg' %}" 
+                 alt="Premium Gold Jewelry" 
+                 class="hero-background">
+            <div class="hero-overlay"></div>
+            <div class="hero-particles"></div>
+            <div class="hero-content">
+                <span class="hero-badge">✨ PREMIUM COLLECTION</span>
+                <h1 class="hero-title">Exquisite Gold Jewelry</h1>
+                <p class="hero-subtitle">
+                    Handcrafted with perfection. Discover our exclusive collection of 24K pure gold masterpieces.
+                </p>
+                <div class="hero-cta">
+                    <a href="{% url 'shop:product_list' %}" class="hero-btn hero-btn-primary">
+                        Shop Now
+                    </a>
+                    <a href="{% url 'dashboard:about' %}" class="hero-btn hero-btn-secondary">
+                        Our Story
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 2: Luxury Collection -->
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1920&q=80" 
+                 alt="Luxury Gold Jewelry" 
+                 class="hero-background">
+            <div class="hero-overlay"></div>
+            <div class="hero-particles"></div>
+            <div class="hero-content">
+                <span class="hero-badge">👑 LUXURY COLLECTION</span>
+                <h1 class="hero-title">Exclusive Elegance</h1>
+                <p class="hero-subtitle">
+                    Premium gold pieces crafted with the finest materials and artistry.
+                </p>
+                <div class="hero-cta">
+                    <a href="{% url 'shop:product_list' %}?collection=luxury" class="hero-btn hero-btn-primary">
+                        View Collection
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 3: Traditional Heritage -->
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=1920&q=80" 
+                 alt="Traditional Gold Jewelry" 
+                 class="hero-background">
+            <div class="hero-overlay"></div>
+            <div class="hero-particles"></div>
+            <div class="hero-content">
+                <span class="hero-badge">🏺 HERITAGE COLLECTION</span>
+                <h1 class="hero-title">Timeless Traditions</h1>
+                <p class="hero-subtitle">
+                    Classic Arabic & Middle Eastern designs passed through generations.
+                </p>
+                <div class="hero-cta">
+                    <a href="{% url 'shop:product_list' %}?collection=traditional" class="hero-btn hero-btn-primary">
+                        Explore Heritage
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4: Modern Brilliance -->
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=1920&q=80" 
+                 alt="Modern Gold Jewelry" 
+                 class="hero-background">
+            <div class="hero-overlay"></div>
+            <div class="hero-particles"></div>
+            <div class="hero-content">
+                <span class="hero-badge">✨ NEW ARRIVALS</span>
+                <h1 class="hero-title">Contemporary Style</h1>
+                <p class="hero-subtitle">
+                    Modern gold designs for the sophisticated individual.
+                </p>
+                <div class="hero-cta">
+                    <a href="{% url 'shop:product_list' %}?collection=new" class="hero-btn hero-btn-primary">
+                        View New Arrivals
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 5: Special Occasions -->
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=1920&q=80" 
+                 alt="Celebration Gold Jewelry" 
+                 class="hero-background">
+            <div class="hero-overlay"></div>
+            <div class="hero-particles"></div>
+            <div class="hero-content">
+                <span class="hero-badge">💎 SPECIAL OCCASIONS</span>
+                <h1 class="hero-title">Celebrate in Gold</h1>
+                <p class="hero-subtitle">
+                    Perfect pieces for weddings, anniversaries, and life's precious moments.
+                </p>
+                <div class="hero-cta">
+                    <a href="{% url 'shop:product_list' %}?collection=wedding" class="hero-btn hero-btn-primary">
+                        Shop Occasions
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Trust Badge -->
+    <div class="hero-trust-badge">
+        <div class="trust-stars">
+            ⭐⭐⭐⭐⭐
+        </div>
+        <div class="trust-text">
+            4.9/5 from 12,500+ happy customers
+        </div>
+    </div>
+    
+    <!-- Carousel Navigation -->
+    <div class="hero-nav">
+        <button class="hero-nav-btn active" aria-label="Slide 1"></button>
+        <button class="hero-nav-btn" aria-label="Slide 2"></button>
+        <button class="hero-nav-btn" aria-label="Slide 3"></button>
+        <button class="hero-nav-btn" aria-label="Slide 4"></button>
+        <button class="hero-nav-btn" aria-label="Slide 5"></button>
+    </div>
+</section>

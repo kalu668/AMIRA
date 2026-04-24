@@ -1,0 +1,23 @@
+{% comment %}
+Product Image with Fallback
+Usage: {% include '_product_image.html' with product=product size='90px' classes='rounded' %}
+{% endcomment %}
+
+{% load static %}
+
+{% if product.image %}
+    <img src="{{ product.image.url }}" 
+         alt="{{ product.name }}" 
+         class="{{ classes|default:'rounded' }}" 
+         style="width: {{ size|default:'100px' }}; height: {{ size|default:'100px' }}; object-fit: cover; {% if extra_style %}{{ extra_style }}{% endif %}"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+    <div class="{{ classes|default:'rounded' }} align-items-center justify-content-center" 
+         style="width: {{ size|default:'100px' }}; height: {{ size|default:'100px' }}; background: linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%); display: none; {% if extra_style %}{{ extra_style }}{% endif %}">
+        <i class="fas fa-gem" style="font-size: calc({{ size|default:'100px' }} / 2.5); color: rgba(255,255,255,0.8);"></i>
+    </div>
+{% else %}
+    <div class="{{ classes|default:'rounded' }} d-flex align-items-center justify-content-center" 
+         style="width: {{ size|default:'100px' }}; height: {{ size|default:'100px' }}; background: linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%); {% if extra_style %}{{ extra_style }}{% endif %}">
+        <i class="fas fa-gem" style="font-size: calc({{ size|default:'100px' }} / 2.5); color: rgba(255,255,255,0.8);"></i>
+    </div>
+{% endif %}

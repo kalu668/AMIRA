@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: amira-jewelers
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn amira_jewelers.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: False
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: amira-jewelers-db
+          property: connectionString
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+    
+    # Persistent disk for media files (ONLY if you want to use local storage instead of Cloudinary)
+    # Uncomment the lines below if NOT using Cloudinary
+    # disk:
+    #   name: amira-media
+    #   mountPath: /opt/render/project/src/media
+    #   sizeGB: 5
+
+databases:
+  - name: amira-jewelers-db
+    databaseName: amira_db
+    user: amira_user
+    plan: free

@@ -1,0 +1,619 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% load static %}
+{% block title %}Buy Premium Gold - Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --gold: #D4AF37;
+        --gold-dark: #B8941F;
+        --gold-light: #FFD700;
+    }
+    
+    /* Hero Section */
+    .hero-buy-section {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        color: white;
+        padding: 40px 20px;
+        border-radius: 16px;
+        margin-bottom: 24px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero-buy-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        opacity: 0.3;
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+    
+    .hero-buy-section h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: var(--gold-light);
+    }
+    
+    .hero-buy-section p {
+        font-size: 1.1rem;
+        margin-bottom: 24px;
+        opacity: 0.9;
+    }
+    
+    .cta-buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    
+    .btn-hero {
+        padding: 14px 28px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+    
+    .btn-hero-primary {
+        background: var(--gold);
+        color: #1a1a1a;
+        border: none;
+    }
+    
+    .btn-hero-primary:hover {
+        background: var(--gold-light);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(212,175,55,0.3);
+    }
+    
+    .btn-hero-secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid var(--gold);
+    }
+    
+    .btn-hero-secondary:hover {
+        background: var(--gold);
+        color: #1a1a1a;
+    }
+    
+    /* Featured Products Carousel */
+    .featured-carousel {
+        margin-bottom: 24px;
+    }
+    
+    .product-carousel {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        padding: 16px 0;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .product-carousel::-webkit-scrollbar {
+        height: 6px;
+    }
+    
+    .product-carousel::-webkit-scrollbar-thumb {
+        background: var(--gold);
+        border-radius: 3px;
+    }
+    
+    .carousel-product-card {
+        flex: 0 0 280px;
+        scroll-snap-align: start;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        transition: transform 0.3s;
+    }
+    
+    .carousel-product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+    
+    .carousel-product-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+    
+    .carousel-product-info {
+        padding: 16px;
+    }
+    
+    .carousel-product-name {
+        font-weight: 600;
+        font-size: 1rem;
+        margin-bottom: 8px;
+    }
+    
+    .carousel-product-specs {
+        font-size: 0.85rem;
+        color: #666;
+        margin-bottom: 12px;
+    }
+    
+    .carousel-product-price {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--gold);
+        margin-bottom: 12px;
+    }
+    
+    /* Info Cards */
+    .info-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+    
+    .info-card {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        border-left: 4px solid var(--gold);
+    }
+    
+    .info-card h3 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .info-card ul {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 16px 0;
+    }
+    
+    .info-card li {
+        padding: 8px 0;
+        padding-left: 24px;
+        position: relative;
+    }
+    
+    .info-card li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: var(--gold);
+        font-weight: bold;
+    }
+    
+    .btn-info-action {
+        width: 100%;
+        padding: 12px;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+    
+    /* Sticky Mobile Actions */
+    @media (max-width: 768px) {
+        .hero-buy-section h1 {
+            font-size: 1.5rem;
+        }
+        
+        .hero-buy-section p {
+            font-size: 0.95rem;
+        }
+        
+        .btn-hero {
+            padding: 12px 20px;
+            font-size: 0.95rem;
+        }
+        
+        .carousel-product-card {
+            flex: 0 0 240px;
+        }
+        
+        .info-cards-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .sticky-chat-btn {
+            position: fixed;
+            bottom: 80px;
+            right: 16px;
+            background: var(--gold);
+            color: #1a1a1a;
+            padding: 14px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 16px rgba(212,175,55,0.4);
+            z-index: 1000;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    }
+    
+    /* Payment Plans */
+    .payment-plans {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+    
+    .plan-card {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        text-align: center;
+        border: 2px solid #e0e0e0;
+        transition: all 0.3s;
+    }
+    
+    .plan-card:hover {
+        border-color: var(--gold);
+        transform: translateY(-4px);
+    }
+    
+    .plan-card.featured {
+        border-color: var(--gold);
+        background: linear-gradient(135deg, #fffdf7 0%, #fff 100%);
+    }
+    
+    .plan-badge {
+        display: inline-block;
+        background: var(--gold);
+        color: #1a1a1a;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+    
+    .plan-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+    
+    .plan-description {
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 16px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-3">
+    <!-- Hero / CTA Section -->
+    <div class="hero-buy-section">
+        <div class="hero-content">
+            <h1>💎 Buy Premium Gold Jewelry</h1>
+            <p>Secure cryptocurrency payments • Worldwide shipping • Flexible payment plans</p>
+            <div class="cta-buttons">
+                <a href="{% url 'shop:product_list' %}" class="btn btn-hero btn-hero-primary">
+                    <i class="fas fa-gem me-2"></i>Browse Collection
+                </a>
+                <button onclick="openSmartsupp()" class="btn btn-hero btn-hero-secondary">
+                    <i class="fas fa-comments me-2"></i>Contact Sales Team
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Featured Products Carousel -->
+    <div class="featured-carousel">
+        <h3 class="mb-3"><i class="fas fa-star text-warning me-2"></i>Featured Gold Products</h3>
+        <div class="product-carousel">
+            {% for product in featured_products %}
+            <div class="carousel-product-card">
+                <img src="{% if product.gallery_images.all %}{{ product.gallery_images.first.image.url }}{% else %}{{ product.image.url }}{% endif %}" 
+                     alt="{{ product.name }}" 
+                     class="carousel-product-image">
+                <div class="carousel-product-info">
+                    <div class="carousel-product-name">{{ product.name }}</div>
+                    <div class="carousel-product-specs">
+                        {{ product.category.name }}
+                    </div>
+                    <div class="carousel-product-price">${{ product.current_price|intcomma }}</div>
+                    <a href="{% url 'shop:product_detail' product.slug %}" class="btn btn-gold w-100 btn-sm">
+                        <i class="fas fa-shopping-cart me-1"></i>View Details
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="alert alert-info">No featured products available. Check back soon!</div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- Payment Plans Section -->
+    <h3 class="mb-3"><i class="fas fa-credit-card me-2"></i>Flexible Payment Options</h3>
+    <div class="payment-plans">
+        <div class="plan-card">
+            <i class="fas fa-wallet fa-3x mb-3" style="color: var(--gold);"></i>
+            <div class="plan-title">Full Payment</div>
+            <div class="plan-description">Pay 100% now and receive your order faster</div>
+            <ul class="list-unstyled text-start">
+                <li><i class="fas fa-check text-success me-2"></i>Immediate processing</li>
+                <li><i class="fas fa-check text-success me-2"></i>Priority shipping</li>
+                <li><i class="fas fa-check text-success me-2"></i>No wait time</li>
+            </ul>
+        </div>
+        
+        <div class="plan-card featured">
+            <span class="plan-badge">🔥 POPULAR</span>
+            <i class="fas fa-calendar-alt fa-3x mb-3" style="color: var(--gold);"></i>
+            <div class="plan-title">50% Deposit Plan</div>
+            <div class="plan-description">Pay 50% now, 50% within 7 days</div>
+            <ul class="list-unstyled text-start">
+                <li><i class="fas fa-check text-success me-2"></i>No interest or fees</li>
+                <li><i class="fas fa-check text-success me-2"></i>7-day payment window</li>
+                <li><i class="fas fa-check text-success me-2"></i>Flexible for budgets</li>
+            </ul>
+        </div>
+        
+        <div class="plan-card">
+            <i class="fas fa-boxes fa-3x mb-3" style="color: var(--gold);"></i>
+            <div class="plan-title">Bulk Orders</div>
+            <div class="plan-description">Discounts for 10+ items</div>
+            <ul class="list-unstyled text-start">
+                <li><i class="fas fa-check text-success me-2"></i>Volume discounts</li>
+                <li><i class="fas fa-check text-success me-2"></i>Custom quotes</li>
+                <li><i class="fas fa-check text-success me-2"></i>Dedicated support</li>
+            </ul>
+            <button onclick="openSmartsupp('bulk')" class="btn btn-gold w-100 mt-2">
+                Request Quote
+            </button>
+        </div>
+    </div>
+    
+    <!-- Info Cards Grid -->
+    <div class="info-cards-grid">
+        <!-- Payment Info -->
+        <div class="info-card">
+            <h3><i class="fab fa-bitcoin"></i> Crypto Payments</h3>
+            <ul>
+                <li>Bitcoin (BTC)</li>
+                <li>Ethereum (ETH)</li>
+                <li>USDT / USDC</li>
+                <li>Other major cryptos</li>
+            </ul>
+            <p class="text-muted" style="font-size: 0.9rem;">
+                <strong>How it works:</strong> Add items to cart, proceed to checkout, 
+                then contact us via chat for wallet address and payment instructions.
+            </p>
+            <button onclick="openSmartsupp('payment')" class="btn btn-gold btn-info-action">
+                <i class="fas fa-comments me-2"></i>Get Payment Details
+            </button>
+        </div>
+        
+        <!-- Shipping Info -->
+        <div class="info-card">
+            <h3><i class="fas fa-shipping-fast"></i> Shipping & Delivery</h3>
+            <ul>
+                <li>Worldwide shipping available</li>
+                <li>Trusted partner companies</li>
+                <li>Full tracking provided</li>
+                <li>Insured shipments</li>
+            </ul>
+            <p class="text-muted" style="font-size: 0.9rem;">
+                <strong>Note:</strong> Shipping costs are calculated separately and paid directly to shipping partners.
+            </p>
+            <a href="{% url 'dashboard:partners' %}" class="btn btn-outline-gold btn-info-action">
+                <i class="fas fa-handshake me-2"></i>View Partners
+            </a>
+        </div>
+        
+        <!-- Support Info -->
+        <div class="info-card">
+            <h3><i class="fas fa-headset"></i> 24/7 Support</h3>
+            <ul>
+                <li>Live chat support</li>
+                <li>Real-time assistance</li>
+                <li>Product consultations</li>
+                <li>Order tracking help</li>
+            </ul>
+            <p class="text-muted" style="font-size: 0.9rem;">
+                Our team is available via Smartsupp chat to answer questions, provide quotes, and assist with orders.
+            </p>
+            <button onclick="openSmartsupp()" class="btn btn-success btn-info-action">
+                <i class="fas fa-comment-dots me-2"></i>Open Live Chat
+            </button>
+        </div>
+    </div>
+    
+    <!-- Quick Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm text-center p-3">
+                <i class="fas fa-box fa-2x mb-2" style="color: var(--gold);"></i>
+                <h4 class="mb-0">{{ order_count }}</h4>
+                <small class="text-muted">Your Orders</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm text-center p-3">
+                <i class="fas fa-heart fa-2x mb-2" style="color: var(--gold);"></i>
+                <h4 class="mb-0">{{ wishlist_count }}</h4>
+                <small class="text-muted">Wishlist Items</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm text-center p-3">
+                <i class="fas fa-shopping-cart fa-2x mb-2" style="color: var(--gold);"></i>
+                <h4 class="mb-0">{{ cart.total_items|default:0 }}</h4>
+                <small class="text-muted">Cart Items</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm text-center p-3">
+                <i class="fas fa-user-clock fa-2x mb-2" style="color: var(--gold);"></i>
+                <small class="text-muted">Member Since</small>
+                <h6 class="mb-0">{{ user.date_joined|date:"M Y" }}</h6>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cart Preview (if items exist) -->
+    {% if cart.items.all %}
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white border-bottom">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-shopping-cart me-2"></i>Your Cart ({{ cart.total_items }})</h5>
+                <a href="{% url 'shop:cart' %}" class="btn btn-sm btn-gold">View Full Cart</a>
+            </div>
+        </div>
+        <div class="card-body">
+            {% for item in cart.items.all|slice:":3" %}
+            <div class="d-flex gap-3 mb-3 pb-3 border-bottom">
+                <img src="{% if item.product.gallery_images.all %}{{ item.product.gallery_images.first.image.url }}{% else %}{{ item.product.image.url }}{% endif %}" 
+                     alt="{{ item.product.name }}" 
+                     style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">
+                <div class="flex-grow-1">
+                    <div class="fw-bold">{{ item.product.name }}</div>
+                    <div class="text-muted small">{{ item.product.karat }} • {{ item.product.weight_grams }}g</div>
+                    <div class="text-warning fw-bold">${{ item.product.current_price }} × {{ item.quantity }}</div>
+                </div>
+            </div>
+            {% endfor %}
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <strong>Total:</strong>
+                <strong style="color: var(--gold); font-size: 1.3rem;">${{ cart.total_price|intcomma }}</strong>
+            </div>
+            <a href="{% url 'shop:checkout' %}" class="btn btn-gold w-100 mt-3">
+                <i class="fas fa-lock me-2"></i>Proceed to Checkout
+            </a>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Recent Orders -->
+    {% if orders %}
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white border-bottom">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Orders</h5>
+                <a href="{% url 'shop:order_history' %}" class="btn btn-sm btn-outline-gold">View All</a>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders|slice:":5" %}
+                        <tr onclick="window.location='{% url 'shop:order_detail' order.id %}'" style="cursor: pointer;">
+                            <td><strong>{{ order.order_number }}</strong></td>
+                            <td>{{ order.created_at|date:"M d, Y" }}</td>
+                            <td class="text-warning fw-bold">${{ order.total|intcomma }}</td>
+                            <td><span class="badge bg-{{ order.status_color }}">{{ order.get_status_display }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Quick Actions -->
+    <div class="row g-2 mb-4">
+        <div class="col-6 col-md-4">
+            <a href="{% url 'shop:product_list' %}" class="btn btn-outline-gold w-100 p-3">
+                <i class="fas fa-gem d-block mb-2 fa-2x"></i>
+                Browse Products
+            </a>
+        </div>
+        <div class="col-6 col-md-4">
+            <a href="{% url 'shop:wishlist' %}" class="btn btn-outline-gold w-100 p-3">
+                <i class="fas fa-heart d-block mb-2 fa-2x"></i>
+                My Wishlist
+            </a>
+        </div>
+        <div class="col-6 col-md-4">
+            <a href="{% url 'shop:order_history' %}" class="btn btn-outline-gold w-100 p-3">
+                <i class="fas fa-box d-block mb-2 fa-2x"></i>
+                Order History
+            </a>
+        </div>
+        <div class="col-6 col-md-4">
+            <a href="{% url 'accounts:profile' %}" class="btn btn-outline-secondary w-100 p-3">
+                <i class="fas fa-user-circle d-block mb-2 fa-2x"></i>
+                My Profile
+            </a>
+        </div>
+        <div class="col-6 col-md-4">
+            <a href="{% url 'dashboard:partners' %}" class="btn btn-outline-secondary w-100 p-3">
+                <i class="fas fa-handshake d-block mb-2 fa-2x"></i>
+                Our Partners
+            </a>
+        </div>
+        <div class="col-6 col-md-4">
+            <button onclick="openSmartsupp()" class="btn btn-success w-100 p-3">
+                <i class="fas fa-comments d-block mb-2 fa-2x"></i>
+                Live Support
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Sticky Chat Button -->
+<button class="sticky-chat-btn d-md-none" onclick="openSmartsupp()">
+    <i class="fas fa-comment-dots me-2"></i>Chat Now
+</button>
+
+<script>
+function openSmartsupp(context = '') {
+    // Check if Smartsupp is loaded
+    if (typeof smartsupp === 'function') {
+        // Open the widget
+        smartsupp('chat:open');
+        
+        // Pre-fill message based on context
+        let message = '';
+        if (context === 'payment') {
+            message = "Hi! I'd like to know more about cryptocurrency payment options and wallet details.";
+        } else if (context === 'bulk') {
+            message = "Hi! I'm interested in placing a bulk order for gold jewelry. Can you provide a quote?";
+        } else {
+            message = "Hi! I'm interested in buying gold jewelry. Can you help me?";
+        }
+        
+        // Set the message (if Smartsupp API supports it)
+        setTimeout(function() {
+            smartsupp('chat:message', message);
+        }, 500);
+    } else {
+        alert('Chat widget is loading... Please try again in a moment.');
+    }
+}
+</script>
+{% endblock %}

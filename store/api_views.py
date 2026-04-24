@@ -1,0 +1,119 @@
+from django.http import JsonResponse
+from django.views.decorators.cache import cache_page
+from django.views.decorators.csrf import csrf_exempt
+from .live_activity import LiveActivity, StockAlert
+from .gold_price_api import get_current_gold_price, get_gold_price_trend
+import random
+
+
+@cache_page(30)  # Cache for 30 seconds
+def live_activities_api(request):
+    """API endpoint for live activities feed"""
+    
+    # Get recent activities
+    activities = LiveActivity.get_recent_activities(limit=10)
+    
+    # Get stock alerts
+    stock_alerts = StockAlert.get_active_alerts(limit=3)
+    
+    # Combine activities
+    activity_list = []
+    
+    for activity in activities:
+        activity_list.append({
+            'activity_type': activity.activity_type,
+            'customer_name': activity.customer_name,
+            'product_name': activity.product_name,
+            'product_id': str(activity.product_id) if activity.product_id else None,
+            'location': activity.location,
+            'created_at': activity.created_at.isoformat(),
+            'is_real': activity.is_real,
+        })
+    
+    for alert in stock_alerts:
+        activity_list.append({
+            'activity_type': 'stock_alert',
+            'product_name': alert.product.name,
+            'product_id': str(alert.product.id),
+            'stock_level': alert.stock_level,
+            'created_at': alert.created_at.isoformat(),
+            'is_real': True,
+        })
+    
+    # Simulate current viewers (random 5-50)
+    current_viewers = random.randint(5, 50)
+    
+    return JsonResponse({
+        'activities': activity_list,
+        'current_viewers': current_viewers,
+        'status': 'success'
+    })
+
+
+@cache_page(300)  # Cache for 5 minutes
+def gold_price_api(request):
+    """API endpoint for live gold prices"""
+    try:
+        price_data = get_current_gold_price()
+        trend_data = get_gold_price_trend()
+        
+        return JsonResponse({
+            'status': 'success',
+            'data': {
+                **price_data,
+                'trend': trend_data
+            }
+        })
+    except Exception as e:
+        return JsonResponse({
+            'status': 'error',
+            'message': str(e)
+        }, status=500)
+
+
+@csrf_exempt
+def newsletter_signup(request):
+    """API endpoint for newsletter signup"""
+    if request.method == 'POST':
+        import json
+        from .models import NewsletterSubscriber
+        try:
+            data = json.loads(request.body)
+            email = data.get('email', '').strip()
+            name = data.get('name', '').strip()
+            
+            if not email:
+                return JsonResponse({
+                    'status': 'error',
+                    'message': 'Email is required'
+                }, status=400)
+            
+            # Create or update subscriber
+            subscriber, created = NewsletterSubscriber.objects.get_or_create(
+                email=email,
+                defaults={'name': name, 'is_active': True}
+            )
+            
+            if not created:
+                if not subscriber.is_active:
+                    # Reactivate subscription
+                    subscriber.is_active = True
+                    subscriber.unsubscribed_at = None
+                    subscriber.save()
+                    message = 'Welcome back! You have been resubscribed to our newsletter.'
+                else:
+                    message = 'You are already subscribed to our newsletter.'
+            else:
+                message = 'Successfully subscribed to newsletter!'
+            
+            return JsonResponse({
+                'status': 'success',
+                'message': message
+            })
+        except Exception as e:
+            return JsonResponse({
+                'status': 'error',
+                'message': str(e)
+            }, status=400)
+    
+    return JsonResponse({'status': 'error', 'message': 'Invalid method'}, status=405)

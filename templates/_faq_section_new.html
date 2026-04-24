@@ -1,0 +1,1232 @@
+{% load static %}
+<!-- FAQ Section - Revamped Premium Design -->
+<section class="faq-section-modern" id="faq">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="faq-header-modern">
+            <span class="faq-badge">❓ FAQ</span>
+            <h2 class="faq-main-title">Frequently Asked Questions</h2>
+            <p class="faq-main-subtitle">
+                Everything you need to know about our premium gold jewelry and services
+            </p>
+            
+            <!-- Search Box with Icon -->
+            <div class="faq-search-box">
+                <i class="fas fa-search search-icon-left"></i>
+                <input 
+                    type="text" 
+                    class="faq-search-modern" 
+                    id="faqSearchInput"
+                    placeholder="Search for answers..."
+                    aria-label="Search FAQs"
+                >
+            </div>
+        </div>
+        
+        <!-- Category Pills -->
+        <div class="faq-category-pills">
+            <button class="faq-pill active" data-category="all">
+                <i class="fas fa-th"></i> All Questions
+            </button>
+            <button class="faq-pill" data-category="gold-types">
+                <i class="fas fa-gem"></i> Gold Types
+            </button>
+            <button class="faq-pill" data-category="shipping">
+                <i class="fas fa-shipping-fast"></i> Shipping
+            </button>
+            <button class="faq-pill" data-category="care">
+                <i class="fas fa-hand-sparkles"></i> Care
+            </button>
+            <button class="faq-pill" data-category="sizing">
+                <i class="fas fa-ruler-combined"></i> Sizing
+            </button>
+            <button class="faq-pill" data-category="custom">
+                <i class="fas fa-palette"></i> Custom
+            </button>
+        </div>
+        
+        <!-- FAQ Grid - 2 Columns -->
+        <div class="faq-grid">
+            <!-- FAQ Card 1 -->
+            <div class="faq-card" data-category="gold-types">
+                <div class="faq-card-header">
+                    <div class="faq-card-icon">💍</div>
+                    <h3 class="faq-card-title">What's the difference between 24K, 22K, and 18K gold?</h3>
+                    <button class="faq-toggle" aria-label="Toggle answer">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="faq-card-body">
+                    <div class="faq-card-content">
+                        <div class="faq-highlight-box">
+                            <h4><i class="fas fa-star"></i> Gold Purity Explained</h4>
+                        </div>
+                        
+                        <div class="gold-types-grid">
+                            <div class="gold-type-card">
+                                <div class="gold-purity">24K</div>
+                                <div class="gold-percent">99.9% Pure</div>
+                                <p>The softest and most valuable, perfect for investment pieces</p>
+                            </div>
+                            <div class="gold-type-card">
+                                <div class="gold-purity">22K</div>
+                                <div class="gold-percent">91.7% Pure</div>
+                                <p>Traditional choice, ideal for intricate designs</p>
+                            </div>
+                            <div class="gold-type-card">
+                                <div class="gold-purity">18K</div>
+                                <div class="gold-percent">75% Pure</div>
+                                <p>Great for everyday wear, very durable</p>
+                            </div>
+                            <div class="gold-type-card">
+                                <div class="gold-purity">14K</div>
+                                <div class="gold-percent">58.3% Pure</div>
+                                <p>Excellent durability for active lifestyles</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>Tip:</strong> Higher karat = more pure gold = softer metal. Choose based on your needs!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Card 2 -->
+            <div class="faq-card" data-category="shipping">
+                <div class="faq-card-header">
+                    <div class="faq-card-icon">🌍</div>
+                    <h3 class="faq-card-title">Do you ship internationally? Delivery times?</h3>
+                    <button class="faq-toggle" aria-label="Toggle answer">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="faq-card-body">
+                    <div class="faq-card-content">
+                        <p class="faq-lead">Yes, we ship worldwide with full insurance!</p>
+                        
+                        <div class="delivery-timeline">
+                            <div class="delivery-item">
+                                <div class="delivery-icon">🇦🇪</div>
+                                <div class="delivery-info">
+                                    <strong>Local (UAE)</strong>
+                                    <span>1-2 business days</span>
+                                </div>
+                            </div>
+                            <div class="delivery-item">
+                                <div class="delivery-icon">🌐</div>
+                                <div class="delivery-info">
+                                    <strong>GCC Countries</strong>
+                                    <span>3-5 business days</span>
+                                </div>
+                            </div>
+                            <div class="delivery-item">
+                                <div class="delivery-icon">✈️</div>
+                                <div class="delivery-info">
+                                    <strong>International</strong>
+                                    <span>7-14 business days</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-cta-box">
+                            <a href="{% url 'shop:product_list' %}" class="faq-btn-primary">
+                                <i class="fas fa-shopping-bag"></i> Start Shopping
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Card 3 -->
+            <div class="faq-card" data-category="shipping">
+                <div class="faq-card-header">
+                    <div class="faq-card-icon">✅</div>
+                    <h3 class="faq-card-title">What's your quality guarantee?</h3>
+                    <button class="faq-toggle" aria-label="Toggle answer">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="faq-card-body">
+                    <div class="faq-card-content">
+                        <div class="guarantee-badge">
+                            100% Authentic Gold Guaranteed
+                        </div>
+                        
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Detailed product photos and videos</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Live consultation with experts</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Certification documents included</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Quality inspection before delivery</span>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-note">
+                            <strong>Note:</strong> All sales are final, but we ensure complete satisfaction before purchase.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Card 4 -->
+            <div class="faq-card" data-category="care">
+                <div class="faq-card-header">
+                    <div class="faq-card-icon">✨</div>
+                    <h3 class="faq-card-title">How do I clean and maintain my gold jewelry?</h3>
+                    <button class="faq-toggle" aria-label="Toggle answer">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="faq-card-body">
+                    <div class="faq-card-content">
+                        <div class="cleaning-steps">
+                            <h4><i class="fas fa-home"></i> At-Home Cleaning</h4>
+                            <ol class="numbered-list">
+                                <li>Mix warm water with mild dish soap</li>
+                                <li>Soak jewelry for 10-15 minutes</li>
+                                <li>Gently scrub with soft toothbrush</li>
+                                <li>Rinse thoroughly with clean water</li>
+                                <li>Pat dry with soft cloth</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="care-tips">
+                            <h4><i class="fas fa-shield-alt"></i> Daily Care Tips</h4>
+                            <ul class="tip-list">
+                                <li>Remove before swimming or showering</li>
+                                <li>Store in separate compartments</li>
+                                <li>Apply perfume before wearing jewelry</li>
+                                <li>Professional cleaning every 6 months</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="faq-highlight">
+                            🎁 Free professional cleaning at our stores anytime!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Card 5 -->
+            <div class="faq-card" data-category="sizing">
+                <div class="faq-card-header">
+                    <div class="faq-card-icon">📏</div>
+                    <h3 class="faq-card-title">How do I find my ring size?</h3>
+                    <button class="faq-toggle" aria-label="Toggle answer">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="faq-card-body">
+                    <div class="faq-card-content">
+                        <div class="sizing-methods">
+                            <div class="sizing-method">
+                                <div class="method-number">1</div>
+                                <h4>Use Existing Ring</h4>
+                                <p>Measure the inside diameter and use our size chart</p>
+                            </div>
+                            <div class="sizing-method">
+                                <div class="method-number">2</div>
+                                <h4>Measure Your Finger</h4>
+                                <p>Wrap string, measure length, divide by 3.14</p>
+                            </div>
+                            <div class="sizing-method">
+                                <div class="method-number">3</div>
+                                <h4>Free Ring Sizer</h4>
+                                <p>Request a free ring sizer mailed to you!</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-cta-box">
+                            <a href="{% url 'dashboard:contact' %}" class="faq-btn-secondary">
+                                <i class="fas fa-ruler"></i> Request Free Ring Sizer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Card 6 -->
+            <div class="faq-card" data-category="custom">
+                <div class="faq-card-header">
+                    <div class="faq-card-icon">🎨</div>
+                    <h3 class="faq-card-title">Can I order custom jewelry designs?</h3>
+                    <button class="faq-toggle" aria-label="Toggle answer">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="faq-card-body">
+                    <div class="faq-card-content">
+                        <p class="faq-lead">Yes! We specialize in custom designs.</p>
+                        
+                        <div class="process-steps">
+                            <div class="process-step">
+                                <div class="step-icon">1</div>
+                                <div class="step-content">
+                                    <strong>Consultation</strong>
+                                    <p>Share your vision and inspiration</p>
+                                </div>
+                            </div>
+                            <div class="process-step">
+                                <div class="step-icon">2</div>
+                                <div class="step-content">
+                                    <strong>Design</strong>
+                                    <p>3D renderings for approval</p>
+                                </div>
+                            </div>
+                            <div class="process-step">
+                                <div class="step-icon">3</div>
+                                <div class="step-content">
+                                    <strong>Production</strong>
+                                    <p>Crafted by master jewelers</p>
+                                </div>
+                            </div>
+                            <div class="process-step">
+                                <div class="step-icon">4</div>
+                                <div class="step-content">
+                                    <strong>Delivery</strong>
+                                    <p>Insured shipping to your door</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="custom-info">
+                            <div class="info-item">
+                                <strong>Minimum:</strong> $1,000
+                            </div>
+                            <div class="info-item">
+                                <strong>Timeline:</strong> 2-4 weeks
+                            </div>
+                        </div>
+                        
+                        <div class="faq-cta-box">
+                            <a href="{% url 'dashboard:contact' %}" class="faq-btn-primary">
+                                <i class="fas fa-gem"></i> Start Custom Design
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Card 7 -->
+            <div class="faq-card" data-category="gold-types">
+                <div class="faq-card-header">
+                    <div class="faq-card-icon">🔒</div>
+                    <h3 class="faq-card-title">How do I verify gold authenticity?</h3>
+                    <button class="faq-toggle" aria-label="Toggle answer">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="faq-card-body">
+                    <div class="faq-card-content">
+                        <div class="certification-grid">
+                            <div class="cert-item">
+                                <i class="fas fa-stamp"></i>
+                                <strong>Hallmark Stamp</strong>
+                                <p>Karat purity indicator</p>
+                            </div>
+                            <div class="cert-item">
+                                <i class="fas fa-certificate"></i>
+                                <strong>Certificate</strong>
+                                <p>Signed by master jeweler</p>
+                            </div>
+                            <div class="cert-item">
+                                <i class="fas fa-flask"></i>
+                                <strong>Lab Report</strong>
+                                <p>For diamond/gemstone pieces</p>
+                            </div>
+                            <div class="cert-item">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                <strong>Appraisal</strong>
+                                <p>For insurance purposes</p>
+                            </div>
+                        </div>
+                        
+                        <div class="lifetime-guarantee">
+                            <i class="fas fa-shield-alt"></i>
+                            <strong>Lifetime Guarantee:</strong> Full refund if authenticity test fails
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Card 8 -->
+            <div class="faq-card" data-category="shipping">
+                <div class="faq-card-header">
+                    <div class="faq-card-icon">💳</div>
+                    <h3 class="faq-card-title">What payment methods do you accept?</h3>
+                    <button class="faq-toggle" aria-label="Toggle answer">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="faq-card-body">
+                    <div class="faq-card-content">
+                        <div class="payment-methods">
+                            <div class="payment-item">
+                                <i class="fab fa-cc-visa"></i>
+                                <span>Credit/Debit Cards</span>
+                            </div>
+                            <div class="payment-item">
+                                <i class="fab fa-paypal"></i>
+                                <span>PayPal</span>
+                            </div>
+                            <div class="payment-item">
+                                <i class="fas fa-university"></i>
+                                <span>Bank Transfer</span>
+                            </div>
+                            <div class="payment-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Installments (0%)</span>
+                            </div>
+                            <div class="payment-item">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>Cash on Delivery</span>
+                            </div>
+                            <div class="payment-item">
+                                <i class="fas fa-exchange-alt"></i>
+                                <span>Gold Exchange</span>
+                            </div>
+                        </div>
+                        
+                        <div class="security-badge">
+                            <i class="fas fa-lock"></i> Secure encrypted checkout - PCI compliant
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contact Section -->
+        <div class="faq-contact-section">
+            <div class="contact-header">
+                <h3>Still Have Questions?</h3>
+                <p>Our jewelry experts are here to help you 24/7</p>
+            </div>
+            <div class="contact-cards">
+                <a href="tel:+1234567890" class="contact-card">
+                    <div class="contact-icon phone">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <strong>Call Us</strong>
+                    <span>+123-456-7890</span>
+                </a>
+                <a href="{% url 'dashboard:contact' %}" class="contact-card">
+                    <div class="contact-icon email">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <strong>Email Us</strong>
+                    <span>24h response time</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* FAQ Section Modern Styling */
+.faq-section-modern {
+    padding: 80px 0;
+    background: linear-gradient(180deg, #fafafa 0%, #ffffff 100%);
+}
+
+/* Header */
+.faq-header-modern {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px;
+}
+
+.faq-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #D4AF37 0%, #C9A858 100%);
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.faq-main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 15px;
+}
+
+.faq-main-subtitle {
+    font-size: 1.15rem;
+    color: #666;
+    margin-bottom: 35px;
+}
+
+/* Search Box */
+.faq-search-box {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-icon-left {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 1.1rem;
+}
+
+.faq-search-modern {
+    width: 100%;
+    padding: 18px 20px 18px 55px;
+    border: 2px solid #e0e0e0;
+    border-radius: 50px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    background: #fff;
+}
+
+.faq-search-modern:focus {
+    outline: none;
+    border-color: #D4AF37;
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+}
+
+/* Category Pills */
+.faq-category-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.faq-pill {
+    padding: 12px 24px;
+    border: 2px solid #e0e0e0;
+    background: #fff;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.faq-pill i {
+    font-size: 1rem;
+}
+
+.faq-pill:hover {
+    border-color: #D4AF37;
+    color: #D4AF37;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+}
+
+.faq-pill.active {
+    background: linear-gradient(135deg, #D4AF37 0%, #C9A858 100%);
+    border-color: #D4AF37;
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+/* FAQ Grid - 2 Columns */
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+@media (max-width: 992px) {
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* FAQ Cards */
+.faq-card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    border: 2px solid transparent;
+}
+
+.faq-card:hover {
+    box-shadow: 0 8px 30px rgba(212, 175, 55, 0.15);
+    border-color: rgba(212, 175, 55, 0.2);
+    transform: translateY(-5px);
+}
+
+.faq-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 25px 30px;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.faq-card-header:hover {
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.faq-card-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.faq-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
+    flex: 1;
+    line-height: 1.4;
+}
+
+.faq-toggle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #D4AF37 0%, #C9A858 100%);
+    border: none;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    flex-shrink: 0;
+}
+
+.faq-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
+
+.faq-card.active .faq-toggle {
+    transform: rotate(45deg);
+}
+
+/* FAQ Body */
+.faq-card-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
+
+.faq-card.active .faq-card-body {
+    max-height: 2000px;
+}
+
+.faq-card-content {
+    padding: 0 30px 30px;
+}
+
+/* Content Styling */
+.faq-lead {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+}
+
+.faq-highlight-box {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border-left: 4px solid #D4AF37;
+}
+
+.faq-highlight-box h4 {
+    margin: 0;
+    font-size: 1rem;
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Gold Types Grid */
+.gold-types-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.gold-type-card {
+    text-align: center;
+    padding: 20px;
+    background: #f8f8f8;
+    border-radius: 12px;
+    border: 2px solid #e0e0e0;
+    transition: all 0.3s;
+}
+
+.gold-type-card:hover {
+    border-color: #D4AF37;
+    background: #fff;
+}
+
+.gold-purity {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #D4AF37;
+    margin-bottom: 5px;
+}
+
+.gold-percent {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+}
+
+.gold-type-card p {
+    font-size: 0.85rem;
+    color: #666;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Delivery Timeline */
+.delivery-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.delivery-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f8f8f8;
+    border-radius: 12px;
+}
+
+.delivery-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.delivery-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.delivery-info strong {
+    font-size: 1rem;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+}
+
+.delivery-info span {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Feature List */
+.feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.feature-item i {
+    color: #4CAF50;
+    font-size: 1.2rem;
+}
+
+/* Buttons */
+.faq-btn-primary,
+.faq-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 0.95rem;
+}
+
+.faq-btn-primary {
+    background: linear-gradient(135deg, #D4AF37 0%, #C9A858 100%);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+}
+
+.faq-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5);
+    color: #fff;
+}
+
+.faq-btn-secondary {
+    background: #fff;
+    color: #D4AF37;
+    border: 2px solid #D4AF37;
+}
+
+.faq-btn-secondary:hover {
+    background: #D4AF37;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.faq-cta-box {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Lists */
+.numbered-list,
+.tip-list {
+    padding-left: 20px;
+    margin: 15px 0;
+}
+
+.numbered-list li,
+.tip-list li {
+    margin-bottom: 8px;
+    color: #444;
+    line-height: 1.6;
+}
+
+/* Badges */
+.guarantee-badge,
+.lifetime-guarantee,
+.security-badge {
+    text-align: center;
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-weight: 600;
+    margin: 20px 0;
+}
+
+.guarantee-badge {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.lifetime-guarantee {
+    background: rgba(212, 175, 55, 0.1);
+    color: #1a1a1a;
+    border: 2px solid #D4AF37;
+}
+
+.security-badge {
+    background: #f0f0f0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Sizing Methods */
+.sizing-methods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.sizing-method {
+    text-align: center;
+    padding: 20px 15px;
+    background: #f8f8f8;
+    border-radius: 12px;
+}
+
+.method-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #D4AF37;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin: 0 auto 12px;
+}
+
+.sizing-method h4 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+}
+
+.sizing-method p {
+    font-size: 0.85rem;
+    color: #666;
+    margin: 0;
+}
+
+/* Process Steps */
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.process-step {
+    text-align: center;
+}
+
+.step-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #D4AF37 0%, #C9A858 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin: 0 auto 12px;
+}
+
+.step-content strong {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    color: #1a1a1a;
+}
+
+.step-content p {
+    font-size: 0.8rem;
+    color: #666;
+    margin: 0;
+}
+
+/* Custom Info */
+.custom-info {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 20px 0;
+}
+
+.info-item {
+    padding: 12px 24px;
+    background: #f8f8f8;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+/* Certification Grid */
+.certification-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.cert-item {
+    text-align: center;
+    padding: 20px;
+    background: #f8f8f8;
+    border-radius: 12px;
+}
+
+.cert-item i {
+    font-size: 2rem;
+    color: #D4AF37;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.cert-item strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #1a1a1a;
+}
+
+.cert-item p {
+    font-size: 0.85rem;
+    color: #666;
+    margin: 0;
+}
+
+/* Payment Methods */
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.payment-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    background: #f8f8f8;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.payment-item i {
+    font-size: 2rem;
+    color: #D4AF37;
+}
+
+.payment-item span {
+    font-size: 0.85rem;
+    color: #444;
+    font-weight: 500;
+}
+
+/* Contact Section */
+.faq-contact-section {
+    text-align: center;
+    padding: 50px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border-radius: 20px;
+    color: #fff;
+}
+
+.contact-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.contact-header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 30px;
+}
+
+.contact-cards {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.contact-card {
+    flex: 1;
+    max-width: 280px;
+    padding: 30px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 16px;
+    text-decoration: none;
+    color: #fff;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    border: 2px solid transparent;
+}
+
+.contact-card:hover {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: #D4AF37;
+    transform: translateY(-5px);
+    color: #fff;
+}
+
+.contact-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+.contact-icon.phone {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+}
+
+.contact-icon.email {
+    background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+}
+
+.contact-card strong {
+    font-size: 1.1rem;
+}
+
+.contact-card span {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Tips & Notes */
+.faq-tip,
+.faq-note,
+.faq-highlight {
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.faq-tip {
+    background: rgba(255, 193, 7, 0.1);
+    border-left: 4px solid #FFC107;
+    color: #444;
+}
+
+.faq-note {
+    background: rgba(33, 150, 243, 0.1);
+    border-left: 4px solid #2196F3;
+    color: #444;
+}
+
+.faq-highlight {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.08) 100%);
+    border: 2px solid #D4AF37;
+    text-align: center;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .faq-main-title {
+        font-size: 2rem;
+    }
+    
+    .gold-types-grid,
+    .sizing-methods,
+    .process-steps,
+    .certification-grid,
+    .payment-methods {
+        grid-template-columns: 1fr;
+    }
+    
+    .custom-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .faq-category-pills {
+        gap: 8px;
+    }
+    
+    .faq-pill {
+        font-size: 0.85rem;
+        padding: 10px 16px;
+    }
+    
+    .faq-card-title {
+        font-size: 1rem;
+    }
+    
+    .contact-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .contact-card {
+        max-width: 100%;
+    }
+}
+</style>
+
+<script>
+// FAQ Accordion Functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Toggle FAQ cards
+    const faqCards = document.querySelectorAll('.faq-card');
+    
+    faqCards.forEach(card => {
+        const header = card.querySelector('.faq-card-header');
+        
+        header.addEventListener('click', () => {
+            const isActive = card.classList.contains('active');
+            
+            // Close all other cards
+            faqCards.forEach(c => c.classList.remove('active'));
+            
+            // Toggle current card
+            if (!isActive) {
+                card.classList.add('active');
+            }
+        });
+    });
+    
+    // Category filtering
+    const categoryBtns = document.querySelectorAll('.faq-pill');
+    
+    categoryBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const category = btn.dataset.category;
+            
+            // Update active button
+            categoryBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            // Filter cards
+            faqCards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                    card.classList.remove('active');
+                }
+            });
+        });
+    });
+    
+    // Search functionality
+    const searchInput = document.getElementById('faqSearchInput');
+    
+    searchInput.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        
+        faqCards.forEach(card => {
+            const title = card.querySelector('.faq-card-title').textContent.toLowerCase();
+            const content = card.querySelector('.faq-card-content').textContent.toLowerCase();
+            
+            if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+});
+</script>
