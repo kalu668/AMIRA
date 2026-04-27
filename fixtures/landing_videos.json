@@ -1,112 +1,142 @@
 [
   {
+    "model": "dashboard.landingpagevideo",
+    "pk": 1,
     "fields": {
-      "description": "Beautiful gold jewelry from our premium collection",
-      "video_url": "https://www.youtube.com/watch?v=AFLaqqRVguw",
+      "created_at": "2026-04-27T04:11:29.548Z",
+      "updated_at": "2026-04-27T04:11:29.548Z",
       "title": "Gold Jewelry Showcase 1",
-      "order": 1,
-      "is_active": true
-    },
-    "model": "dashboard.landingpagevideo",
-    "pk": 1
+      "video_url": "https://www.youtube.com/watch?v=AFLaqqRVguw",
+      "thumbnail": null,
+      "description": "Beautiful gold jewelry from our premium collection",
+      "is_active": true,
+      "order": 1
+    }
   },
   {
+    "model": "dashboard.landingpagevideo",
+    "pk": 2,
     "fields": {
-      "description": "Beautiful gold jewelry from our premium collection",
-      "video_url": "https://www.youtube.com/watch?v=5fZIN706oNs",
+      "created_at": "2026-04-27T04:11:29.548Z",
+      "updated_at": "2026-04-27T04:11:29.548Z",
       "title": "Gold Jewelry Showcase 2",
-      "order": 2,
-      "is_active": true
-    },
-    "model": "dashboard.landingpagevideo",
-    "pk": 2
+      "video_url": "https://www.youtube.com/watch?v=5fZIN706oNs",
+      "thumbnail": null,
+      "description": "Beautiful gold jewelry from our premium collection",
+      "is_active": true,
+      "order": 2
+    }
   },
   {
+    "model": "dashboard.landingpagevideo",
+    "pk": 3,
     "fields": {
-      "description": "Beautiful gold jewelry from our premium collection",
-      "video_url": "https://www.youtube.com/watch?v=ftBlkYDBHRo",
+      "created_at": "2026-04-27T04:11:29.548Z",
+      "updated_at": "2026-04-27T04:11:29.548Z",
       "title": "Gold Jewelry Showcase 3",
-      "order": 3,
-      "is_active": true
-    },
-    "model": "dashboard.landingpagevideo",
-    "pk": 3
+      "video_url": "https://www.youtube.com/watch?v=ftBlkYDBHRo",
+      "thumbnail": null,
+      "description": "Beautiful gold jewelry from our premium collection",
+      "is_active": true,
+      "order": 3
+    }
   },
   {
+    "model": "dashboard.landingpagevideo",
+    "pk": 4,
     "fields": {
-      "description": "Beautiful gold jewelry from our premium collection",
-      "video_url": "https://www.youtube.com/watch?v=wU4vtOhcBn4",
+      "created_at": "2026-04-27T04:11:29.548Z",
+      "updated_at": "2026-04-27T04:11:29.548Z",
       "title": "Gold Jewelry Showcase 4",
-      "order": 4,
-      "is_active": true
-    },
-    "model": "dashboard.landingpagevideo",
-    "pk": 4
+      "video_url": "https://www.youtube.com/watch?v=wU4vtOhcBn4",
+      "thumbnail": null,
+      "description": "Beautiful gold jewelry from our premium collection",
+      "is_active": true,
+      "order": 4
+    }
   },
   {
+    "model": "dashboard.landingpagevideo",
+    "pk": 5,
     "fields": {
-      "description": "Beautiful gold jewelry from our premium collection",
-      "video_url": "https://www.youtube.com/watch?v=eYQ8jHLuq6I",
+      "created_at": "2026-04-27T04:11:29.548Z",
+      "updated_at": "2026-04-27T04:11:29.548Z",
       "title": "Gold Jewelry Showcase 5",
-      "order": 5,
-      "is_active": true
-    },
-    "model": "dashboard.landingpagevideo",
-    "pk": 5
+      "video_url": "https://www.youtube.com/watch?v=eYQ8jHLuq6I",
+      "thumbnail": null,
+      "description": "Beautiful gold jewelry from our premium collection",
+      "is_active": true,
+      "order": 5
+    }
   },
   {
+    "model": "dashboard.landingpagevideo",
+    "pk": 6,
     "fields": {
-      "description": "Beautiful gold jewelry from our premium collection",
-      "video_url": "https://www.youtube.com/watch?v=tmTU0YeeE3g",
+      "created_at": "2026-04-27T04:11:29.548Z",
+      "updated_at": "2026-04-27T04:11:29.548Z",
       "title": "Gold Jewelry Showcase 6",
-      "order": 6,
-      "is_active": true
-    },
-    "model": "dashboard.landingpagevideo",
-    "pk": 6
+      "video_url": "https://www.youtube.com/watch?v=tmTU0YeeE3g",
+      "thumbnail": null,
+      "description": "Beautiful gold jewelry from our premium collection",
+      "is_active": true,
+      "order": 6
+    }
   },
   {
+    "model": "dashboard.landingpagevideo",
+    "pk": 7,
     "fields": {
-      "description": "Beautiful gold jewelry from our premium collection",
-      "video_url": "https://www.youtube.com/watch?v=fwUBecNOoEw",
+      "created_at": "2026-04-27T04:11:29.548Z",
+      "updated_at": "2026-04-27T04:11:29.548Z",
       "title": "Gold Jewelry Showcase 7",
-      "order": 7,
-      "is_active": true
-    },
-    "model": "dashboard.landingpagevideo",
-    "pk": 7
+      "video_url": "https://www.youtube.com/watch?v=fwUBecNOoEw",
+      "thumbnail": null,
+      "description": "Beautiful gold jewelry from our premium collection",
+      "is_active": true,
+      "order": 7
+    }
   },
   {
+    "model": "dashboard.landingpagevideo",
+    "pk": 8,
     "fields": {
-      "description": "Beautiful gold jewelry from our premium collection",
-      "video_url": "https://www.youtube.com/watch?v=Jc-DXaosXFk",
+      "created_at": "2026-04-27T04:11:29.548Z",
+      "updated_at": "2026-04-27T04:11:29.548Z",
       "title": "Gold Jewelry Showcase 8",
-      "order": 8,
-      "is_active": true
-    },
-    "model": "dashboard.landingpagevideo",
-    "pk": 8
+      "video_url": "https://www.youtube.com/watch?v=Jc-DXaosXFk",
+      "thumbnail": null,
+      "description": "Beautiful gold jewelry from our premium collection",
+      "is_active": true,
+      "order": 8
+    }
   },
   {
+    "model": "dashboard.landingpagevideo",
+    "pk": 9,
     "fields": {
-      "description": "Beautiful gold jewelry from our premium collection",
-      "video_url": "https://www.youtube.com/watch?v=v39rRNwkcCs",
+      "created_at": "2026-04-27T04:11:29.548Z",
+      "updated_at": "2026-04-27T04:11:29.548Z",
       "title": "Gold Jewelry Showcase 9",
-      "order": 9,
-      "is_active": true
-    },
-    "model": "dashboard.landingpagevideo",
-    "pk": 9
+      "video_url": "https://www.youtube.com/watch?v=v39rRNwkcCs",
+      "thumbnail": null,
+      "description": "Beautiful gold jewelry from our premium collection",
+      "is_active": true,
+      "order": 9
+    }
   },
   {
-    "fields": {
-      "description": "Beautiful gold jewelry from our premium collection",
-      "video_url": "https://www.youtube.com/watch?v=KIgnsFxb9sU",
-      "title": "Gold Jewelry Showcase 10",
-      "order": 10,
-      "is_active": true
-    },
     "model": "dashboard.landingpagevideo",
-    "pk": 10
+    "pk": 10,
+    "fields": {
+      "created_at": "2026-04-27T04:11:29.548Z",
+      "updated_at": "2026-04-27T04:11:29.548Z",
+      "title": "Gold Jewelry Showcase 10",
+      "video_url": "https://www.youtube.com/watch?v=KIgnsFxb9sU",
+      "thumbnail": null,
+      "description": "Beautiful gold jewelry from our premium collection",
+      "is_active": true,
+      "order": 10
+    }
   }
 ]

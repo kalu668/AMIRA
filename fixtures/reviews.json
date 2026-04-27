@@ -1,92 +1,140 @@
 [
   {
-    "model": "reviews.review",
-    "pk": 1,
     "fields": {
-      "customer_name": "Fatima Al-Hassan",
-      "customer_location": "Dubai, UAE",
-      "country_code": "ae",
-      "rating": 5,
+      "user": null,
       "title": "Absolutely Stunning!",
+      "video_url": "",
+      "is_featured": true,
+      "customer_image_url": null,
+      "image": "",
       "content": "The quality of the gold is exceptional. I purchased a 22K necklace for my wedding and received so many compliments. The craftsmanship is truly remarkable. Will definitely buy again!",
-      "is_approved": true,
-      "is_featured": true,
-      "show_on_homepage": true
-    }
-  },
-  {
-    "model": "reviews.review",
-    "pk": 2,
-    "fields": {
-      "customer_name": "Mohammed Al-Rashid",
-      "customer_location": "Riyadh, Saudi Arabia",
-      "country_code": "sa",
+      "customer_image": "",
+      "show_on_homepage": true,
+      "created_at": "2026-04-27T04:18:57.477Z",
+      "customer_location": "Dubai, UAE",
       "rating": 5,
-      "title": "Premium Quality",
-      "content": "Bought a beautiful 24K gold bracelet as a gift for my wife. The packaging was luxurious and the piece itself exceeded our expectations. Authentic gold with proper certification.",
-      "is_approved": true,
-      "is_featured": true,
-      "show_on_homepage": true
-    }
-  },
-  {
-    "model": "reviews.review",
-    "pk": 3,
-    "fields": {
-      "customer_name": "Sarah Johnson",
-      "customer_location": "London, UK",
-      "country_code": "gb",
-      "rating": 5,
-      "title": "International Shipping Was Perfect",
-      "content": "I was hesitant to order gold jewelry online, but Amira Jewelers exceeded all expectations. The 18K earrings arrived beautifully packaged with full certification. Fast shipping to London!",
-      "is_approved": true,
-      "is_featured": true,
-      "show_on_homepage": true
-    }
-  },
-  {
-    "model": "reviews.review",
-    "pk": 4,
-    "fields": {
-      "customer_name": "Aisha Khalid",
-      "customer_location": "Kuwait City, Kuwait",
-      "country_code": "kw",
-      "rating": 5,
-      "title": "Family Jewelry Destination",
-      "content": "Our family has been buying from Amira for years. The traditional Arabic designs are unmatched. Just got my daughter's wedding set and she's overjoyed!",
-      "is_approved": true,
-      "is_featured": true,
-      "show_on_homepage": true
-    }
-  },
-  {
-    "model": "reviews.review",
-    "pk": 5,
-    "fields": {
-      "customer_name": "James Chen",
-      "customer_location": "Singapore",
-      "country_code": "sg",
-      "rating": 5,
-      "title": "Investment Grade Gold",
-      "content": "Purchased several 24K pieces as investment. The gold purity is exactly as advertised. Great customer service and the live chat helped me choose the right pieces.",
-      "is_approved": true,
-      "is_featured": true,
-      "show_on_homepage": true
-    }
-  },
-  {
-    "model": "reviews.review",
-    "pk": 6,
-    "fields": {
-      "customer_name": "Mariam Abdullah",
-      "customer_location": "Abu Dhabi, UAE",
       "country_code": "ae",
-      "rating": 5,
-      "title": "Elegant and Authentic",
-      "content": "The rose gold collection is absolutely breathtaking. I purchased a complete set for Eid and received it within 2 days. The quality speaks for itself!",
+      "product": null,
+      "updated_at": "2026-04-27T04:18:57.477Z",
       "is_approved": true,
+      "customer_name": "Fatima Al-Hassan"
+    },
+    "model": "reviews.review",
+    "pk": 1
+  },
+  {
+    "fields": {
+      "user": null,
+      "title": "Premium Quality",
+      "video_url": "",
       "is_featured": true,
-      "show_on_homepage": true
-    }
+      "customer_image_url": null,
+      "image": "",
+      "content": "Bought a beautiful 24K gold bracelet as a gift for my wife. The packaging was luxurious and the piece itself exceeded our expectations. Authentic gold with proper certification.",
+      "customer_image": "",
+      "show_on_homepage": true,
+      "created_at": "2026-04-27T04:18:57.477Z",
+      "customer_location": "Riyadh, Saudi Arabia",
+      "rating": 5,
+      "country_code": "sa",
+      "product": null,
+      "updated_at": "2026-04-27T04:18:57.477Z",
+      "is_approved": true,
+      "customer_name": "Mohammed Al-Rashid"
+    },
+    "model": "reviews.review",
+    "pk": 2
+  },
+  {
+    "fields": {
+      "user": null,
+      "title": "International Shipping Was Perfect",
+      "video_url": "",
+      "is_featured": true,
+      "customer_image_url": null,
+      "image": "",
+      "content": "I was hesitant to order gold jewelry online, but Amira Jewelers exceeded all expectations. The 18K earrings arrived beautifully packaged with full certification. Fast shipping to London!",
+      "customer_image": "",
+      "show_on_homepage": true,
+      "created_at": "2026-04-27T04:18:57.477Z",
+      "customer_location": "London, UK",
+      "rating": 5,
+      "country_code": "gb",
+      "product": null,
+      "updated_at": "2026-04-27T04:18:57.477Z",
+      "is_approved": true,
+      "customer_name": "Sarah Johnson"
+    },
+    "model": "reviews.review",
+    "pk": 3
+  },
+  {
+    "fields": {
+      "user": null,
+      "title": "Family Jewelry Destination",
+      "video_url": "",
+      "is_featured": true,
+      "customer_image_url": null,
+      "image": "",
+      "content": "Our family has been buying from Amira for years. The traditional Arabic designs are unmatched. Just got my daughter's wedding set and she's overjoyed!",
+      "customer_image": "",
+      "show_on_homepage": true,
+      "created_at": "2026-04-27T04:18:57.477Z",
+      "customer_location": "Kuwait City, Kuwait",
+      "rating": 5,
+      "country_code": "kw",
+      "product": null,
+      "updated_at": "2026-04-27T04:18:57.477Z",
+      "is_approved": true,
+      "customer_name": "Aisha Khalid"
+    },
+    "model": "reviews.review",
+    "pk": 4
+  },
+  {
+    "fields": {
+      "user": null,
+      "title": "Investment Grade Gold",
+      "video_url": "",
+      "is_featured": true,
+      "customer_image_url": null,
+      "image": "",
+      "content": "Purchased several 24K pieces as investment. The gold purity is exactly as advertised. Great customer service and the live chat helped me choose the right pieces.",
+      "customer_image": "",
+      "show_on_homepage": true,
+      "created_at": "2026-04-27T04:18:57.477Z",
+      "customer_location": "Singapore",
+      "rating": 5,
+      "country_code": "sg",
+      "product": null,
+      "updated_at": "2026-04-27T04:18:57.477Z",
+      "is_approved": true,
+      "customer_name": "James Chen"
+    },
+    "model": "reviews.review",
+    "pk": 5
+  },
+  {
+    "fields": {
+      "user": null,
+      "title": "Elegant and Authentic",
+      "video_url": "",
+      "is_featured": true,
+      "customer_image_url": null,
+      "image": "",
+      "content": "The rose gold collection is absolutely breathtaking. I purchased a complete set for Eid and received it within 2 days. The quality speaks for itself!",
+      "customer_image": "",
+      "show_on_homepage": true,
+      "created_at": "2026-04-27T04:18:57.477Z",
+      "customer_location": "Abu Dhabi, UAE",
+      "rating": 5,
+      "country_code": "ae",
+      "product": null,
+      "updated_at": "2026-04-27T04:18:57.477Z",
+      "is_approved": true,
+      "customer_name": "Mariam Abdullah"
+    },
+    "model": "reviews.review",
+    "pk": 6
   }
 ]
