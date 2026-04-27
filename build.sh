@@ -20,11 +20,14 @@ python manage.py collectstatic --no-input --clear
 echo "Running database migrations..."
 python manage.py migrate --no-input
 
-# Load product data fixtures (if database is empty)
+# Load product data fixtures
 echo "Loading product data..."
-python manage.py loaddata fixtures/categories.json || echo "Categories already loaded or fixture missing"
-python manage.py loaddata fixtures/products.json || echo "Products already loaded or fixture missing"
-python manage.py loaddata fixtures/landing_videos.json || echo "Landing videos already loaded or fixture missing"
-python manage.py loaddata fixtures/reviews.json || echo "Reviews already loaded or fixture missing"
+python manage.py force_reload_fixtures || {
+    echo "Force reload failed, falling back to standard loaddata..."
+    python manage.py loaddata fixtures/categories.json || echo "Categories failed"
+    python manage.py loaddata fixtures/products.json || echo "Products failed"
+    python manage.py loaddata fixtures/landing_videos.json || echo "Landing videos failed"
+    python manage.py loaddata fixtures/reviews.json || echo "Reviews failed"
+}
 
 echo "Build completed successfully!"

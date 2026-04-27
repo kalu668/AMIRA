@@ -11,6 +11,11 @@
     <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="{% static 'images/amira_logo.jpg' %}">
     
+    <!-- Preload critical assets for faster hero load -->
+    <link rel="preload" href="{% static 'images/hero-gold-jewelry.jpg' %}" as="image">
+    <link rel="preload" href="{% static 'images/amira_logo.jpg' %}" as="image">
+    <link rel="preload" href="{% static 'css/hero-section.css' %}" as="style">
+    
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     
