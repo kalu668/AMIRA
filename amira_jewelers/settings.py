@@ -156,10 +156,8 @@ CLOUDINARY_STORAGE = {
 # Use Cloudinary for media storage (both dev and production)
 if CLOUDINARY_STORAGE['CLOUD_NAME']:
     DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
-    print("✅ Using Cloudinary for media storage")
 else:
     DEFAULT_FILE_STORAGE = 'django.core.files.storage.FileSystemStorage'
-    print("⚠️ Using local file storage - Cloudinary not configured")
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 

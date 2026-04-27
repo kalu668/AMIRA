@@ -15,21 +15,22 @@
         
         <!-- Video Grid -->
         <div class="row g-4 mb-5">
-            {% for video in video_files %}
+            {% for video in landing_videos %}
             <div class="col-lg-4 col-md-6">
                 <div class="card border-0 shadow-lg" style="border-radius: 16px; overflow: hidden; background: #1a1a1a;">
                     <div class="position-relative" style="height: 280px; background: #0a0a0a;">
-                        <video 
+                        <iframe 
                             class="w-100 h-100" 
-                            style="object-fit: cover;"
-                            controls
-                            preload="metadata">
-                            <source src="/media/{{ video }}" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
+                            src="{{ video.get_embed_url }}"
+                            title="{{ video.title }}"
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen
+                            loading="lazy">
+                        </iframe>
                         
                         <!-- Gold Overlay Badge -->
-                        <div class="position-absolute top-0 start-0 m-3">
+                        <div class="position-absolute top-0 start-0 m-3" style="pointer-events: none;">
                             <span class="badge" style="background: #D4AF37; color: #000; font-weight: 700;">
                                 <i class="fas fa-gem me-1"></i> Premium Gold
                             </span>
@@ -39,22 +40,27 @@
                     <!-- Video Info -->
                     <div class="card-body text-white">
                         <h5 class="card-title mb-2" style="color: #D4AF37;">
-                            Gold Showcase #{{ forloop.counter }}
+                            {{ video.title }}
                         </h5>
                         <p class="card-text small" style="color: rgba(255,255,255,0.7);">
-                            Explore our stunning gold jewelry collection
+                            {{ video.description|default:"Explore our stunning gold jewelry collection" }}
                         </p>
                     </div>
                 </div>
             </div>
             {% empty %}
-            <div class="col-12 text-center text-white">
-                <p>No videos available at the moment.</p>
+            <div class="col-12 text-center py-5">
+                <div class="text-white">
+                    <i class="fas fa-video-slash fa-3x mb-3" style="color: #D4AF37; opacity: 0.5;"></i>
+                    <p class="lead mb-0">Video showcase coming soon!</p>
+                    <p class="small" style="color: rgba(255,255,255,0.5);">Check back later for stunning jewelry videos</p>
+                </div>
             </div>
             {% endfor %}
         </div>
         
         <!-- CTA Button -->
+        {% if landing_videos %}
         <div class="text-center mt-5">
             <a href="{% url 'shop:product_list' %}" class="btn btn-lg px-5 py-3" style="background: linear-gradient(135deg, #D4AF37 0%, #FFD700 100%); color: #000; border: none; border-radius: 50px; font-weight: 700; box-shadow: 0 8px 24px rgba(212,175,55,0.4);">
                 <i class="fas fa-shopping-bag me-2"></i>
@@ -62,15 +68,13 @@
                 <i class="fas fa-arrow-right ms-2"></i>
             </a>
         </div>
+        {% endif %}
     </div>
 </section>
 
 <style>
-    video {
+    .card:hover {
+        transform: translateY(-5px);
         transition: transform 0.3s ease;
-    }
-    
-    .card:hover video {
-        transform: scale(1.02);
     }
 </style>

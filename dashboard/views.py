@@ -10,12 +10,9 @@ def home(request):
     categories = Category.objects.filter(is_active=True)[:6]
     reviews = Review.objects.filter(is_approved=True, show_on_homepage=True)[:6]
     
-    # Get videos - Get actual video files from media folder
-    from pathlib import Path
-    video_path = Path('media/products/videos')
-    video_files = []
-    if video_path.exists():
-        video_files = [f'products/videos/{f.name}' for f in list(video_path.glob('*.mp4'))[:12]]
+    # Get videos from database (YouTube/Vimeo embeds)
+    from dashboard.models import LandingPageVideo
+    landing_videos = LandingPageVideo.objects.filter(is_active=True)[:12]
     
     # Build category showcase with sample products
     category_showcase = []
@@ -41,7 +38,7 @@ def home(request):
         'categories': categories,
         'category_showcase': category_showcase,
         'reviews': reviews,
-        'video_files': video_files,  # Pass actual video files
+        'landing_videos': landing_videos,  # YouTube/Vimeo videos from database
         'wedding_products': wedding_products,
         'luxury_products': luxury_products,
         'sale_products': sale_products,
@@ -52,7 +49,7 @@ def home(request):
 
 @login_required
 def dashboard(request):
-    """Enhanced user dashboard - Central hub for buying gold"""
+    """Enhanced user main panel - Central hub for buying gold"""
     from store.models import Cart, Wishlist
     from dashboard.models import CryptoWallet
     
@@ -154,7 +151,7 @@ def certificate(request):
 
 @login_required
 def analytics(request):
-    """Analytics dashboard for staff members"""
+    """Analytics main panel for staff members"""
     from django.contrib.auth.decorators import user_passes_test
     from django.db.models import Sum, Count, Avg, Q
     from django.db.models.functions import TruncDate

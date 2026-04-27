@@ -49,11 +49,26 @@
             --gold-dark: #B8860B;
             --black: #1a1a1a;
             --white: #ffffff;
+            --bg-primary: #fafafa;
+            --bg-secondary: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --border-color: #e0e0e0;
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #b3b3b3;
+            --border-color: #333333;
         }
         
         body { 
             font-family: 'Inter', sans-serif;
-            background-color: #fafafa;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
         
         h1, h2, h3, h4, h5 {
@@ -624,6 +639,13 @@
                         <a class="nav-link" href="{% url 'dashboard:certificate' %}"><i class="fas fa-certificate me-2"></i>Certificate</a>
                     </li>
                     
+                    <!-- Dark Mode Toggle -->
+                    <li class="nav-item">
+                        <button class="nav-link border-0 bg-transparent" id="darkModeToggle" style="cursor: pointer;" title="Toggle dark mode">
+                            <i class="fas fa-moon me-2" id="darkModeIcon"></i><span class="d-lg-none">Dark Mode</span>
+                        </button>
+                    </li>
+                    
                     {% if user.is_authenticated %}
                         <!-- Cart Icon -->
                         <li class="nav-item">
@@ -916,6 +938,35 @@
             const mobileCloseBtn = document.getElementById('mobileCloseBtn');
             const navbarToggler = document.querySelector('.navbar-toggler');
             
+            // Dark Mode Toggle
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            const darkModeIcon = document.getElementById('darkModeIcon');
+            const html = document.documentElement;
+            
+            // Load saved theme preference
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            html.setAttribute('data-theme', savedTheme);
+            updateDarkModeIcon(savedTheme);
+            
+            // Toggle dark mode
+            darkModeToggle.addEventListener('click', function() {
+                const currentTheme = html.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateDarkModeIcon(newTheme);
+            });
+            
+            function updateDarkModeIcon(theme) {
+                if (theme === 'dark') {
+                    darkModeIcon.classList.remove('fa-moon');
+                    darkModeIcon.classList.add('fa-sun');
+                } else {
+                    darkModeIcon.classList.remove('fa-sun');
+                    darkModeIcon.classList.add('fa-moon');
+                }
+            }
+            
             // Show overlay when menu opens
             navbarCollapse.addEventListener('show.bs.collapse', function() {
                 mobileOverlay.classList.add('show');
@@ -942,16 +993,18 @@
                 });
             });
             
-            // Close menu when clicking a nav link (except dropdown toggles)
+            // Close menu when clicking a nav link (except dropdown toggles and dark mode toggle)
             const navLinks = navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)');
             navLinks.forEach(link => {
-                link.addEventListener('click', function() {
-                    if (window.innerWidth < 992) {
-                        const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
-                            toggle: true
-                        });
-                    }
-                });
+                if (link.id !== 'darkModeToggle') {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992) {
+                            const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                                toggle: true
+                            });
+                        }
+                    });
+                }
             });
         });
     </script>

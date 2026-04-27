@@ -117,7 +117,7 @@ class LandingPageVideo(models.Model):
     
     title = models.CharField(max_length=255)
     description = models.TextField(blank=True)
-    video_url = models.URLField(help_text="YouTube or video platform URL")
+    video_url = models.URLField(help_text="YouTube or Vimeo URL (e.g., https://www.youtube.com/watch?v=VIDEO_ID)")
     thumbnail = models.ImageField(upload_to='landing/videos/', blank=True, null=True)
     order = models.PositiveIntegerField(default=0, help_text="Display order")
     is_active = models.BooleanField(default=True)
@@ -135,14 +135,59 @@ class LandingPageVideo(models.Model):
     def save(self, *args, **kwargs):
         # Validate URL
         if not self._is_valid_video_url(self.video_url):
-            raise ValueError('Please provide a valid YouTube or video platform URL')
+            raise ValueError('Please provide a valid YouTube or Vimeo URL')
         super().save(*args, **kwargs)
     
     @staticmethod
     def _is_valid_video_url(url):
         """Validate video URL is from trusted platforms"""
-        valid_domains = ['youtube.com', 'youtu.be', 'vimeo.com', 'dailymotion.com']
+        valid_domains = ['youtube.com', 'youtu.be', 'vimeo.com']
         return any(domain in url.lower() for domain in valid_domains)
+    
+    def get_embed_url(self):
+        """Convert video URL to embeddable URL"""
+        import re
+        url = self.video_url
+        
+        # YouTube: youtube.com/watch?v=ID or youtu.be/ID
+        youtube_patterns = [
+            r'youtube\.com/watch\?v=([a-zA-Z0-9_-]+)',
+            r'youtube\.com/embed/([a-zA-Z0-9_-]+)',
+            r'youtu\.be/([a-zA-Z0-9_-]+)',
+        ]
+        for pattern in youtube_patterns:
+            match = re.search(pattern, url)
+            if match:
+                video_id = match.group(1)
+                return f'https://www.youtube.com/embed/{video_id}?autoplay=0&rel=0'
+        
+        # Vimeo: vimeo.com/ID
+        vimeo_match = re.search(r'vimeo\.com/(\d+)', url)
+        if vimeo_match:
+            video_id = vimeo_match.group(1)
+            return f'https://player.vimeo.com/video/{video_id}'
+        
+        return url
+    
+    def get_thumbnail_url(self):
+        """Get video thumbnail URL"""
+        import re
+        if self.thumbnail:
+            return self.thumbnail.url
+        
+        # Auto-generate YouTube thumbnail
+        youtube_patterns = [
+            r'youtube\.com/watch\?v=([a-zA-Z0-9_-]+)',
+            r'youtube\.com/embed/([a-zA-Z0-9_-]+)',
+            r'youtu\.be/([a-zA-Z0-9_-]+)',
+        ]
+        for pattern in youtube_patterns:
+            match = re.search(pattern, self.video_url)
+            if match:
+                video_id = match.group(1)
+                return f'https://img.youtube.com/vi/{video_id}/hqdefault.jpg'
+        
+        return None
 
 
 class StoreVideo(models.Model):
@@ -150,7 +195,7 @@ class StoreVideo(models.Model):
     
     title = models.CharField(max_length=255)
     description = models.TextField(blank=True)
-    video_url = models.URLField(help_text="YouTube or video platform URL")
+    video_url = models.URLField(help_text="YouTube or Vimeo URL")
     thumbnail = models.ImageField(upload_to='store/videos/', blank=True, null=True)
     featured = models.BooleanField(default=False, help_text="Feature on store homepage")
     order = models.PositiveIntegerField(default=0, help_text="Display order")
@@ -169,14 +214,39 @@ class StoreVideo(models.Model):
     def save(self, *args, **kwargs):
         # Validate URL
         if not self._is_valid_video_url(self.video_url):
-            raise ValueError('Please provide a valid YouTube or video platform URL')
+            raise ValueError('Please provide a valid YouTube or Vimeo URL')
         super().save(*args, **kwargs)
     
     @staticmethod
     def _is_valid_video_url(url):
         """Validate video URL is from trusted platforms"""
-        valid_domains = ['youtube.com', 'youtu.be', 'vimeo.com', 'dailymotion.com']
+        valid_domains = ['youtube.com', 'youtu.be', 'vimeo.com']
         return any(domain in url.lower() for domain in valid_domains)
+    
+    def get_embed_url(self):
+        """Convert video URL to embeddable URL"""
+        import re
+        url = self.video_url
+        
+        # YouTube patterns
+        youtube_patterns = [
+            r'youtube\.com/watch\?v=([a-zA-Z0-9_-]+)',
+            r'youtube\.com/embed/([a-zA-Z0-9_-]+)',
+            r'youtu\.be/([a-zA-Z0-9_-]+)',
+        ]
+        for pattern in youtube_patterns:
+            match = re.search(pattern, url)
+            if match:
+                video_id = match.group(1)
+                return f'https://www.youtube.com/embed/{video_id}?autoplay=0&rel=0'
+        
+        # Vimeo
+        vimeo_match = re.search(r'vimeo\.com/(\d+)', url)
+        if vimeo_match:
+            video_id = vimeo_match.group(1)
+            return f'https://player.vimeo.com/video/{video_id}'
+        
+        return url
 
 class Partner(models.Model):
     """Payment partners, delivery companies, and crypto apps"""

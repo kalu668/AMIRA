@@ -44,16 +44,44 @@ class FAQAdmin(admin.ModelAdmin):
 
 @admin.register(LandingPageVideo)
 class LandingPageVideoAdmin(admin.ModelAdmin):
-    list_display = ('title', 'order', 'is_active', 'created_at')
+    list_display = ('title', 'video_platform', 'order', 'is_active', 'created_at')
     list_editable = ('order', 'is_active')
     search_fields = ('title', 'description')
-    readonly_fields = ('created_at', 'updated_at')
+    readonly_fields = ('created_at', 'updated_at', 'embed_preview')
     fieldsets = (
         ('Video Info', {'fields': ('title', 'description')}),
-        ('Media', {'fields': ('video_url', 'thumbnail')}),
+        ('Media', {
+            'fields': ('video_url', 'thumbnail'),
+            'description': 'Paste YouTube or Vimeo URL. Examples: https://www.youtube.com/watch?v=VIDEO_ID or https://vimeo.com/123456789'
+        }),
+        ('Preview', {'fields': ('embed_preview',)}),
         ('Display', {'fields': ('order', 'is_active')}),
         ('Timestamps', {'fields': ('created_at', 'updated_at'), 'classes': ('collapse',)}),
     )
+    
+    def video_platform(self, obj):
+        if 'youtube' in obj.video_url.lower() or 'youtu.be' in obj.video_url.lower():
+            return '🔴 YouTube'
+        elif 'vimeo' in obj.video_url.lower():
+            return '🔵 Vimeo'
+        return '🎬 Video'
+    video_platform.short_description = 'Platform'
+    
+    def embed_preview(self, obj):
+        if obj.pk:
+            embed_url = obj.get_embed_url()
+            return f'<iframe width="320" height="180" src="{embed_url}" frameborder="0" allowfullscreen></iframe>'
+        return 'Save to see preview'
+    embed_preview.short_description = 'Preview'
+    embed_preview.allow_tags = True
+    
+    from django.utils.html import format_html
+    def embed_preview(self, obj):
+        if obj.pk:
+            embed_url = obj.get_embed_url()
+            return format_html('<iframe width="320" height="180" src="{}" frameborder="0" allowfullscreen></iframe>', embed_url)
+        return 'Save to see preview'
+    embed_preview.short_description = 'Preview'
 
 
 @admin.register(StoreVideo)

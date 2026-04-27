@@ -2,25 +2,26 @@
 # Render Build Script for Amira Jewelers
 set -o errexit  # Exit on error
 
-echo "🚀 Starting Render deployment build..."
+echo "Starting Render deployment build..."
 
 # Upgrade pip
-echo "📦 Upgrading pip..."
+echo "Upgrading pip..."
 pip install --upgrade pip
 
 # Install dependencies
-echo "📦 Installing Python dependencies..."
+echo "Installing Python dependencies..."
 pip install -r requirements.txt
 
 # Collect static files (uses Cloudinary for storage)
-echo "📁 Collecting static files..."
+echo "Collecting static files..."
 python manage.py collectstatic --no-input --clear
 
 # Run database migrations
-echo "🗄️  Running database migrations..."
+echo "Running database migrations..."
 python manage.py migrate --no-input
 
-# Create superuser if needed (optional - only on first deploy)
-# python manage.py shell -c "from django.contrib.auth import get_user_model; User = get_user_model(); User.objects.filter(username='admin').exists() or User.objects.create_superuser('admin', 'admin@amirajewelers.com', 'changeme123')"
+# Sync media to Cloudinary (only uploads missing files)
+echo "Syncing media to Cloudinary..."
+python manage.py sync_cloudinary --skip-existing || echo "Cloudinary sync skipped (no local media on Render)"
 
-echo "✅ Build completed successfully!"
+echo "Build completed successfully!"
