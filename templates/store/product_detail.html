@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load product_tags %}
 {% block title %}{{ product.name }} - {{ COMPANY_NAME }}{% endblock %}
 {% block content %}
 <div class="container py-5">
@@ -18,7 +19,7 @@
                 <div style="position: relative; overflow: hidden; height: 400px; background: #f8f8f8;">
                     <img 
                         id="mainImage" 
-                        src="{% if product.gallery_images.all %}{{ product.gallery_images.first.image.url }}{% elif product.image %}{{ product.image.url }}{% else %}{% static 'images/hero-gold-jewelry.jpg' %}{% endif %}" 
+                        src="{% if product.gallery_images.all %}{{ product.gallery_images.first.image.url }}{% elif product.image %}{{ product.image|product_image_url }}{% else %}{% static 'images/hero-gold-jewelry.jpg' %}{% endif %}" 
                         class="img-fluid" 
                         alt="{{ product.name }}"
                         style="width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; transition: transform 0.3s ease;"
@@ -90,7 +91,7 @@
         {% for p in related_products %}
         <div class="col-md-3 col-6">
             <div class="card border-0 shadow-sm" style="border-radius: 15px; overflow: hidden;">
-                <a href="{% url 'shop:product_detail' p.slug %}"><img src="{% if p.gallery_images.all %}{{ p.gallery_images.first.image.url }}{% else %}{{ p.image.url }}{% endif %}" class="card-img-top" style="height: 180px; object-fit: cover;"></a>
+                <a href="{% url 'shop:product_detail' p.slug %}"><img src="{% if p.gallery_images.all %}{{ p.gallery_images.first.image.url }}{% else %}{{ p.image|product_image_url }}{% endif %}" class="card-img-top" style="height: 180px; object-fit: cover;"></a>
                 <div class="card-body">
                     <h6>{{ p.name|truncatechars:20 }}</h6>
                     <a href="{% url 'shop:product_detail' p.slug %}" class="btn btn-sm btn-gold w-100 mt-2">View</a>
