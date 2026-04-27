@@ -153,6 +153,31 @@ class Product(models.Model):
         """Check if stock is low (less than 5 items)"""
         return self.stock_quantity > 0 and self.stock_quantity <= 5
     
+    def get_image_url(self):
+        """Get product image URL - supports static files"""
+        if self.image:
+            img_str = str(self.image)
+            # If it's a relative path, serve from static
+            if not img_str.startswith('http'):
+                from django.templatetags.static import static
+                return static(img_str)
+            return img_str
+        return '/static/images/placeholder.jpg'
+    
+    def get_all_images(self):
+        """Get all product image URLs"""
+        from django.templatetags.static import static
+        images = []
+        for field in [self.image, self.image_2, self.image_3, self.image_4, self.image_5,
+                      self.image_6, self.image_7, self.image_8, self.image_9, self.image_10]:
+            if field:
+                img_str = str(field)
+                if not img_str.startswith('http'):
+                    images.append(static(img_str))
+                else:
+                    images.append(img_str)
+        return images
+    
     @property
     def stock_status_display(self):
         """User-friendly stock status message"""

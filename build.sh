@@ -12,7 +12,7 @@ pip install --upgrade pip
 echo "Installing Python dependencies..."
 pip install -r requirements.txt
 
-# Collect static files (uses Cloudinary for storage)
+# Collect static files (images served from static/products/)
 echo "Collecting static files..."
 python manage.py collectstatic --no-input --clear
 
@@ -20,8 +20,9 @@ python manage.py collectstatic --no-input --clear
 echo "Running database migrations..."
 python manage.py migrate --no-input
 
-# Sync media to Cloudinary (only uploads missing files)
-echo "Syncing media to Cloudinary..."
-python manage.py sync_cloudinary --skip-existing || echo "Cloudinary sync skipped (no local media on Render)"
+# Load product data fixtures (if database is empty)
+echo "Loading product data..."
+python manage.py loaddata fixtures/categories.json || echo "Categories already loaded or fixture missing"
+python manage.py loaddata fixtures/products.json || echo "Products already loaded or fixture missing"
 
 echo "Build completed successfully!"
