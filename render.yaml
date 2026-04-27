@@ -31,7 +31,7 @@ services:
         value: 688661857792261
       - key: CLOUDINARY_API_SECRET
         value: LGe4IdMIbnhTE_4FYFgkwanf5Qo
-      - key: SMARTSUPP_KEY
+      - key: SMARTSUPP_API_KEY
         value: e35a508516e03ae24346d3212646ffb7b1109255h
 
 databases:
