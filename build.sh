@@ -24,5 +24,6 @@ python manage.py migrate --no-input
 echo "Loading product data..."
 python manage.py loaddata fixtures/categories.json || echo "Categories already loaded or fixture missing"
 python manage.py loaddata fixtures/products.json || echo "Products already loaded or fixture missing"
+python manage.py loaddata fixtures/landing_videos.json || echo "Landing videos already loaded or fixture missing"
 
 echo "Build completed successfully!"
