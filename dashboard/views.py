@@ -38,6 +38,7 @@ def home(request):
         'categories': categories,
         'category_showcase': category_showcase,
         'reviews': reviews,
+        'rotating_reviews': reviews,  # For rotating reviews carousel
         'landing_videos': landing_videos,  # YouTube/Vimeo videos from database
         'wedding_products': wedding_products,
         'luxury_products': luxury_products,
