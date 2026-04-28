@@ -129,7 +129,7 @@
 
             <!-- Action Buttons -->
             <div class="d-grid gap-3">
-                <button onclick="openSmartsuppChat()" class="btn btn-gold py-3" style="font-size: 1.1rem; font-weight: 600;">
+                <button onclick="openTawkToChat()" class="btn btn-gold py-3" style="font-size: 1.1rem; font-weight: 600;">
                     <i class="fas fa-comments me-2"></i>Make Payment ({{ cart.total_items }} item{{ cart.total_items|pluralize }})
                 </button>
                 <a href="{% url 'shop:cart' %}" class="btn btn-outline-secondary py-3">
@@ -149,18 +149,21 @@
 </div>
 
 <script>
-function openSmartsuppChat() {
-    if (typeof smartsupp === 'function') {
-        smartsupp('chat:open');
-        // Auto-send message
+function openTawkToChat() {
+    if (typeof Tawk_API !== 'undefined' && Tawk_API.maximize) {
+        Tawk_API.maximize();
+        // Auto-send message after chat opens
         setTimeout(function() {
-            if (typeof smartsupp === 'function' && smartsupp.chatReady) {
-                smartsupp('chat:message', 'Hi! I would like to complete my payment for {{ cart.total_items }} item(s). Please provide the crypto wallet address and current pricing.');
+            if (typeof Tawk_API !== 'undefined' && Tawk_API.addEvent) {
+                Tawk_API.addEvent('payment-inquiry', {
+                    items: '{{ cart.total_items }}',
+                    message: 'Customer wants to complete payment'
+                });
             }
         }, 1500);
-        console.log('✅ Smartsupp chat opened with payment inquiry');
+        console.log('✅ Tawk.to chat opened with payment inquiry');
     } else {
-        console.error('❌ Smartsupp not loaded yet');
+        console.error('❌ Tawk.to not loaded yet');
         alert('Chat widget is loading... Please try again in a moment or refresh the page.');
     }
 }

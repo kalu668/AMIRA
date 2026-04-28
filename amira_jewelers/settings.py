@@ -84,7 +84,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'django.template.context_processors.media',
                 'amira_jewelers.context_processors.site_settings',
-                'amira_jewelers.context_processors.smartsupp_settings',
+                'amira_jewelers.context_processors.tawkto_settings',
             ],
         },
     },
@@ -163,8 +163,9 @@ COMPANY_PHONE = os.getenv('COMPANY_PHONE', '+971-4-XXX-XXXX')
 COMPANY_ADDRESS = os.getenv('COMPANY_ADDRESS', 'Dubai, United Arab Emirates | Amira Jewelers - Premium Gold Jewelry')
 COMPANY_WEBSITE = os.getenv('COMPANY_WEBSITE', 'https://amirajewelers.com')
 
-# Smartsupp Live Chat
-SMARTSUPP_API_KEY = os.getenv('SMARTSUPP_API_KEY', 'your_smartsupp_api_key_here')
+# Tawk.to Live Chat
+TAWKTO_PROPERTY_ID = os.getenv('TAWKTO_PROPERTY_ID', 'your_property_id_here')
+TAWKTO_WIDGET_ID = os.getenv('TAWKTO_WIDGET_ID', 'your_widget_id_here')
 
 # Cache Configuration
 CACHES = {

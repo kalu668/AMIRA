@@ -8,7 +8,7 @@ A modern, full-featured Django e-commerce platform for luxury gold jewelry with 
 - 💳 **Multi-Payment Support**: Stripe, PayPal, Razorpay integration
 - 👤 **User Accounts**: Registration, login, order history, wishlist
 - ⭐ **Reviews & Ratings**: Customer reviews with moderation
-- 💬 **Live Chat**: Smartsupp integration for customer support
+- 💬 **Live Chat**: Tawk.to integration for customer support
 - 📱 **Responsive Design**: Mobile-first, optimized for all devices
 - ☁️ **Cloud Storage**: Cloudinary integration for images and videos
 - 🤖 **AI Features**: Google Vision & Stability AI integration
@@ -40,8 +40,9 @@ CLOUDINARY_CLOUD_NAME=your-cloud-name
 CLOUDINARY_API_KEY=your-api-key
 CLOUDINARY_API_SECRET=your-api-secret
 
-# Smartsupp Chat
-SMARTSUPP_API_KEY=your-smartsupp-key
+# Tawk.to Chat
+TAWKTO_PROPERTY_ID=your-property-id
+TAWKTO_WIDGET_ID=your-widget-id
 
 # Optional Services
 GOLD_API_KEY=your-gold-api-key

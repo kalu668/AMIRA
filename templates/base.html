@@ -916,23 +916,22 @@
     
     {% block extra_js %}{% endblock %}
     
-    <!-- Smartsupp Live Chat Widget -->
-    {% if smartsupp_enabled %}
+    <!-- Tawk.to Live Chat Widget -->
+    {% if tawkto_enabled %}
     <script type="text/javascript">
-        console.log('🔧 Loading Smartsupp widget...');
-        var _smartsupp = _smartsupp || {};
-        _smartsupp.key = '{{ smartsupp_api_key }}';
-        window.smartsupp||(function(d) {
-            var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
-            s=d.getElementsByTagName('script')[0];c=d.createElement('script');
-            c.type='text/javascript';c.charset='utf-8';c.async=true;
-            c.src='https://www.smartsuppchat.com/loader.js?';
-            c.onload = function() { console.log('✅ Smartsupp loaded successfully!'); };
-            c.onerror = function() { console.error('❌ Smartsupp failed to load'); };
-            s.parentNode.insertBefore(c,s);
-        })(document);
+        console.log('🔧 Loading Tawk.to widget...');
+        var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+        (function(){
+            var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+            s1.async=true;
+            s1.src='https://embed.tawk.to/{{ tawkto_property_id }}/{{ tawkto_widget_id }}';
+            s1.charset='UTF-8';
+            s1.setAttribute('crossorigin','*');
+            s1.onload = function() { console.log('✅ Tawk.to loaded successfully!'); };
+            s1.onerror = function() { console.error('❌ Tawk.to failed to load'); };
+            s0.parentNode.insertBefore(s1,s0);
+        })();
     </script>
-    <noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
     {% endif %}
     
     <!-- Mobile Drawer Navigation Script -->

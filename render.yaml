@@ -31,8 +31,10 @@ services:
         value: 688661857792261
       - key: CLOUDINARY_API_SECRET
         value: LGe4IdMIbnhTE_4FYFgkwanf5Qo
-      - key: SMARTSUPP_API_KEY
-        value: e35a508516e03ae24346d3212646ffb7b1109255h
+      - key: TAWKTO_PROPERTY_ID
+        value: your_property_id_here
+      - key: TAWKTO_WIDGET_ID
+        value: your_widget_id_here
 
 databases:
   - name: amira-store-db

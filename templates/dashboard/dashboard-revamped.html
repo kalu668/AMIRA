@@ -473,8 +473,8 @@
         margin-bottom: 12px;
     }
     
-    /* Smartsupp Integration */
-    .smartsupp-cta {
+    /* Tawk.to Integration */
+    .tawkto-cta {
         background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
         color: white;
         padding: 28px;
@@ -483,13 +483,13 @@
         text-align: center;
     }
     
-    .smartsupp-cta h3 {
+    .tawkto-cta h3 {
         font-size: 1.8rem;
         font-weight: 800;
         margin-bottom: 12px;
     }
     
-    .smartsupp-cta p {
+    .tawkto-cta p {
         font-size: 1.1rem;
         margin-bottom: 20px;
         opacity: 0.95;
@@ -780,10 +780,10 @@
     </div>
     
     <!-- Chat Support CTA -->
-    <div class="smartsupp-cta">
+    <div class="tawkto-cta">
         <h3><i class="fab fa-whatsapp me-2"></i>Need Help? Chat with Us Now!</h3>
         <p>Our customer support team is available 24/7 to assist with payments, orders, and product inquiries.</p>
-        <button class="btn-chat-now" onclick="if(typeof smartsupp === 'function') { smartsupp('chat:open'); } else { alert('Chat widget will load shortly. Please refresh the page if it does not appear.'); }">
+        <button class="btn-chat-now" onclick="if(typeof Tawk_API !== 'undefined' && Tawk_API.maximize) { Tawk_API.maximize(); } else { alert('Chat widget will load shortly. Please refresh the page if it does not appear.'); }">
             <i class="fas fa-comments me-2"></i>Start Chat Now
         </button>
     </div>

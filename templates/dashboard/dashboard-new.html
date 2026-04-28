@@ -314,7 +314,7 @@
                 <a href="{% url 'shop:product_list' %}" class="btn btn-hero btn-hero-primary">
                     <i class="fas fa-gem me-2"></i>Browse Collection
                 </a>
-                <button onclick="openSmartsupp()" class="btn btn-hero btn-hero-secondary">
+                <button onclick="openTawkToChat()" class="btn btn-hero btn-hero-secondary">
                     <i class="fas fa-comments me-2"></i>Contact Sales Team
                 </button>
             </div>
@@ -382,7 +382,7 @@
                 <li><i class="fas fa-check text-success me-2"></i>Custom quotes</li>
                 <li><i class="fas fa-check text-success me-2"></i>Dedicated support</li>
             </ul>
-            <button onclick="openSmartsupp('bulk')" class="btn btn-gold w-100 mt-2">
+            <button onclick="openTawkToChat('bulk')" class="btn btn-gold w-100 mt-2">
                 Request Quote
             </button>
         </div>
@@ -403,7 +403,7 @@
                 <strong>How it works:</strong> Add items to cart, proceed to checkout, 
                 then contact us via chat for wallet address and payment instructions.
             </p>
-            <button onclick="openSmartsupp('payment')" class="btn btn-gold btn-info-action">
+            <button onclick="openTawkToChat('payment')" class="btn btn-gold btn-info-action">
                 <i class="fas fa-comments me-2"></i>Get Payment Details
             </button>
         </div>
@@ -435,9 +435,9 @@
                 <li>Order tracking help</li>
             </ul>
             <p class="text-muted" style="font-size: 0.9rem;">
-                Our team is available via Smartsupp chat to answer questions, provide quotes, and assist with orders.
+                Our team is available via live chat to answer questions, provide quotes, and assist with orders.
             </p>
-            <button onclick="openSmartsupp()" class="btn btn-success btn-info-action">
+            <button onclick="openTawkToChat()" class="btn btn-success btn-info-action">
                 <i class="fas fa-comment-dots me-2"></i>Open Live Chat
             </button>
         </div>
@@ -577,7 +577,7 @@
             </a>
         </div>
         <div class="col-6 col-md-4">
-            <button onclick="openSmartsupp()" class="btn btn-success w-100 p-3">
+            <button onclick="openTawkToChat()" class="btn btn-success w-100 p-3">
                 <i class="fas fa-comments d-block mb-2 fa-2x"></i>
                 Live Support
             </button>
@@ -586,31 +586,28 @@
 </div>
 
 <!-- Mobile Sticky Chat Button -->
-<button class="sticky-chat-btn d-md-none" onclick="openSmartsupp()">
+<button class="sticky-chat-btn d-md-none" onclick="openTawkToChat()">
     <i class="fas fa-comment-dots me-2"></i>Chat Now
 </button>
 
 <script>
-function openSmartsupp(context = '') {
-    // Check if Smartsupp is loaded
-    if (typeof smartsupp === 'function') {
+function openTawkToChat(context = '') {
+    // Check if Tawk.to is loaded
+    if (typeof Tawk_API !== 'undefined' && Tawk_API.maximize) {
         // Open the widget
-        smartsupp('chat:open');
+        Tawk_API.maximize();
         
-        // Pre-fill message based on context
-        let message = '';
-        if (context === 'payment') {
-            message = "Hi! I'd like to know more about cryptocurrency payment options and wallet details.";
-        } else if (context === 'bulk') {
-            message = "Hi! I'm interested in placing a bulk order for gold jewelry. Can you provide a quote?";
-        } else {
-            message = "Hi! I'm interested in buying gold jewelry. Can you help me?";
+        // Add event based on context for tracking
+        if (typeof Tawk_API.addEvent === 'function') {
+            if (context === 'payment') {
+                Tawk_API.addEvent('payment-inquiry', { context: 'payment' });
+            } else if (context === 'bulk') {
+                Tawk_API.addEvent('bulk-order', { context: 'bulk' });
+            } else {
+                Tawk_API.addEvent('general-inquiry', { context: 'general' });
+            }
         }
-        
-        // Set the message (if Smartsupp API supports it)
-        setTimeout(function() {
-            smartsupp('chat:message', message);
-        }, 500);
+        console.log('✅ Tawk.to chat opened');
     } else {
         alert('Chat widget is loading... Please try again in a moment.');
     }

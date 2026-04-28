@@ -152,7 +152,7 @@
                             <i class="fas fa-lock me-2"></i>Proceed to Payment
                         </a>
                         
-                        <button onclick="openSmartsuppChat()" class="btn btn-outline-secondary w-100 py-3 fw-600 d-none d-lg-block" style="position: relative;">
+                        <button onclick="openTawkToChat()" class="btn btn-outline-secondary w-100 py-3 fw-600 d-none d-lg-block" style="position: relative;">
                             <i class="fas fa-comments me-2"></i>Need Help? Chat Support
                         </button>
                         <a href="{% url 'shop:product_list' %}" class="btn btn-outline-secondary w-100 mt-3">
@@ -183,13 +183,13 @@
 </div>
 
 <script>
-function openSmartsuppChat() {
-    // Check if Smartsupp is loaded
-    if (typeof smartsupp === 'function') {
-        smartsupp('chat:open');
-        console.log('✅ Smartsupp chat opened');
+function openTawkToChat() {
+    // Check if Tawk.to is loaded
+    if (typeof Tawk_API !== 'undefined' && Tawk_API.maximize) {
+        Tawk_API.maximize();
+        console.log('✅ Tawk.to chat opened');
     } else {
-        console.error('❌ Smartsupp not loaded yet');
+        console.error('❌ Tawk.to not loaded yet');
         alert('Chat widget is loading... Please try again in a moment or refresh the page.');
     }
 }

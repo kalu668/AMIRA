@@ -33,8 +33,7 @@
                             {% if review.customer_location %}
                             <div class="review-card__customer-location">
                                 {% if review.country_code %}
-                                    <span style="font-size: 1.1rem; margin-right: 5px;">{{ review.country_code|lower|add:".png"|make_list|join:""|add:"flag-icon-"|add:review.country_code|lower }}</span>
-                                    <img src="https://flagcdn.com/16x12/{{ review.country_code|lower }}.png" 
+                                    <img src="https://flagcdn.com/20x15/{{ review.country_code|lower }}.png" 
                                          alt="{{ review.country_code }}" 
                                          style="margin-right: 5px; vertical-align: middle;">
                                 {% else %}

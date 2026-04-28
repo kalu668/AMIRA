@@ -72,8 +72,9 @@ git push -u origin main
    CLOUDINARY_API_KEY=688661857792261
    CLOUDINARY_API_SECRET=LGe4IdMIbnhTE_4FYFgkwanf5Qo
    
-   # Smartsupp Chat
-   SMARTSUPP_API_KEY=e35a508516e03ae24346d3212646ffb7b1109255
+   # Tawk.to Chat
+   TAWKTO_PROPERTY_ID=your_property_id_here
+   TAWKTO_WIDGET_ID=your_widget_id_here
    
    # Company Info
    COMPANY_NAME=Amira Jewelers
@@ -108,7 +109,7 @@ git push -u origin main
 - [ ] Check homepage displays correctly
 - [ ] Verify images load from Cloudinary
 - [ ] Test product pages
-- [ ] Verify Smartsupp chat widget appears
+- [ ] Verify Tawk.to chat widget appears
 - [ ] Test user registration/login
 - [ ] Check admin panel: `https://your-app.onrender.com/admin/`
 - [ ] Create superuser if needed: `python manage.py createsuperuser` (via Render shell)
