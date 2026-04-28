@@ -12,9 +12,9 @@ services:
       - key: PYTHON_VERSION
         value: 3.12.0
       - key: SECRET_KEY
-        value: 7c4d03ae81086a3f862282b58b27e534
+        generateValue: true
       - key: DEBUG
-        value: False
+        value: "False"
       - key: ALLOWED_HOSTS
         value: .onrender.com,amiragold.trade,www.amiragold.trade
       - key: CSRF_TRUSTED_ORIGINS
@@ -25,12 +25,29 @@ services:
         fromDatabase:
           name: amira-store-db
           property: connectionString
-      - key: CLOUDINARY_CLOUD_NAME
-        value: dgo9rlph6
-      - key: CLOUDINARY_API_KEY
-        value: 688661857792261
-      - key: CLOUDINARY_API_SECRET
-        value: LGe4IdMIbnhTE_4FYFgkwanf5Qo
+      # Company Information
+      - key: COMPANY_NAME
+        value: Amira Gold
+      - key: COMPANY_EMAIL
+        value: support@amiragold.trade
+      - key: COMPANY_WEBSITE
+        value: https://amiragold.trade
+      # Email Configuration (Zoho Mail)
+      - key: EMAIL_BACKEND
+        value: django.core.mail.backends.smtp.EmailBackend
+      - key: EMAIL_HOST
+        value: smtp.zoho.com
+      - key: EMAIL_PORT
+        value: "587"
+      - key: EMAIL_USE_TLS
+        value: "True"
+      - key: EMAIL_HOST_USER
+        value: support@amiragold.trade
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: DEFAULT_FROM_EMAIL
+        value: support@amiragold.trade
+      # Tawk.to Live Chat
       - key: TAWKTO_PROPERTY_ID
         value: 69c1f2a729e9681c3d64de5d
       - key: TAWKTO_WIDGET_ID
