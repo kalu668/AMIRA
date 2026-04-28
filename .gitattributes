@@ -1,0 +1,3 @@
+# Force LF line endings for shell scripts (required for Render/Linux)
+*.sh text eol=lf
+build.sh text eol=lf
