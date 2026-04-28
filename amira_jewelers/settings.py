@@ -149,19 +149,19 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Email Configuration
 EMAIL_BACKEND = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
-EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
+EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.zoho.com')
 EMAIL_PORT = int(os.getenv('EMAIL_PORT', 587))
 EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', 'True').lower() == 'true'
 EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
-DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'noreply@amirajewelers.com')
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'support@amiragold.trade')
 
 # Company Information
-COMPANY_NAME = os.getenv('COMPANY_NAME', 'Amira Jewelers')
-COMPANY_EMAIL = os.getenv('COMPANY_EMAIL', 'info@amirajewelers.ae')
+COMPANY_NAME = os.getenv('COMPANY_NAME', 'Amira Gold')
+COMPANY_EMAIL = os.getenv('COMPANY_EMAIL', 'support@amiragold.trade')
 COMPANY_PHONE = os.getenv('COMPANY_PHONE', '+971-4-XXX-XXXX')
-COMPANY_ADDRESS = os.getenv('COMPANY_ADDRESS', 'Dubai, United Arab Emirates | Amira Jewelers - Premium Gold Jewelry')
-COMPANY_WEBSITE = os.getenv('COMPANY_WEBSITE', 'https://amirajewelers.com')
+COMPANY_ADDRESS = os.getenv('COMPANY_ADDRESS', 'Dubai, United Arab Emirates | Amira Gold - Premium Gold Jewelry')
+COMPANY_WEBSITE = os.getenv('COMPANY_WEBSITE', 'https://amiragold.trade')
 
 # Tawk.to Live Chat
 TAWKTO_PROPERTY_ID = os.getenv('TAWKTO_PROPERTY_ID', 'your_property_id_here')

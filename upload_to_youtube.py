@@ -148,7 +148,7 @@ Stunning gold jewelry from Amira Jewelers.
 Premium 24K, 22K, and 18K gold jewelry collection.
 Handcrafted with precision and elegance.
 
-🌟 Visit our store: https://amirajewelers.com
+🌟 Visit our store: https://amiragold.trade
 📞 Contact us for custom orders
 
 #GoldJewelry #AmiraJewelers #LuxuryJewelry #24KGold #DubaiGold

@@ -11,7 +11,7 @@ class SiteSettings(models.Model):
     favicon = models.ImageField(upload_to='site/', blank=True, null=True)
     
     # Contact
-    email = models.EmailField(default='info@amirajewelers.com')
+    email = models.EmailField(default='support@amiragold.trade')
     phone = models.CharField(max_length=50, blank=True)
     whatsapp = models.CharField(max_length=50, blank=True)
     address = models.TextField(blank=True)
