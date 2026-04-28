@@ -32,9 +32,9 @@ services:
       - key: CLOUDINARY_API_SECRET
         value: LGe4IdMIbnhTE_4FYFgkwanf5Qo
       - key: TAWKTO_PROPERTY_ID
-        value: your_property_id_here
+        value: 69c1f2a729e9681c3d64de5d
       - key: TAWKTO_WIDGET_ID
-        value: your_widget_id_here
+        value: 1jn9f180e
 
 databases:
   - name: amira-store-db
