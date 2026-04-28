@@ -16,11 +16,11 @@ services:
       - key: DEBUG
         value: False
       - key: ALLOWED_HOSTS
-        value: .onrender.com
+        value: .onrender.com,amiragold.trade,www.amiragold.trade
       - key: CSRF_TRUSTED_ORIGINS
-        value: https://*.onrender.com
+        value: https://*.onrender.com,https://amiragold.trade,https://www.amiragold.trade
       - key: CORS_ALLOWED_ORIGINS
-        value: https://*.onrender.com
+        value: https://*.onrender.com,https://amiragold.trade,https://www.amiragold.trade
       - key: DATABASE_URL
         fromDatabase:
           name: amira-store-db
