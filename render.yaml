@@ -8,6 +8,11 @@ services:
     branch: main
     buildCommand: "./build.sh"
     startCommand: "gunicorn amira_jewelers.wsgi:application"
+    healthCheckPath: /
+    autoDeploy: true
+    domains:
+      - amiragold.trade
+      - www.amiragold.trade
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.0
