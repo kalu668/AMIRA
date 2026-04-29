@@ -705,11 +705,9 @@
                         
                         <div class="item-price-section">
                             <div>
-                                <div class="item-price">${{ item.product.current_price|intcomma }}</div>
-                                {% if item.product.has_discount %}
-                                <div class="item-original-price">${{ item.product.price|intcomma }}</div>
-                                <span class="item-discount">-{{ item.product.discount_percent }}%</span>
-                                {% endif %}
+                                <div class="item-price" style="font-size: 0.85rem; color: var(--gold);">
+                                    <i class="fas fa-comments"></i> Ask for Price
+                                </div>
                             </div>
                             
                             <div class="quantity-selector">
@@ -744,26 +742,26 @@
                     <h5 class="summary-title">Order Summary</h5>
                     
                     <div class="summary-row">
-                        <span class="label">Subtotal ({{ cart.total_items }} item{{ cart.total_items|pluralize }})</span>
-                        <span class="value">${{ cart.total_price|intcomma }}</span>
+                        <span class="label">Items in Cart</span>
+                        <span class="value">{{ cart.total_items }} item{{ cart.total_items|pluralize }}</span>
                     </div>
                     
                     <div class="summary-row">
                         <span class="label">Shipping</span>
-                        <span class="value" style="color: var(--jumia-green);">Calculated at checkout</span>
+                        <span class="value" style="color: var(--jumia-green);">Calculated via chat</span>
                     </div>
                     
                     <div class="summary-row total">
-                        <span class="label">Total</span>
-                        <span class="value">${{ cart.total_price|intcomma }}</span>
+                        <span class="label">Total Price</span>
+                        <span class="value" style="color: var(--gold); font-size: 0.95rem;"><i class="fas fa-comments"></i> Contact Support</span>
                     </div>
                     
-                    <!-- Promo Code -->
-                    <div class="promo-section">
-                        <div class="promo-input-group">
-                            <input type="text" placeholder="Enter promo code">
-                            <button type="button">Apply</button>
-                        </div>
+                    <!-- Price Notice -->
+                    <div class="price-notice" style="background: rgba(212,175,55,0.1); padding: 12px; border-radius: 8px; margin: 15px 0; border-left: 3px solid var(--gold);">
+                        <p style="margin: 0; font-size: 0.85rem; color: #666;">
+                            <i class="fas fa-info-circle" style="color: var(--gold);"></i> 
+                            Prices based on current gold rates. Chat with us for the best prices!
+                        </p>
                     </div>
                     
                     <!-- Checkout Button -->
@@ -813,11 +811,11 @@
         <div class="mobile-checkout d-lg-none">
             <div class="mobile-checkout-inner">
                 <div class="mobile-total">
-                    Total
-                    <strong>${{ cart.total_price|intcomma }}</strong>
+                    {{ cart.total_items }} Item{{ cart.total_items|pluralize }}
+                    <strong style="font-size: 0.85rem;"><i class="fas fa-comments"></i> Ask Price</strong>
                 </div>
                 <a href="{% url 'shop:payment_details' %}" class="mobile-checkout-btn">
-                    <i class="fas fa-comments me-2"></i>Pay via Chat ({{ cart.total_items }})
+                    <i class="fas fa-comments me-2"></i>Pay via Chat
                 </a>
             </div>
         </div>

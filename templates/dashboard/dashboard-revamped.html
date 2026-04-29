@@ -666,7 +666,7 @@
                     <div class="product-specs">
                         {{ product.category.name }} • {{ product.get_gold_color_display }}
                     </div>
-                    <div class="product-price">${{ product.current_price|floatformat:2 }}</div>
+                    <div class="product-price" style="font-size: 0.9rem;"><i class="fas fa-comments"></i> Ask for Price</div>
                     <a href="{% url 'shop:product_detail' product.slug %}" class="btn-buy-now">
                         <i class="fas fa-shopping-cart me-2"></i>View & Buy Now
                     </a>
@@ -820,7 +820,7 @@
                         <td><strong>{{ order.order_number }}</strong></td>
                         <td>{{ order.created_at|date:"M d, Y" }}</td>
                         <td>{{ order.items.count }} item(s)</td>
-                        <td><strong>${{ order.total|floatformat:2 }}</strong></td>
+                        <td><strong style="font-size: 0.85rem;"><i class="fas fa-comments" style="color: var(--gold);"></i> Via Chat</strong></td>
                         <td>
                             {% if order.payment_plan == 'deposit' %}
                             <span style="color: var(--gold); font-weight: 600;">50% Plan</span>

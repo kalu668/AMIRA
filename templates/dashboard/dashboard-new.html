@@ -335,7 +335,7 @@
                     <div class="carousel-product-specs">
                         {{ product.category.name }}
                     </div>
-                    <div class="carousel-product-price">${{ product.current_price|intcomma }}</div>
+                    <div class="carousel-product-price" style="font-size: 0.85rem;"><i class="fas fa-comments"></i> Ask Price</div>
                     <a href="{% url 'shop:product_detail' product.slug %}" class="btn btn-gold w-100 btn-sm">
                         <i class="fas fa-shopping-cart me-1"></i>View Details
                     </a>
@@ -493,16 +493,16 @@
                 <div class="flex-grow-1">
                     <div class="fw-bold">{{ item.product.name }}</div>
                     <div class="text-muted small">{{ item.product.karat }} • {{ item.product.weight_grams }}g</div>
-                    <div class="text-warning fw-bold">${{ item.product.current_price }} × {{ item.quantity }}</div>
+                    <div class="text-warning small">Qty: {{ item.quantity }} • <i class="fas fa-comments"></i> Ask Price</div>
                 </div>
             </div>
             {% endfor %}
             <div class="d-flex justify-content-between align-items-center mt-3">
                 <strong>Total:</strong>
-                <strong style="color: var(--gold); font-size: 1.3rem;">${{ cart.total_price|intcomma }}</strong>
+                <strong style="color: var(--gold); font-size: 1rem;"><i class="fas fa-comments"></i> Contact Support</strong>
             </div>
             <a href="{% url 'shop:checkout' %}" class="btn btn-gold w-100 mt-3">
-                <i class="fas fa-lock me-2"></i>Proceed to Checkout
+                <i class="fas fa-comments me-2"></i>Proceed via Chat
             </a>
         </div>
     </div>
@@ -524,7 +524,7 @@
                         <tr>
                             <th>Order #</th>
                             <th>Date</th>
-                            <th>Total</th>
+                            <th>Items</th>
                             <th>Status</th>
                         </tr>
                     </thead>
@@ -533,7 +533,7 @@
                         <tr onclick="window.location='{% url 'shop:order_detail' order.id %}'" style="cursor: pointer;">
                             <td><strong>{{ order.order_number }}</strong></td>
                             <td>{{ order.created_at|date:"M d, Y" }}</td>
-                            <td class="text-warning fw-bold">${{ order.total|intcomma }}</td>
+                            <td class="text-warning">Via Chat</td>
                             <td><span class="badge bg-{{ order.status_color }}">{{ order.get_status_display }}</span></td>
                         </tr>
                         {% endfor %}

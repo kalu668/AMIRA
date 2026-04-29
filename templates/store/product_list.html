@@ -745,16 +745,12 @@
                         </ul>
                     </div>
                     
-                    <!-- Price Range -->
+                    <!-- Price Info -->
                     <div class="filter-section">
-                        <h6 class="filter-title">Price Range</h6>
-                        <ul class="filter-list">
-                            <li><a href="?price=0-500"><span>Under $500</span></a></li>
-                            <li><a href="?price=500-1000"><span>$500 - $1,000</span></a></li>
-                            <li><a href="?price=1000-2500"><span>$1,000 - $2,500</span></a></li>
-                            <li><a href="?price=2500-5000"><span>$2,500 - $5,000</span></a></li>
-                            <li><a href="?price=5000+"><span>Over $5,000</span></a></li>
-                        </ul>
+                        <h6 class="filter-title"><i class="fas fa-info-circle" style="color: var(--gold);"></i> Pricing</h6>
+                        <p style="font-size: 0.85rem; color: #666; margin: 0; line-height: 1.5;">
+                            Prices based on current gold rates. Contact our live support for the best negotiated prices!
+                        </p>
                     </div>
                 </div>
             </div>
@@ -782,9 +778,8 @@
                         </div>
                         <select class="sort-select" onchange="location.href='?sort='+this.value">
                             <option value="-created_at" {% if current_sort == '-created_at' %}selected{% endif %}>Newest First</option>
-                            <option value="price" {% if current_sort == 'price' %}selected{% endif %}>Price: Low to High</option>
-                            <option value="-price" {% if current_sort == '-price' %}selected{% endif %}>Price: High to Low</option>
                             <option value="name" {% if current_sort == 'name' %}selected{% endif %}>Name: A-Z</option>
+                            <option value="weight_grams" {% if current_sort == 'weight_grams' %}selected{% endif %}>Weight: Light to Heavy</option>
                         </select>
                     </div>
                 </div>
@@ -840,14 +835,8 @@
                             </div>
                             <div class="product-price-row">
                                 <div>
-                                    <span class="product-price">${{ product.current_price|floatformat:0 }}</span>
-                                    {% if product.has_discount %}
-                                    <span class="product-original-price">${{ product.price|floatformat:0 }}</span>
-                                    {% endif %}
+                                    <span class="product-price" style="font-size: 0.9rem;"><i class="fas fa-comments"></i> Ask for Price</span>
                                 </div>
-                                {% if product.has_discount %}
-                                <span class="product-discount">SAVE {{ product.discount_percent }}%</span>
-                                {% endif %}
                             </div>
                             <a href="{% url 'shop:product_detail' product.slug %}" class="add-to-cart-btn">
                                 <i class="fas fa-eye"></i>
@@ -921,16 +910,6 @@ function setView(view) {
     const endMessage = document.getElementById('endMessage');
     
     function createProductCard(product) {
-        const discountBadge = product.has_discount 
-            ? `<span class="product-badge badge-sale">-${product.discount_percent}%</span>` 
-            : '';
-        const originalPrice = product.has_discount 
-            ? `<span class="product-original-price">$${Math.round(product.original_price)}</span>` 
-            : '';
-        const saveBadge = product.has_discount 
-            ? `<span class="product-discount">SAVE ${product.discount_percent}%</span>` 
-            : '';
-        
         return `
             <div class="product-card">
                 <div class="product-image-wrapper">
@@ -940,7 +919,6 @@ function setView(view) {
                              onerror="this.onerror=null; this.src='/static/images/hero-gold-jewelry.jpg'">
                     </a>
                     <div class="product-badges">
-                        ${discountBadge}
                         <span class="product-badge badge-certified"><i class="fas fa-certificate me-1"></i>Certified</span>
                     </div>
                     <div class="product-actions">
@@ -972,10 +950,8 @@ function setView(view) {
                     </div>
                     <div class="product-price-row">
                         <div>
-                            <span class="product-price">$${Math.round(product.price)}</span>
-                            ${originalPrice}
+                            <span class="product-price" style="font-size: 0.9rem;"><i class="fas fa-comments"></i> Ask for Price</span>
                         </div>
-                        ${saveBadge}
                     </div>
                     <a href="/shop/product/${product.slug}/" class="add-to-cart-btn">
                         <i class="fas fa-eye"></i>

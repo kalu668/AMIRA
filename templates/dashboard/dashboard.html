@@ -608,13 +608,13 @@
                                     <div class="cart-item-category">{{ item.product.category.name }}</div>
                                     <span class="cart-item-qty">Qty: {{ item.quantity }}</span>
                                 </div>
-                                <div class="cart-item-price">${{ item.product.current_price|intcomma }}</div>
+                                <div class="cart-item-price" style="font-size: 0.8rem; color: var(--gold);"><i class="fas fa-comments"></i></div>
                             </div>
                             {% endfor %}
                             
                             <div class="cart-summary-footer">
                                 <span class="cart-total-label">Cart Total ({{ cart.total_items }} items)</span>
-                                <span class="cart-total-value">${{ cart.total_price|intcomma }}</span>
+                                <span class="cart-total-value" style="font-size: 0.9rem;"><i class="fas fa-comments"></i> Ask Price</span>
                             </div>
                             {% else %}
                             <div class="empty-state">
@@ -645,7 +645,7 @@
                                     </div>
                                 </div>
                                 <div class="order-status">
-                                    <div class="order-amount">${{ order.total|intcomma }}</div>
+                                    <div class="order-amount" style="font-size: 0.85rem; color: var(--gold);">Via Chat</div>
                                     <span class="status-badge status-{{ order.status }}">{{ order.get_status_display }}</span>
                                 </div>
                             </a>
@@ -712,7 +712,7 @@
                                     <div class="cart-item-name">{{ item.product.name }}</div>
                                     <div class="cart-item-category">{{ item.product.category.name }}</div>
                                 </div>
-                                <div class="cart-item-price">${{ item.product.current_price|intcomma }}</div>
+                                <div class="cart-item-price" style="font-size: 0.8rem; color: var(--gold);"><i class="fas fa-comments"></i></div>
                             </div>
                             {% endfor %}
                             {% else %}
