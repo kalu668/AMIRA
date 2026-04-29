@@ -129,32 +129,36 @@
 
         .profile-name-section {
             padding: 0 16px;
+            margin-bottom: 4px;
         }
 
-        .profile-handle {
-            font-size: 15px;
-            font-weight: 600;
-            margin: 0 0 4px;
+        .profile-display-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 2px;
             color: var(--tiktok-white);
         }
 
-        .profile-username {
+        .profile-handle {
             font-size: 14px;
             font-weight: 400;
-            color: var(--tiktok-text-secondary);
             margin: 0;
+            color: var(--tiktok-text-secondary);
         }
 
         /* Stats Row - Exact TikTok */
         .profile-stats {
             display: flex;
             justify-content: center;
-            padding: 20px 16px;
+            padding: 16px;
             gap: 20px;
         }
 
         .stat-item {
-            text-align: center;
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 4px;
         }
 
         .stat-number {
@@ -166,7 +170,6 @@
         .stat-label {
             font-size: 12px;
             color: var(--tiktok-text-secondary);
-            margin-top: 2px;
         }
 
         /* Action Buttons - Exact TikTok */
@@ -251,71 +254,131 @@
             font-size: 12px;
         }
 
-        /* Warning Banner */
-        .warning-banner {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            background: rgba(254, 44, 85, 0.1);
-            margin: 0 16px 12px;
-            border-radius: 8px;
-            border: 1px solid rgba(254, 44, 85, 0.3);
-        }
-
-        .warning-icon {
-            font-size: 20px;
-            color: var(--tiktok-pink);
-        }
-
-        .warning-text {
-            font-size: 12px;
-            color: var(--tiktok-text-secondary);
-        }
-
-        .warning-text strong {
-            display: block;
-            color: var(--tiktok-white);
-            margin-bottom: 2px;
-        }
-
-        /* Tabs */
-        .profile-tabs {
-            display: flex;
-            border-bottom: 0.5px solid var(--tiktok-gray-light);
+        /* Content Tabs - Videos/Liked */
+        .content-tabs {
+            background: var(--tiktok-black);
+            padding: 12px 16px 8px;
             position: sticky;
             top: 44px;
-            background: var(--tiktok-black);
             z-index: 100;
         }
 
-        .tab-item {
-            flex: 1;
-            height: 44px;
+        .tabs-main {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 15px;
-            color: var(--tiktok-text-secondary);
-            cursor: pointer;
-            position: relative;
-            border: none;
-            background: none;
+            gap: 24px;
+            margin-bottom: 12px;
         }
 
-        .tab-item.active {
+        .main-tab {
+            background: none;
+            border: none;
+            color: var(--tiktok-text-secondary);
+            font-size: 16px;
+            font-weight: 600;
+            padding: 0;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .main-tab.active {
             color: var(--tiktok-white);
         }
 
-        .tab-item.active::after {
+        .main-tab.active::after {
             content: '';
             position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 44px;
+            bottom: -8px;
+            left: 0;
+            right: 0;
             height: 2px;
             background: var(--tiktok-white);
+        }
+
+        .tabs-filter {
+            display: flex;
+            gap: 12px;
+        }
+
+        .filter-tab {
+            background: var(--tiktok-gray-light);
+            border: none;
+            color: var(--tiktok-text-secondary);
+            font-size: 13px;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .filter-tab.active {
+            background: var(--tiktok-white);
+            color: var(--tiktok-black);
+        }
+
+        /* Playlists Section */
+        .playlists-section {
+            padding: 16px;
+            background: var(--tiktok-black);
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--tiktok-white);
+            padding: 12px 16px 8px;
+            background: var(--tiktok-black);
+        }
+
+        .playlists-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .playlists-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .playlist-item {
+            flex: 0 0 auto;
+            width: 140px;
+            cursor: pointer;
+        }
+
+        .playlist-cover {
+            width: 140px;
+            height: 180px;
+            background: linear-gradient(135deg, var(--tiktok-pink) 0%, var(--tiktok-cyan) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .playlist-cover i {
+            font-size: 40px;
+            color: var(--tiktok-white);
+            opacity: 0.8;
+        }
+
+        .playlist-info {
+            padding: 0 4px;
+        }
+
+        .playlist-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--tiktok-white);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 2px;
+        }
+
+        .playlist-count {
+            font-size: 12px;
+            color: var(--tiktok-text-secondary);
         }
 
         /* Video Grid - Exact TikTok Style */
@@ -811,81 +874,95 @@
                 </div>
             </div>
 
-            <!-- Username centered -->
+            <!-- Username centered - Exact TikTok format -->
             <div class="profile-name-section">
-                <h2 class="profile-handle">@amira_aldahab</h2>
-                <h1 class="profile-username">أميرة الدهب</h1>
+                <h1 class="profile-display-name">أميرة الدهب</h1>
+                <h2 class="profile-handle">amira_aldahab</h2>
             </div>
 
-            <!-- Stats Row -->
+            <!-- Stats Row - REAL numbers from TikTok -->
             <div class="profile-stats">
                 <div class="stat-item">
-                    <div class="stat-number">842</div>
-                    <div class="stat-label">Following</div>
+                    <span class="stat-number">35</span>
+                    <span class="stat-label">Following</span>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number">1.2M</div>
-                    <div class="stat-label">Followers</div>
+                    <span class="stat-number">7M</span>
+                    <span class="stat-label">Followers</span>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number">52.8M</div>
-                    <div class="stat-label">Likes</div>
+                    <span class="stat-number">63.1M</span>
+                    <span class="stat-label">Likes</span>
                 </div>
             </div>
 
-            <!-- Action Buttons -->
+            <!-- Action Buttons - Exact TikTok style -->
             <div class="profile-actions">
                 <a href="https://www.tiktok.com/@amira_aldahab" target="_blank" class="btn-follow">
                     Follow
                 </a>
-                <a href="{% url 'dashboard:contact' %}" class="btn-message">
-                    <i class="fab fa-instagram"></i>
-                </a>
-                <a href="https://wa.me/971525529590" target="_blank" class="btn-message">
-                    <i class="fas fa-share-alt"></i>
+                <a href="https://t.me/amiraeldahab2024" target="_blank" class="btn-message">
+                    <i class="fab fa-telegram-plane"></i>
                 </a>
                 <button class="btn-dropdown">
                     <i class="fas fa-caret-down"></i>
                 </button>
             </div>
 
-            <!-- Bio -->
+            <!-- Bio - REAL bio from TikTok -->
             <div class="profile-bio">
                 <div class="bio-text">
-                    📍 Dubai, UAE 🇦🇪<br>
-                    💎 18K & 22K Authentic Gold<br>
-                    ✈️ Worldwide Shipping 🌍<br>
-                    📲 WhatsApp: +971 52 552 9590
+                    الحساب الرسمي 👌<br>
+                    أميرة الدهب ❤<br>
+                    كل يوم ترند جديد 🧿<br>
+                    زورونا 👇🏻👇🏻
                 </div>
-                <a href="{% url 'shop:product_list' %}" class="bio-link-btn">
-                    <i class="fas fa-link"></i> amiragold.trade
+                <a href="https://t.me/amiraeldahab2024" target="_blank" class="bio-link-btn">
+                    <i class="fab fa-telegram-plane"></i> t.me/amiraeldahab2024
                 </a>
             </div>
         </div>
 
-        <!-- Warning Banner -->
-        <div class="warning-banner">
-            <div class="warning-icon">
-                <i class="fas fa-shield-alt"></i>
+        <!-- Content Tabs - Videos / Liked with filters -->
+        <div class="content-tabs">
+            <div class="tabs-main">
+                <button class="main-tab active">Videos</button>
+                <button class="main-tab">Liked</button>
             </div>
-            <div class="warning-text">
-                <strong>⚠️ Official Account</strong>
-                Beware of impersonators. Only @amira_aldahab
+            <div class="tabs-filter">
+                <button class="filter-tab active">Latest</button>
+                <button class="filter-tab">Popular</button>
+                <button class="filter-tab">Oldest</button>
             </div>
         </div>
 
-        <!-- Profile Tabs -->
-        <div class="profile-tabs">
-            <button class="tab-item active">
-                <i class="fas fa-th"></i>
-            </button>
-            <button class="tab-item">
-                <i class="fas fa-lock"></i>
-            </button>
-            <button class="tab-item">
-                <i class="fas fa-heart"></i>
-            </button>
+        <!-- Playlists Section -->
+        <div class="playlists-section">
+            <div class="section-title">Playlists</div>
+            <div class="playlists-scroll">
+                <div class="playlist-item">
+                    <div class="playlist-cover">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="playlist-info">
+                        <div class="playlist-name">فيديوهات حمودى القمر 💋</div>
+                        <div class="playlist-count">37 posts</div>
+                    </div>
+                </div>
+                <div class="playlist-item">
+                    <div class="playlist-cover">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="playlist-info">
+                        <div class="playlist-name">سحورك أجمل مع أميرة الدهب</div>
+                        <div class="playlist-count">6 posts</div>
+                    </div>
+                </div>
+            </div>
         </div>
+
+        <!-- Videos Section Title -->
+        <div class="section-title">Videos</div>
 
         <!-- Video Grid -->
         <div class="video-grid" id="videoGrid">
@@ -979,27 +1056,27 @@
     </div>
 
     <script>
-        // Video data
+        // Video data - REAL view counts from TikTok profile
         const videos = [
-            { id: '7634037731634498836', views: '156K' },
-            { id: '7634008786360929557', views: '89K' },
-            { id: '7633952724005965077', views: '234K' },
-            { id: '7633902030381272341', views: '67K' },
-            { id: '7633889768622820629', views: '445K' },
-            { id: '7633863100084833556', views: '123K' },
-            { id: '7633835698046389524', views: '78K' },
-            { id: '7633809270336900372', views: '92K' },
-            { id: '7633775211967434005', views: '201K' },
-            { id: '7633626969275485461', views: '167K' },
-            { id: '7633593917811739924', views: '54K' },
-            { id: '7633564170054602005', views: '312K' },
-            { id: '7633537067707911445', views: '98K' },
-            { id: '7633502474908749076', views: '145K' },
-            { id: '7633481984857197844', views: '76K' },
-            { id: '7633466689300040980', views: '189K' },
-            { id: '7633441170525424917', views: '223K' },
-            { id: '7633422422997306645', views: '67K' },
-            { id: '7633316333588991252', views: '134K' },
+            { id: '7634037731634498836', views: '40M', pinned: true },
+            { id: '7634008786360929557', views: '30.8M', pinned: true },
+            { id: '7633952724005965077', views: '25.8M', pinned: true },
+            { id: '7633902030381272341', views: '21.9K' },
+            { id: '7633889768622820629', views: '15K' },
+            { id: '7633863100084833556', views: '34.3K' },
+            { id: '7633835698046389524', views: '79.8K' },
+            { id: '7633809270336900372', views: '43.2K' },
+            { id: '7633775211967434005', views: '101K' },
+            { id: '7633626969275485461', views: '58.5K' },
+            { id: '7633593917811739924', views: '41.1K' },
+            { id: '7633564170054602005', views: '47.8K' },
+            { id: '7633537067707911445', views: '65.6K' },
+            { id: '7633502474908749076', views: '64.3K' },
+            { id: '7633481984857197844', views: '212.3K' },
+            { id: '7633466689300040980', views: '94.3K' },
+            { id: '7633441170525424917', views: '66.9K' },
+            { id: '7633422422997306645', views: '121.7K' },
+            { id: '7633316333588991252', views: '72.1K' },
             { id: '7633154091073490196', views: '278K' },
             { id: '7633142783741660436', views: '91K' },
             { id: '7633130374960385300', views: '156K' },
@@ -1045,7 +1122,7 @@
                             <i class="fab fa-tiktok"></i>
                         </div>
                     </div>
-                    ${index < 3 ? '<div class="video-pinned"><i class="fas fa-thumbtack"></i> Pinned</div>' : ''}
+                    ${video.pinned ? '<div class="video-pinned"><i class="fas fa-thumbtack"></i> Pinned</div>' : ''}
                     <div class="video-views">
                         <i class="fas fa-play"></i> ${video.views}
                     </div>
