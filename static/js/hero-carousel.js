@@ -9,7 +9,7 @@ class HeroCarousel {
         this.navButtons = document.querySelectorAll('.hero-nav-btn');
         this.currentSlide = 0;
         this.interval = null;
-        this.autoPlayDelay = 4000; // 4 seconds per slide
+        this.autoPlayDelay = 120000; // 2 minutes per slide (120 seconds)
         
         if (this.slides.length > 0) {
             this.init();
