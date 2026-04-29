@@ -80,22 +80,23 @@
             font-size: 20px;
         }
 
-        /* Profile Section */
+        /* Profile Section - Exact TikTok Style */
         .profile-section {
             padding-top: 60px;
-            padding-bottom: 16px;
+            padding-bottom: 8px;
             background: var(--tiktok-black);
+            text-align: center;
         }
 
-        .profile-top {
+        .profile-avatar-wrapper {
             display: flex;
-            padding: 16px;
-            align-items: flex-start;
+            justify-content: center;
+            padding: 20px 0 12px;
         }
 
         .profile-avatar-container {
             position: relative;
-            margin-right: 20px;
+            display: inline-block;
         }
 
         .profile-avatar {
@@ -103,6 +104,7 @@
             height: 96px;
             border-radius: 50%;
             object-fit: cover;
+            border: none;
         }
 
         .profile-badge {
@@ -113,7 +115,7 @@
             height: 24px;
             background: var(--tiktok-cyan);
             border-radius: 50%;
-            border: 2px solid var(--tiktok-black);
+            border: 3px solid var(--tiktok-black);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -122,38 +124,43 @@
         .profile-badge i {
             font-size: 10px;
             color: var(--tiktok-black);
+            font-weight: bold;
         }
 
-        .profile-info {
-            flex: 1;
-        }
-
-        .profile-username {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 4px;
+        .profile-name-section {
+            padding: 0 16px;
         }
 
         .profile-handle {
-            font-size: 14px;
-            color: var(--tiktok-text-secondary);
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0 0 4px;
+            color: var(--tiktok-white);
         }
 
-        /* Stats Row */
+        .profile-username {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--tiktok-text-secondary);
+            margin: 0;
+        }
+
+        /* Stats Row - Exact TikTok */
         .profile-stats {
             display: flex;
-            padding: 16px;
-            border-bottom: 0.5px solid var(--tiktok-gray-light);
+            justify-content: center;
+            padding: 20px 16px;
+            gap: 20px;
         }
 
         .stat-item {
-            flex: 1;
             text-align: center;
         }
 
         .stat-number {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
+            color: var(--tiktok-white);
         }
 
         .stat-label {
@@ -162,66 +169,114 @@
             margin-top: 2px;
         }
 
-        /* Action Buttons */
+        /* Action Buttons - Exact TikTok */
         .profile-actions {
             display: flex;
-            padding: 16px;
-            gap: 8px;
+            justify-content: center;
+            padding: 0 16px 12px;
+            gap: 6px;
         }
 
         .btn-follow {
-            flex: 1;
-            height: 48px;
+            min-width: 164px;
+            height: 44px;
             background: var(--tiktok-pink);
             color: var(--tiktok-white);
             border: none;
-            border-radius: 4px;
-            font-size: 16px;
+            border-radius: 2px;
+            font-size: 15px;
             font-weight: 600;
-            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
             text-decoration: none;
+            cursor: pointer;
         }
 
         .btn-message {
-            width: 48px;
-            height: 48px;
-            background: var(--tiktok-gray);
-            border: none;
-            border-radius: 4px;
+            width: 44px;
+            height: 44px;
+            background: var(--tiktok-gray-light);
             color: var(--tiktok-white);
-            font-size: 18px;
-            cursor: pointer;
+            border: none;
+            border-radius: 2px;
             display: flex;
             align-items: center;
             justify-content: center;
             text-decoration: none;
+            font-size: 16px;
         }
 
         .btn-dropdown {
-            width: 48px;
-            height: 48px;
-            background: var(--tiktok-gray);
+            width: 44px;
+            height: 44px;
+            background: var(--tiktok-gray-light);
+            color: var(--tiktok-white);
             border: none;
-            border-radius: 4px;
-            color: var(--tiktok-white);
-            font-size: 18px;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-        }
-
-        /* Bio Section */
-        .profile-bio {
-            padding: 0 16px 16px;
             font-size: 14px;
-            line-height: 1.4;
         }
 
-        .bio-link {
+        /* Bio - Exact TikTok */
+        .profile-bio {
+            padding: 8px 32px 16px;
+            text-align: center;
+        }
+
+        .bio-text {
+            font-size: 14px;
+            line-height: 1.5;
             color: var(--tiktok-white);
-            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .bio-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--tiktok-white);
+            text-decoration: none;
+            padding: 6px 12px;
+            background: var(--tiktok-gray-light);
+            border-radius: 2px;
+        }
+
+        .bio-link-btn i {
+            font-size: 12px;
+        }
+
+        /* Warning Banner */
+        .warning-banner {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: rgba(254, 44, 85, 0.1);
+            margin: 0 16px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(254, 44, 85, 0.3);
+        }
+
+        .warning-icon {
+            font-size: 20px;
+            color: var(--tiktok-pink);
+        }
+
+        .warning-text {
+            font-size: 12px;
+            color: var(--tiktok-text-secondary);
+        }
+
+        .warning-text strong {
+            display: block;
+            color: var(--tiktok-white);
+            margin-bottom: 2px;
         }
 
         /* Tabs */
@@ -424,9 +479,39 @@
 
         .player-video-container {
             width: 100%;
-            max-width: 400px;
+            height: 100%;
+            max-width: 450px;
             display: flex;
+            flex-direction: column;
             justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .player-video-container iframe {
+            width: 100%;
+            height: 100%;
+            max-height: 80vh;
+            border-radius: 12px;
+        }
+
+        .video-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: var(--tiktok-white);
+            font-size: 14px;
+            z-index: 5;
+        }
+
+        .video-loading i {
+            font-size: 32px;
+            color: var(--tiktok-pink);
         }
 
         /* Video Side Actions - TikTok Style */
@@ -712,22 +797,27 @@
             </div>
         </div>
 
-        <!-- Profile Section -->
+        <!-- Profile Section - Exact TikTok Layout -->
         <div class="profile-section">
-            <div class="profile-top">
+            <!-- Avatar centered at top -->
+            <div class="profile-avatar-wrapper">
                 <div class="profile-avatar-container">
-                    <img src="{% static 'images/amira_logo.jpg' %}" class="profile-avatar" alt="Profile" onerror="this.src='https://p16-sign-sg.tiktokcdn.com/aweme/100x100/tos-alisg-avt-0068/default_avatar.jpeg'">
+                    <img src="https://p16-sign-sg.tiktokcdn.com/aweme/1080x1080/tos-alisg-avt-0068/c59f4a09fce5e8a1a58b7ca7f00f7d3a.jpeg" 
+                         class="profile-avatar" alt="أميرة الدهب" 
+                         onerror="this.src='{% static 'images/amira_logo.jpg' %}'">
                     <div class="profile-badge">
                         <i class="fas fa-check"></i>
                     </div>
                 </div>
-                <div class="profile-info">
-                    <h1 class="profile-username">Amira Gold 👑</h1>
-                    <p class="profile-handle">@amira_aldahab</p>
-                </div>
             </div>
 
-            <!-- Stats -->
+            <!-- Username centered -->
+            <div class="profile-name-section">
+                <h2 class="profile-handle">@amira_aldahab</h2>
+                <h1 class="profile-username">أميرة الدهب</h1>
+            </div>
+
+            <!-- Stats Row -->
             <div class="profile-stats">
                 <div class="stat-item">
                     <div class="stat-number">842</div>
@@ -746,10 +836,13 @@
             <!-- Action Buttons -->
             <div class="profile-actions">
                 <a href="https://www.tiktok.com/@amira_aldahab" target="_blank" class="btn-follow">
-                    <i class="fab fa-tiktok"></i> Follow
+                    Follow
                 </a>
                 <a href="{% url 'dashboard:contact' %}" class="btn-message">
-                    <i class="fas fa-comment-dots"></i>
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/971525529590" target="_blank" class="btn-message">
+                    <i class="fas fa-share-alt"></i>
                 </a>
                 <button class="btn-dropdown">
                     <i class="fas fa-caret-down"></i>
@@ -758,10 +851,15 @@
 
             <!-- Bio -->
             <div class="profile-bio">
-                ✨ Premium Gold Jewelry<br>
-                💎 18K & 22K Authentic Gold | Dubai<br>
-                🌍 Worldwide Shipping<br>
-                🛒 <a href="{% url 'shop:product_list' %}" class="bio-link">Shop: amiragold.trade</a>
+                <div class="bio-text">
+                    📍 Dubai, UAE 🇦🇪<br>
+                    💎 18K & 22K Authentic Gold<br>
+                    ✈️ Worldwide Shipping 🌍<br>
+                    📲 WhatsApp: +971 52 552 9590
+                </div>
+                <a href="{% url 'shop:product_list' %}" class="bio-link-btn">
+                    <i class="fas fa-link"></i> amiragold.trade
+                </a>
             </div>
         </div>
 
@@ -1013,25 +1111,22 @@
             document.body.style.overflow = '';
         }
 
-        // Load video embed
+        // Load video embed using direct iframe
         function loadVideoEmbed(videoId) {
             const container = document.getElementById('playerContainer');
             container.innerHTML = `
-                <blockquote class="tiktok-embed" 
-                    cite="https://www.tiktok.com/@amira_aldahab/video/${videoId}" 
-                    data-video-id="${videoId}"
-                    style="max-width: 325px; min-width: 288px;">
-                    <section>
-                        <a target="_blank" href="https://www.tiktok.com/@amira_aldahab/video/${videoId}">Loading...</a>
-                    </section>
-                </blockquote>
+                <div class="video-loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <span>Loading video...</span>
+                </div>
+                <iframe 
+                    src="https://www.tiktok.com/embed/v2/${videoId}"
+                    style="width: 100%; height: 100%; border: none;"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                    onload="this.previousElementSibling.style.display='none';"
+                ></iframe>
             `;
-            
-            // Load TikTok embed script
-            const script = document.createElement('script');
-            script.src = 'https://www.tiktok.com/embed.js';
-            script.async = true;
-            document.body.appendChild(script);
         }
 
         // Navigate videos
