@@ -1017,17 +1017,17 @@
         <!-- Video Info -->
         <div class="video-info">
             <div class="video-username">@amira_aldahab</div>
-            <div class="video-description">✨ Premium Gold Jewelry | Dubai #gold #jewelry #luxury #amiragold</div>
+            <div class="video-description">✨ أميرة الدهب #ذهب #مجوهرات #دهب</div>
             <div class="video-music">
                 <i class="fas fa-music music-icon"></i>
-                <span class="music-text">Original Sound - Amira Gold</span>
+                <span class="music-text">الصوت الأصلي - أميرة الدهب</span>
             </div>
         </div>
 
         <!-- Side Actions -->
         <div class="video-actions">
             <button class="action-btn" style="position: relative;">
-                <img src="{% static 'images/amira_logo.jpg' %}" class="action-avatar" alt="" onerror="this.src='https://p16-sign-sg.tiktokcdn.com/aweme/100x100/tos-alisg-avt-0068/default_avatar.jpeg'">
+                <img src="https://p16-sign-sg.tiktokcdn.com/aweme/1080x1080/tos-alisg-avt-0068/c59f4a09fce5e8a1a58b7ca7f00f7d3a.jpeg" class="action-avatar" alt="أميرة الدهب">
                 <span class="action-follow">+</span>
             </button>
             <button class="action-btn">
@@ -1096,20 +1096,26 @@
             { id: '7632349056806800660', views: '289K' }
         ];
 
+        // TikTok profile image URL
+        const PROFILE_IMAGE = 'https://p16-sign-sg.tiktokcdn.com/aweme/1080x1080/tos-alisg-avt-0068/c59f4a09fce5e8a1a58b7ca7f00f7d3a.jpeg';
+
         let currentVideoIndex = 0;
         let thumbnailCache = {};
 
-        // Fetch thumbnail from TikTok oEmbed API
+        // Fetch thumbnail from our server-side proxy (avoids CORS)
         async function fetchThumbnail(videoId) {
             if (thumbnailCache[videoId]) return thumbnailCache[videoId];
             try {
-                const response = await fetch(`https://www.tiktok.com/oembed?url=https://www.tiktok.com/@amira_aldahab/video/${videoId}`);
+                const response = await fetch(`/tiktok/thumbnail/${videoId}/`);
                 const data = await response.json();
-                thumbnailCache[videoId] = data.thumbnail_url;
-                return data.thumbnail_url;
+                if (data.thumbnail_url) {
+                    thumbnailCache[videoId] = data.thumbnail_url;
+                    return data.thumbnail_url;
+                }
             } catch (e) {
-                return null;
+                console.log('Thumbnail fetch failed:', e);
             }
+            return null;
         }
 
         // Generate video grid with thumbnail images

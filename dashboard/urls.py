@@ -21,4 +21,5 @@ urlpatterns = [
     path('stores/', views.stores, name='stores'),
     path('certificate/', views.certificate, name='certificate'),
     path('tiktok/', views.tiktok, name='tiktok'),
+    path('tiktok/thumbnail/<str:video_id>/', views.tiktok_thumbnail, name='tiktok_thumbnail'),
 ]

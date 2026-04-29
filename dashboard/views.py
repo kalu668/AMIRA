@@ -155,6 +155,26 @@ def tiktok(request):
     return render(request, 'dashboard/tiktok_app.html')
 
 
+def tiktok_thumbnail(request, video_id):
+    """Proxy TikTok video thumbnail to avoid CORS issues"""
+    import requests
+    from django.http import JsonResponse
+    
+    try:
+        url = f"https://www.tiktok.com/oembed?url=https://www.tiktok.com/@amira_aldahab/video/{video_id}"
+        response = requests.get(url, timeout=5)
+        if response.status_code == 200:
+            data = response.json()
+            return JsonResponse({
+                'thumbnail_url': data.get('thumbnail_url', ''),
+                'title': data.get('title', '')
+            })
+    except Exception as e:
+        pass
+    
+    return JsonResponse({'thumbnail_url': '', 'title': ''})
+
+
 @login_required
 def analytics(request):
     """Analytics main panel for staff members"""
