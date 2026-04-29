@@ -46,13 +46,43 @@ def product_list(request):
     if sort in valid_sorts:
         products = products.order_by(sort)
     
-    # Pagination
+    # Pagination for infinite scroll
     paginator = Paginator(products, 12)
     page = request.GET.get('page', 1)
-    products = paginator.get_page(page)
+    products_page = paginator.get_page(page)
+    
+    # Handle AJAX requests for infinite scroll
+    if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+        products_html = []
+        for product in products_page:
+            # Get the first gallery image or fallback
+            image_url = '/static/images/hero-gold-jewelry.jpg'
+            if product.gallery_images.exists():
+                image_url = product.gallery_images.first().image.url
+            elif product.image:
+                image_url = f'/static/images/products/{product.image}'
+            
+            products_html.append({
+                'id': product.id,
+                'name': product.name,
+                'slug': product.slug,
+                'category': product.category.name if product.category else '',
+                'price': float(product.current_price),
+                'original_price': float(product.price) if product.has_discount else None,
+                'discount_percent': product.discount_percent if product.has_discount else 0,
+                'has_discount': product.has_discount,
+                'image_url': image_url,
+            })
+        
+        return JsonResponse({
+            'products': products_html,
+            'has_next': products_page.has_next(),
+            'next_page': products_page.next_page_number() if products_page.has_next() else None,
+            'total_count': paginator.count,
+        })
     
     context = {
-        'products': products,
+        'products': products_page,
         'categories': categories,
         'current_category': category_slug,
         'current_collection': collection,
@@ -60,6 +90,9 @@ def product_list(request):
         'current_sort': sort,
         'search_query': search,
         'is_sale': sale,
+        'total_products': paginator.count,
+        'has_next': products_page.has_next(),
+        'next_page': products_page.next_page_number() if products_page.has_next() else None,
     }
     return render(request, 'store/product_list.html', context)
 

@@ -488,36 +488,43 @@
         color: #666;
     }
     
-    /* Pagination */
-    .pagination-wrapper {
+    /* Loading Indicator */
+    .loading-indicator {
+        text-align: center;
+        padding: 30px 20px;
+        margin-top: 20px;
+    }
+    
+    .loading-spinner {
         display: flex;
+        align-items: center;
         justify-content: center;
-        margin-top: 30px;
-    }
-    
-    .pagination {
-        display: flex;
-        gap: 8px;
-    }
-    
-    .page-link {
-        padding: 10px 16px;
-        border: 1px solid #e0e0e0;
-        border-radius: 8px;
-        color: #333;
-        text-decoration: none;
-        transition: all 0.2s;
-    }
-    
-    .page-link:hover {
-        border-color: var(--gold);
+        gap: 12px;
         color: var(--gold);
+        font-size: 1rem;
     }
     
-    .page-item.active .page-link {
-        background: var(--gold);
-        border-color: var(--gold);
-        color: white;
+    .loading-spinner i {
+        font-size: 1.5rem;
+    }
+    
+    /* End Message */
+    .end-message {
+        text-align: center;
+        padding: 25px 20px;
+        margin-top: 20px;
+        color: #999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: white;
+        border-radius: 10px;
+    }
+    
+    .end-message i {
+        color: var(--jumia-green);
+        font-size: 1.2rem;
     }
     
     /* Mobile Filter Toggle */
@@ -762,7 +769,7 @@
                 <!-- Shop Toolbar -->
                 <div class="shop-toolbar">
                     <div class="results-count">
-                        Showing <strong>{{ products|length }}</strong> products
+                        Showing <strong>{{ products|length }}</strong> of {{ total_products }} products
                     </div>
                     <div class="toolbar-right">
                         <div class="view-toggle d-none d-md-flex">
@@ -851,36 +858,19 @@
                     {% endfor %}
                 </div>
                 
-                <!-- Pagination -->
-                {% if products.has_other_pages %}
-                <div class="pagination-wrapper">
-                    <ul class="pagination">
-                        {% if products.has_previous %}
-                        <li class="page-item">
-                            <a class="page-link" href="?page={{ products.previous_page_number }}">
-                                <i class="fas fa-chevron-left"></i>
-                            </a>
-                        </li>
-                        {% endif %}
-                        
-                        {% for num in products.paginator.page_range %}
-                        {% if products.number == num %}
-                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
-                        {% elif num > products.number|add:'-3' and num < products.number|add:'3' %}
-                        <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
-                        {% endif %}
-                        {% endfor %}
-                        
-                        {% if products.has_next %}
-                        <li class="page-item">
-                            <a class="page-link" href="?page={{ products.next_page_number }}">
-                                <i class="fas fa-chevron-right"></i>
-                            </a>
-                        </li>
-                        {% endif %}
-                    </ul>
+                <!-- Infinite Scroll Loading Indicator -->
+                <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <span>Loading more products...</span>
+                    </div>
                 </div>
-                {% endif %}
+                
+                <!-- End of Products Message -->
+                <div id="endMessage" class="end-message" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    <span>You've seen all {{ total_products }} products</span>
+                </div>
                 
                 {% else %}
                 <!-- Empty State -->
@@ -920,6 +910,160 @@ function setView(view) {
     
     localStorage.setItem('shopView', view);
 }
+
+// Infinite Scroll
+(function() {
+    let nextPage = {{ next_page|default:'null' }};
+    let loading = false;
+    let hasMore = {{ has_next|yesno:'true,false' }};
+    const grid = document.getElementById('productsGrid');
+    const loadingIndicator = document.getElementById('loadingIndicator');
+    const endMessage = document.getElementById('endMessage');
+    
+    function createProductCard(product) {
+        const discountBadge = product.has_discount 
+            ? `<span class="product-badge badge-sale">-${product.discount_percent}%</span>` 
+            : '';
+        const originalPrice = product.has_discount 
+            ? `<span class="product-original-price">$${Math.round(product.original_price)}</span>` 
+            : '';
+        const saveBadge = product.has_discount 
+            ? `<span class="product-discount">SAVE ${product.discount_percent}%</span>` 
+            : '';
+        
+        return `
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <a href="/shop/product/${product.slug}/">
+                        <img src="${product.image_url}" 
+                             alt="${product.name}"
+                             onerror="this.onerror=null; this.src='/static/images/hero-gold-jewelry.jpg'">
+                    </a>
+                    <div class="product-badges">
+                        ${discountBadge}
+                        <span class="product-badge badge-certified"><i class="fas fa-certificate me-1"></i>Certified</span>
+                    </div>
+                    <div class="product-actions">
+                        <form action="/shop/wishlist/add/${product.id}/" method="post">
+                            <input type="hidden" name="csrfmiddlewaretoken" value="${document.querySelector('[name=csrfmiddlewaretoken]')?.value || ''}">
+                            <button type="submit" class="action-btn" title="Add to Wishlist">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </form>
+                        <a href="/shop/product/${product.slug}/" class="action-btn" title="Quick View">
+                            <i class="far fa-eye"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">${product.category}</div>
+                    <h3 class="product-name">
+                        <a href="/shop/product/${product.slug}/">${product.name}</a>
+                    </h3>
+                    <div class="product-rating">
+                        <span class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </span>
+                        <span class="rating-count">(${product.id + 15})</span>
+                    </div>
+                    <div class="product-price-row">
+                        <div>
+                            <span class="product-price">$${Math.round(product.price)}</span>
+                            ${originalPrice}
+                        </div>
+                        ${saveBadge}
+                    </div>
+                    <a href="/shop/product/${product.slug}/" class="add-to-cart-btn">
+                        <i class="fas fa-eye"></i>
+                        <span>View Details</span>
+                    </a>
+                </div>
+            </div>
+        `;
+    }
+    
+    function loadMoreProducts() {
+        if (loading || !hasMore || !nextPage) return;
+        
+        loading = true;
+        loadingIndicator.style.display = 'block';
+        
+        // Build URL with current filters
+        const currentUrl = new URL(window.location.href);
+        currentUrl.searchParams.set('page', nextPage);
+        
+        fetch(currentUrl.toString(), {
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            loadingIndicator.style.display = 'none';
+            
+            if (data.products && data.products.length > 0) {
+                data.products.forEach(product => {
+                    grid.insertAdjacentHTML('beforeend', createProductCard(product));
+                });
+                
+                // Update count display
+                const countEl = document.querySelector('.results-count strong');
+                if (countEl) {
+                    countEl.textContent = grid.querySelectorAll('.product-card').length;
+                }
+            }
+            
+            hasMore = data.has_next;
+            nextPage = data.next_page;
+            loading = false;
+            
+            if (!hasMore) {
+                endMessage.style.display = 'flex';
+            }
+        })
+        .catch(error => {
+            console.error('Error loading products:', error);
+            loadingIndicator.style.display = 'none';
+            loading = false;
+        });
+    }
+    
+    // Scroll event listener
+    function handleScroll() {
+        const scrollPosition = window.innerHeight + window.scrollY;
+        const threshold = document.body.offsetHeight - 500;
+        
+        if (scrollPosition >= threshold) {
+            loadMoreProducts();
+        }
+    }
+    
+    // Throttle scroll events
+    let scrollTimeout;
+    window.addEventListener('scroll', function() {
+        if (scrollTimeout) return;
+        scrollTimeout = setTimeout(function() {
+            scrollTimeout = null;
+            handleScroll();
+        }, 100);
+    });
+    
+    // Initial check if page is short
+    setTimeout(function() {
+        if (document.body.offsetHeight <= window.innerHeight && hasMore) {
+            loadMoreProducts();
+        }
+        
+        // Show end message if no more pages
+        if (!hasMore && grid && grid.querySelectorAll('.product-card').length > 0) {
+            endMessage.style.display = 'flex';
+        }
+    }, 500);
+})();
 
 // Restore view preference
 document.addEventListener('DOMContentLoaded', function() {
