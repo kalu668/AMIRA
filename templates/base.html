@@ -255,43 +255,7 @@
         }
         
         /* Review Popup */
-        .review-popup {
-            position: fixed;
-            bottom: 100px;
-            left: 20px;
-            max-width: 320px;
-            background: #fff;
-            border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
-            padding: 20px;
-            z-index: 1000;
-            animation: slideIn 0.5s ease;
-            display: none;
-        }
-        
-        .review-popup.show {
-            display: block;
-        }
-        
-        @keyframes slideIn {
-            from { transform: translateX(-100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-        
-        .review-popup .close-btn {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: none;
-            border: none;
-            font-size: 1.2rem;
-            color: #999;
-            cursor: pointer;
-        }
-        
-        .review-popup .stars {
-            color: var(--gold);
-        }
+        /* Old review popup removed - using testimonials-popup.js */
         
         /* Mobile Drawer Navigation - Premium Revamp */
         @media (max-width: 991px) {
@@ -575,41 +539,7 @@
                 padding: 12px 24px !important;
             }
             
-            /* Review popup mobile */
-            .review-popup {
-                bottom: 70px;
-                left: 8px;
-                right: 8px;
-                max-width: none;
-                border-radius: 10px;
-                padding: 12px;
-                font-size: 0.85rem;
-            }
-            
-            .review-popup .close-btn {
-                top: 5px;
-                right: 8px;
-                font-size: 1rem;
-                padding: 2px 6px;
-            }
-            
-            .review-popup img.rounded-circle {
-                width: 32px !important;
-                height: 32px !important;
-            }
-            
-            .review-popup strong {
-                font-size: 0.85rem;
-            }
-            
-            .review-popup .stars {
-                font-size: 0.75rem;
-            }
-            
-            .review-popup p.small {
-                font-size: 0.8rem !important;
-                line-height: 1.3;
-            }
+            /* Review popup now handled by testimonials-popup.js */
             
             /* Collection cards mobile */
             .collection-card .card-img-top {
@@ -653,22 +583,7 @@
         
         /* Extra small screens (phones in portrait) */
         @media (max-width: 400px) {
-            .review-popup {
-                bottom: 65px;
-                left: 5px;
-                right: 5px;
-                padding: 10px;
-                font-size: 0.8rem;
-            }
-            
-            .review-popup img.rounded-circle {
-                width: 28px !important;
-                height: 28px !important;
-            }
-            
-            .review-popup p.small {
-                font-size: 0.75rem !important;
-            }
+            /* Testimonial popup styles now in testimonials-popup.js */
             
             /* Hero on small phones */
             .hero-section {
@@ -844,22 +759,7 @@
     {% include '_live_activity.html' %}
     
     
-    <!-- Review Popup -->
-    <div class="review-popup" id="reviewPopup">
-        <button class="close-btn" onclick="closeReviewPopup()">&times;</button>
-        <div class="d-flex align-items-center mb-2">
-            <img src="" alt="" class="rounded-circle me-2" width="40" height="40" id="popupCustomerImage">
-            <div class="flex-grow-1">
-                <div class="d-flex align-items-center">
-                    <strong id="popupCustomerName"></strong>
-                    <span id="popupCountryFlag" class="ms-2" style="font-size: 1.2rem;"></span>
-                </div>
-                <small class="text-muted d-block" id="popupCustomerLocation"></small>
-            </div>
-        </div>
-        <div class="stars mb-2" id="popupStars"></div>
-        <p class="mb-0 small" id="popupContent"></p>
-    </div>
+    <!-- Testimonial Popup (loaded via testimonials-popup.js) -->
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -871,158 +771,7 @@
     <script src="{% static 'js/hero-carousel.js' %}"></script>
     <!-- Signup popup removed -->
     <script src="{% static 'js/faq-accordion.js' %}"></script>
-    
-    <!-- Review Popup Script -->
-    <script>
-        let reviews = [];
-        let currentReviewIndex = 0;
-        
-        async function loadReviews() {
-            try {
-                const response = await fetch('{% url "reviews:popup_data" %}');
-                const data = await response.json();
-                reviews = data.reviews;
-                if (reviews.length > 0) {
-                    showNextReview();
-                }
-            } catch (e) {
-                console.log('Could not load reviews');
-            }
-        }
-        
-        function showNextReview() {
-            if (reviews.length === 0) return;
-            
-            const review = reviews[currentReviewIndex];
-            document.getElementById('popupCustomerName').textContent = review.customer_name;
-            document.getElementById('popupCustomerLocation').textContent = review.customer_location || '';
-            
-            // Set country flag based on location
-            const flagElement = document.getElementById('popupCountryFlag');
-            const location = review.customer_location || '';
-            const flagMap = {
-                // Original Middle East
-                'UAE': '🇦🇪', 'Dubai': '🇦🇪', 'Abu Dhabi': '🇦🇪', 'Sharjah': '🇦🇪',
-                'Saudi Arabia': '🇸🇦', 'Riyadh': '🇸🇦', 'Jeddah': '🇸🇦',
-                'Qatar': '🇶🇦', 'Doha': '🇶🇦',
-                'Kuwait': '🇰🇼', 'Kuwait City': '🇰🇼',
-                'Lebanon': '🇱🇧', 'Beirut': '🇱🇧',
-                'Jordan': '🇯🇴', 'Amman': '🇯🇴',
-                'Egypt': '🇪🇬', 'Cairo': '🇪🇬',
-                'Morocco': '🇲🇦', 'Casablanca': '🇲🇦',
-                'Oman': '🇴🇲', 'Muscat': '🇴🇲',
-                'Bahrain': '🇧🇭', 'Manama': '🇧🇭',
-                'Iraq': '🇮🇶', 'Baghdad': '🇮🇶',
-                'Syria': '🇸🇾', 'Damascus': '🇸🇾',
-                // Europe
-                'UK': '🇬🇧', 'London': '🇬🇧',
-                'France': '🇫🇷', 'Paris': '🇫🇷',
-                'Germany': '🇩🇪', 'Berlin': '🇩🇪',
-                'Italy': '🇮🇹', 'Rome': '🇮🇹', 'Milan': '🇮🇹',
-                'Spain': '🇪🇸', 'Barcelona': '🇪🇸', 'Madrid': '🇪🇸',
-                'Portugal': '🇵🇹', 'Lisbon': '🇵🇹',
-                'Poland': '🇵🇱', 'Warsaw': '🇵🇱',
-                'Denmark': '🇩🇰', 'Copenhagen': '🇩🇰',
-                'Czech': '🇨🇿', 'Prague': '🇨🇿',
-                'Romania': '🇷🇴', 'Bucharest': '🇷🇴',
-                'Russia': '🇷🇺', 'Moscow': '🇷🇺',
-                'Finland': '🇫🇮', 'Helsinki': '🇫🇮',
-                'Sweden': '🇸🇪', 'Stockholm': '🇸🇪',
-                'Norway': '🇳🇴', 'Oslo': '🇳🇴',
-                'Austria': '🇦🇹', 'Vienna': '🇦🇹',
-                'Belgium': '🇧🇪', 'Brussels': '🇧🇪',
-                'Netherlands': '🇳🇱', 'Amsterdam': '🇳🇱',
-                'Greece': '🇬🇷', 'Athens': '🇬🇷',
-                'Hungary': '🇭🇺', 'Budapest': '🇭🇺',
-                'Switzerland': '🇨🇭', 'Zurich': '🇨🇭',
-                // Asia
-                'Singapore': '🇸🇬',
-                'India': '🇮🇳', 'Mumbai': '🇮🇳', 'Delhi': '🇮🇳', 'Bangalore': '🇮🇳',
-                'Pakistan': '🇵🇰', 'Islamabad': '🇵🇰', 'Karachi': '🇵🇰',
-                'Japan': '🇯🇵', 'Tokyo': '🇯🇵', 'Osaka': '🇯🇵',
-                'Korea': '🇰🇷', 'Seoul': '🇰🇷', 'Busan': '🇰🇷',
-                'China': '🇨🇳', 'Shanghai': '🇨🇳', 'Beijing': '🇨🇳',
-                'Vietnam': '🇻🇳', 'Hanoi': '🇻🇳', 'Ho Chi Minh': '🇻🇳',
-                'Thailand': '🇹🇭', 'Bangkok': '🇹🇭',
-                'Indonesia': '🇮🇩', 'Jakarta': '🇮🇩',
-                'Bangladesh': '🇧🇩', 'Dhaka': '🇧🇩',
-                'Cambodia': '🇰🇭', 'Phnom Penh': '🇰🇭',
-                'Myanmar': '🇲🇲', 'Yangon': '🇲🇲',
-                // Americas
-                'USA': '🇺🇸', 'United States': '🇺🇸', 'Los Angeles': '🇺🇸', 'New York': '🇺🇸', 
-                'Miami': '🇺🇸', 'Chicago': '🇺🇸', 'Seattle': '🇺🇸', 'Boston': '🇺🇸', 
-                'San Francisco': '🇺🇸', 'Houston': '🇺🇸', 'Denver': '🇺🇸',
-                'Canada': '🇨🇦', 'Toronto': '🇨🇦', 'Vancouver': '🇨🇦',
-                'Brazil': '🇧🇷', 'Sao Paulo': '🇧🇷', 'Rio de Janeiro': '🇧🇷',
-                'Mexico': '🇲🇽', 'Mexico City': '🇲🇽', 'Monterrey': '🇲🇽',
-                'Argentina': '🇦🇷', 'Buenos Aires': '🇦🇷',
-                'Peru': '🇵🇪', 'Lima': '🇵🇪',
-                'Colombia': '🇨🇴', 'Bogota': '🇨🇴',
-                'Chile': '🇨🇱', 'Santiago': '🇨🇱',
-                // Africa
-                'Kenya': '🇰🇪', 'Nairobi': '🇰🇪',
-                'Nigeria': '🇳🇬', 'Lagos': '🇳🇬', 'Abuja': '🇳🇬',
-                'South Africa': '🇿🇦', 'Johannesburg': '🇿🇦',
-                'Ghana': '🇬🇭', 'Accra': '🇬🇭',
-                'Senegal': '🇸🇳', 'Dakar': '🇸🇳',
-                'Mali': '🇲🇱', 'Bamako': '🇲🇱',
-                'Tanzania': '🇹🇿', 'Dar es Salaam': '🇹🇿',
-                'Ethiopia': '🇪🇹', 'Addis Ababa': '🇪🇹',
-                'Ivory Coast': '🇨🇮', 'Abidjan': '🇨🇮',
-                'Sierra Leone': '🇸🇱', 'Freetown': '🇸🇱',
-                'Sudan': '🇸🇩', 'Khartoum': '🇸🇩',
-                // Oceania
-                'Australia': '🇦🇺', 'Sydney': '🇦🇺', 'Melbourne': '🇦🇺',
-                'Zealand': '🇳🇿', 'Auckland': '🇳🇿',
-            };
-            
-            let flag = '🌍';
-            for (const [key, emoji] of Object.entries(flagMap)) {
-                if (location.includes(key)) {
-                    flag = emoji;
-                    break;
-                }
-            }
-            flagElement.textContent = flag;
-            
-            // Set customer image
-            const customerImg = document.getElementById('popupCustomerImage');
-            if (review.customer_image) {
-                customerImg.src = review.customer_image;
-                customerImg.style.display = 'block';
-                customerImg.onerror = function() {
-                    this.style.display = 'none';
-                };
-            } else {
-                customerImg.style.display = 'none';
-            }
-            
-            document.getElementById('popupContent').textContent = review.content.substring(0, 150) + (review.content.length > 150 ? '...' : '');
-            
-            let stars = '';
-            for (let i = 0; i < 5; i++) {
-                stars += i < review.rating ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
-            }
-            document.getElementById('popupStars').innerHTML = stars;
-            
-            const popup = document.getElementById('reviewPopup');
-            popup.classList.add('show');
-            
-            // Fast rotation: 2 seconds visible, 2 seconds between popups
-            setTimeout(() => {
-                popup.classList.remove('show');
-                currentReviewIndex = (currentReviewIndex + 1) % reviews.length;
-                setTimeout(showNextReview, 2000); // Next popup in 2 seconds
-            }, 2000); // Show for 2 seconds (total 4s cycle)
-        }
-        
-        function closeReviewPopup() {
-            document.getElementById('reviewPopup').classList.remove('show');
-        }
-        
-        // Load reviews after page load
-        setTimeout(loadReviews, 3000);
-    </script>
+    <script src="{% static 'js/testimonials-popup.js' %}"></script>
     
     <!-- Cart Count Script -->
     {% if user.is_authenticated %}
