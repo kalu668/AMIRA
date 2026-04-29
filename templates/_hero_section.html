@@ -4,7 +4,7 @@
     <div class="hero-carousel">
         <!-- Slide 1: Premium Collection -->
         <div class="hero-slide active">
-            <img src="{% static 'images/hero-gold-jewelry.jpg' %}" 
+            <img src="{% static 'products/new_gold_01.jpg' %}" 
                  alt="Premium Gold Jewelry" 
                  class="hero-background">
             <div class="hero-overlay"></div>
@@ -28,7 +28,7 @@
         
         <!-- Slide 2: Luxury Collection -->
         <div class="hero-slide">
-            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1920&q=80" 
+            <img src="{% static 'products/new_gold_05.jpg' %}" 
                  alt="Luxury Gold Jewelry" 
                  class="hero-background">
             <div class="hero-overlay"></div>
@@ -49,7 +49,7 @@
         
         <!-- Slide 3: Traditional Heritage -->
         <div class="hero-slide">
-            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=1920&q=80" 
+            <img src="{% static 'products/new_gold_10.jpg' %}" 
                  alt="Traditional Gold Jewelry" 
                  class="hero-background">
             <div class="hero-overlay"></div>
@@ -70,7 +70,7 @@
         
         <!-- Slide 4: Modern Brilliance -->
         <div class="hero-slide">
-            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=1920&q=80" 
+            <img src="{% static 'products/new_gold_15.jpg' %}" 
                  alt="Modern Gold Jewelry" 
                  class="hero-background">
             <div class="hero-overlay"></div>
@@ -91,7 +91,7 @@
         
         <!-- Slide 5: Special Occasions -->
         <div class="hero-slide">
-            <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=1920&q=80" 
+            <img src="{% static 'products/new_gold_20.jpg' %}" 
                  alt="Celebration Gold Jewelry" 
                  class="hero-background">
             <div class="hero-overlay"></div>
@@ -105,6 +105,69 @@
                 <div class="hero-cta">
                     <a href="{% url 'shop:product_list' %}?collection=wedding" class="hero-btn hero-btn-primary">
                         Shop Occasions
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 6: Exclusive Designs -->
+        <div class="hero-slide">
+            <img src="{% static 'products/new_gold_25.jpg' %}" 
+                 alt="Exclusive Gold Designs" 
+                 class="hero-background">
+            <div class="hero-overlay"></div>
+            <div class="hero-particles"></div>
+            <div class="hero-content">
+                <span class="hero-badge">💫 EXCLUSIVE DESIGNS</span>
+                <h1 class="hero-title">One of a Kind</h1>
+                <p class="hero-subtitle">
+                    Unique pieces you won't find anywhere else. Limited edition gold jewelry.
+                </p>
+                <div class="hero-cta">
+                    <a href="{% url 'shop:product_list' %}" class="hero-btn hero-btn-primary">
+                        Discover More
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 7: Bridal Collection -->
+        <div class="hero-slide">
+            <img src="{% static 'products/new_gold_30.jpg' %}" 
+                 alt="Bridal Gold Collection" 
+                 class="hero-background">
+            <div class="hero-overlay"></div>
+            <div class="hero-particles"></div>
+            <div class="hero-content">
+                <span class="hero-badge">💒 BRIDAL COLLECTION</span>
+                <h1 class="hero-title">Your Perfect Day</h1>
+                <p class="hero-subtitle">
+                    Make your wedding unforgettable with our stunning bridal gold sets.
+                </p>
+                <div class="hero-cta">
+                    <a href="{% url 'shop:product_list' %}?category=sets" class="hero-btn hero-btn-primary">
+                        Shop Bridal Sets
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 8: Investment Gold -->
+        <div class="hero-slide">
+            <img src="{% static 'products/new_gold_35.jpg' %}" 
+                 alt="Investment Gold" 
+                 class="hero-background">
+            <div class="hero-overlay"></div>
+            <div class="hero-particles"></div>
+            <div class="hero-content">
+                <span class="hero-badge">📈 INVESTMENT GOLD</span>
+                <h1 class="hero-title">Secure Your Future</h1>
+                <p class="hero-subtitle">
+                    24K pure gold jewelry that holds its value. Beauty meets investment.
+                </p>
+                <div class="hero-cta">
+                    <a href="{% url 'shop:product_list' %}?karat=24k" class="hero-btn hero-btn-primary">
+                        Shop 24K Gold
                     </a>
                 </div>
             </div>
@@ -128,5 +191,8 @@
         <button class="hero-nav-btn" aria-label="Slide 3"></button>
         <button class="hero-nav-btn" aria-label="Slide 4"></button>
         <button class="hero-nav-btn" aria-label="Slide 5"></button>
+        <button class="hero-nav-btn" aria-label="Slide 6"></button>
+        <button class="hero-nav-btn" aria-label="Slide 7"></button>
+        <button class="hero-nav-btn" aria-label="Slide 8"></button>
     </div>
 </section>
