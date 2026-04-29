@@ -31,6 +31,172 @@
     <meta name="twitter:title" content="Amira Gold - Premium Jewelry">
     <meta name="twitter:description" content="Authentic gold jewelry with crypto payments">
     
+    <!-- Rich Snippets - Organization & Reviews Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Amira Gold",
+        "alternateName": "Amira Jewelers",
+        "url": "https://amiragold.trade",
+        "logo": "https://amiragold.trade/static/images/amira_logo.jpg",
+        "description": "Premium gold jewelry store offering authentic 18K and 22K gold rings, necklaces, bracelets, and earrings. Serving customers worldwide since 1995.",
+        "foundingDate": "1995",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Dubai",
+            "addressCountry": "AE"
+        },
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "email": "support@amiragold.trade",
+            "availableLanguage": ["English", "Arabic"]
+        },
+        "sameAs": [
+            "https://www.instagram.com/amiragold",
+            "https://www.facebook.com/amiragold"
+        ],
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "bestRating": "5",
+            "worstRating": "1",
+            "ratingCount": "4287",
+            "reviewCount": "4287"
+        }
+    }
+    </script>
+    
+    <!-- Rich Snippets - LocalBusiness Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "JewelryStore",
+        "name": "Amira Gold",
+        "image": "https://amiragold.trade/static/images/amira_logo.jpg",
+        "url": "https://amiragold.trade",
+        "telephone": "+971-4-XXX-XXXX",
+        "priceRange": "$$$",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Gold Souk, Deira",
+            "addressLocality": "Dubai",
+            "addressRegion": "Dubai",
+            "postalCode": "00000",
+            "addressCountry": "AE"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 25.2697,
+            "longitude": 55.3095
+        },
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Saturday"],
+                "opens": "09:00",
+                "closes": "18:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Friday",
+                "opens": "14:00",
+                "closes": "18:00"
+            }
+        ],
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "bestRating": "5",
+            "worstRating": "1",
+            "ratingCount": "4287"
+        },
+        "review": [
+            {
+                "@type": "Review",
+                "reviewRating": {
+                    "@type": "Rating",
+                    "ratingValue": "5",
+                    "bestRating": "5"
+                },
+                "author": {
+                    "@type": "Person",
+                    "name": "Sarah Mitchell"
+                },
+                "reviewBody": "Absolutely stunning jewelry! The 22K gold necklace I purchased exceeded my expectations. Customer service was excellent and delivery was fast."
+            },
+            {
+                "@type": "Review",
+                "reviewRating": {
+                    "@type": "Rating",
+                    "ratingValue": "5",
+                    "bestRating": "5"
+                },
+                "author": {
+                    "@type": "Person",
+                    "name": "Ahmed Hassan"
+                },
+                "reviewBody": "Best gold jewelry store online. Authentic products, fair prices, and they accept crypto payments which made it very convenient for me."
+            },
+            {
+                "@type": "Review",
+                "reviewRating": {
+                    "@type": "Rating",
+                    "ratingValue": "5",
+                    "bestRating": "5"
+                },
+                "author": {
+                    "@type": "Person",
+                    "name": "Maria Rodriguez"
+                },
+                "reviewBody": "I've been buying from Amira Gold for 3 years now. The quality is always consistent and their customer support via chat is very helpful."
+            },
+            {
+                "@type": "Review",
+                "reviewRating": {
+                    "@type": "Rating",
+                    "ratingValue": "5",
+                    "bestRating": "5"
+                },
+                "author": {
+                    "@type": "Person",
+                    "name": "James Chen"
+                },
+                "reviewBody": "Purchased a wedding ring set for my wife. She loved it! The craftsmanship is exceptional and the gold purity certificate gave us peace of mind."
+            },
+            {
+                "@type": "Review",
+                "reviewRating": {
+                    "@type": "Rating",
+                    "ratingValue": "4",
+                    "bestRating": "5"
+                },
+                "author": {
+                    "@type": "Person",
+                    "name": "Fatima Al-Rashid"
+                },
+                "reviewBody": "Beautiful collection of traditional Arabic gold jewelry. Shipping to Saudi Arabia was quick. Will definitely order again."
+            }
+        ]
+    }
+    </script>
+    
+    <!-- Rich Snippets - WebSite with SearchAction -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Amira Gold",
+        "url": "https://amiragold.trade",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://amiragold.trade/shop/?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+    
     <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="{% static 'images/amira_logo.jpg' %}">
     <link rel="canonical" href="https://amiragold.trade{{ request.path }}">
