@@ -2,83 +2,931 @@
 {% load static %}
 {% load product_tags %}
 {% block title %}Shop - {{ COMPANY_NAME }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .shop-page {
+        background: #f4f4f4;
+        min-height: 100vh;
+    }
+    
+    /* Shop Header */
+    .shop-header {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        padding: 40px 0;
+        color: white;
+        margin-bottom: 25px;
+    }
+    
+    .shop-header h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+    
+    .shop-header p {
+        color: rgba(255,255,255,0.7);
+        margin: 0;
+    }
+    
+    .breadcrumb {
+        background: none;
+        padding: 0;
+        margin-bottom: 15px;
+    }
+    
+    .breadcrumb a {
+        color: var(--gold);
+        text-decoration: none;
+    }
+    
+    .breadcrumb-item.active {
+        color: rgba(255,255,255,0.7);
+    }
+    
+    /* Filter Sidebar */
+    .filter-sidebar {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        overflow: hidden;
+        position: sticky;
+        top: 100px;
+    }
+    
+    .filter-header {
+        padding: 18px 20px;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .filter-header h5 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+    
+    .clear-filters {
+        font-size: 0.85rem;
+        color: var(--gold);
+        text-decoration: none;
+    }
+    
+    .filter-section {
+        padding: 20px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .filter-section:last-child {
+        border-bottom: none;
+    }
+    
+    .filter-title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #333;
+    }
+    
+    .filter-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .filter-list li {
+        margin-bottom: 10px;
+    }
+    
+    .filter-list a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #555;
+        text-decoration: none;
+        font-size: 0.9rem;
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: all 0.2s;
+    }
+    
+    .filter-list a:hover {
+        background: #f8f8f8;
+        color: var(--gold);
+    }
+    
+    .filter-list a.active {
+        background: rgba(212,175,55,0.1);
+        color: var(--gold);
+        font-weight: 600;
+    }
+    
+    .filter-count {
+        background: #f0f0f0;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 0.75rem;
+        color: #666;
+    }
+    
+    .filter-list a.active .filter-count {
+        background: var(--gold);
+        color: white;
+    }
+    
+    /* Price Range */
+    .price-range {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+    
+    .price-input {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        font-size: 0.9rem;
+    }
+    
+    .price-input:focus {
+        border-color: var(--gold);
+        outline: none;
+    }
+    
+    /* Shop Toolbar */
+    .shop-toolbar {
+        background: white;
+        border-radius: 12px;
+        padding: 15px 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .results-count {
+        color: #666;
+        font-size: 0.95rem;
+    }
+    
+    .results-count strong {
+        color: #333;
+    }
+    
+    .toolbar-right {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .view-toggle {
+        display: flex;
+        gap: 5px;
+    }
+    
+    .view-btn {
+        width: 38px;
+        height: 38px;
+        border: 1px solid #e0e0e0;
+        background: white;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #666;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    
+    .view-btn:hover, .view-btn.active {
+        border-color: var(--gold);
+        color: var(--gold);
+        background: rgba(212,175,55,0.05);
+    }
+    
+    .sort-select {
+        padding: 10px 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        min-width: 180px;
+        background: white;
+        cursor: pointer;
+    }
+    
+    .sort-select:focus {
+        border-color: var(--gold);
+        outline: none;
+    }
+    
+    /* Products Grid */
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+    
+    .products-grid.list-view {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Product Card */
+    .product-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+    
+    .product-image-wrapper {
+        position: relative;
+        height: 220px;
+        overflow: hidden;
+        background: #f8f8f8;
+    }
+    
+    .product-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+    
+    .product-card:hover .product-image-wrapper img {
+        transform: scale(1.08);
+    }
+    
+    .product-badges {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    
+    .product-badge {
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 0.7rem;
+        font-weight: 700;
+    }
+    
+    .badge-sale {
+        background: #ff4444;
+        color: white;
+    }
+    
+    .badge-new {
+        background: var(--gold);
+        color: white;
+    }
+    
+    .badge-certified {
+        background: #4caf50;
+        color: white;
+    }
+    
+    .product-actions {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        opacity: 0;
+        transform: translateX(10px);
+        transition: all 0.3s ease;
+    }
+    
+    .product-card:hover .product-actions {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    
+    .action-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: white;
+        border: none;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #666;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    
+    .action-btn:hover {
+        background: var(--gold);
+        color: white;
+    }
+    
+    .product-info {
+        padding: 18px;
+    }
+    
+    .product-category {
+        font-size: 0.75rem;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+    }
+    
+    .product-name {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 10px;
+        line-height: 1.3;
+        height: 2.6em;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+    
+    .product-name a {
+        color: inherit;
+        text-decoration: none;
+    }
+    
+    .product-name a:hover {
+        color: var(--gold);
+    }
+    
+    .product-rating {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 12px;
+    }
+    
+    .rating-stars {
+        color: var(--gold);
+        font-size: 0.8rem;
+    }
+    
+    .rating-count {
+        font-size: 0.75rem;
+        color: #999;
+    }
+    
+    .product-price-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 15px;
+    }
+    
+    .product-price {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--gold);
+    }
+    
+    .product-original-price {
+        font-size: 0.9rem;
+        color: #999;
+        text-decoration: line-through;
+        margin-left: 8px;
+    }
+    
+    .product-discount {
+        background: #ffe0e0;
+        color: #d32f2f;
+        font-size: 0.7rem;
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-weight: 700;
+    }
+    
+    .add-to-cart-btn {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, var(--gold) 0%, #c9a227 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    
+    .add-to-cart-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(212,175,55,0.4);
+    }
+    
+    /* List View Product Card */
+    .products-grid.list-view .product-card {
+        display: flex;
+        flex-direction: row;
+    }
+    
+    .products-grid.list-view .product-image-wrapper {
+        width: 250px;
+        height: auto;
+        min-height: 200px;
+        flex-shrink: 0;
+    }
+    
+    .products-grid.list-view .product-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .products-grid.list-view .product-name {
+        height: auto;
+        -webkit-line-clamp: unset;
+    }
+    
+    /* Empty State */
+    .empty-products {
+        background: white;
+        border-radius: 12px;
+        padding: 60px 20px;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    
+    .empty-products i {
+        font-size: 4rem;
+        color: #e0e0e0;
+        margin-bottom: 20px;
+    }
+    
+    .empty-products h4 {
+        margin-bottom: 10px;
+        color: #333;
+    }
+    
+    .empty-products p {
+        color: #666;
+    }
+    
+    /* Pagination */
+    .pagination-wrapper {
+        display: flex;
+        justify-content: center;
+        margin-top: 30px;
+    }
+    
+    .pagination {
+        display: flex;
+        gap: 8px;
+    }
+    
+    .page-link {
+        padding: 10px 16px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        color: #333;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+    
+    .page-link:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+    }
+    
+    .page-item.active .page-link {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: white;
+    }
+    
+    /* Mobile Filter Toggle */
+    .mobile-filter-toggle {
+        display: none;
+        width: 100%;
+        padding: 12px;
+        background: white;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        font-weight: 600;
+        color: #333;
+        cursor: pointer;
+    }
+    
+    .mobile-filter-toggle i {
+        margin-right: 8px;
+        color: var(--gold);
+    }
+    
+    /* Responsive */
+    @media (max-width: 1199px) {
+        .products-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    
+    @media (max-width: 991px) {
+        .filter-sidebar {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 85%;
+            max-width: 320px;
+            height: 100vh;
+            z-index: 1050;
+            border-radius: 0;
+            transition: left 0.3s ease;
+            overflow-y: auto;
+        }
+        
+        .filter-sidebar.show {
+            left: 0;
+        }
+        
+        .filter-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1040;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .filter-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .mobile-filter-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .products-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .product-image-wrapper {
+            height: 180px;
+        }
+        
+        .product-info {
+            padding: 12px;
+        }
+        
+        .product-name {
+            font-size: 0.9rem;
+        }
+        
+        .product-price {
+            font-size: 1rem;
+        }
+        
+        .shop-header {
+            padding: 25px 0;
+        }
+        
+        .shop-header h1 {
+            font-size: 1.5rem;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .products-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .product-image-wrapper {
+            height: 150px;
+        }
+        
+        .product-info {
+            padding: 10px;
+        }
+        
+        .product-category {
+            display: none;
+        }
+        
+        .product-name {
+            font-size: 0.85rem;
+            height: auto;
+            -webkit-line-clamp: 2;
+        }
+        
+        .product-rating {
+            display: none;
+        }
+        
+        .add-to-cart-btn {
+            padding: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .add-to-cart-btn span {
+            display: none;
+        }
+        
+        .shop-toolbar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        
+        .toolbar-right {
+            justify-content: space-between;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
-<div class="container py-5">
-    <div class="row">
-        <div class="col-lg-3 mb-4">
-            <div class="card border-0 shadow-sm" style="border-radius: 15px;">
-                <div class="card-body">
-                    <h5 class="mb-3">Categories</h5>
-                    <ul class="list-unstyled">
-                        <li class="mb-2"><a href="{% url 'shop:product_list' %}" class="text-decoration-none {% if not current_category %}fw-bold{% endif %}" style="color: #333;">All Products</a></li>
-                        {% for cat in categories %}
-                        <li class="mb-2"><a href="?category={{ cat.slug }}" class="text-decoration-none {% if current_category == cat.slug %}fw-bold{% endif %}" style="color: #333;">{{ cat.name }}</a></li>
-                        {% endfor %}
-                    </ul>
-                    <hr>
-                    <h5 class="mb-3">Gold Karat</h5>
-                    <ul class="list-unstyled">
-                        <li class="mb-2"><a href="?karat=24k" class="text-decoration-none">24K Pure Gold</a></li>
-                        <li class="mb-2"><a href="?karat=22k" class="text-decoration-none">22K Gold</a></li>
-                        <li class="mb-2"><a href="?karat=18k" class="text-decoration-none">18K Gold</a></li>
-                    </ul>
-                </div>
-            </div>
+<div class="shop-page">
+    <!-- Shop Header -->
+    <div class="shop-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="{% url 'home' %}">Home</a>
+                <span class="mx-2">/</span>
+                <span class="text-light">Shop</span>
+            </nav>
+            <h1>{% if search_query %}Search: "{{ search_query }}"{% elif current_category %}{{ current_category|title }}{% else %}Gold Jewelry Collection{% endif %}</h1>
+            <p>Discover our exquisite collection of authentic gold jewelry</p>
         </div>
-        <div class="col-lg-9">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="mb-0">{% if search_query %}Results for "{{ search_query }}"{% else %}All Products{% endif %}</h4>
-                <select class="form-select" style="width: auto;" onchange="location.href='?sort='+this.value">
-                    <option value="-created_at" {% if current_sort == '-created_at' %}selected{% endif %}>Newest</option>
-                    <option value="price" {% if current_sort == 'price' %}selected{% endif %}>Price: Low to High</option>
-                    <option value="-price" {% if current_sort == '-price' %}selected{% endif %}>Price: High to Low</option>
-                </select>
-            </div>
-            <div class="row g-4">
-                {% for product in products %}
-                <div class="col-md-4 col-6">
-                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden; transition: transform 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
-                        <a href="{% url 'shop:product_detail' product.slug %}" style="text-decoration: none; color: inherit;">
-                            <div style="position: relative; height: 200px; overflow: hidden; background: #f8f8f8;">
-                                <img 
-                                    src="{% if product.gallery_images.all %}{{ product.gallery_images.first.image.url }}{% elif product.image %}{{ product.image|product_image_url }}{% else %}{% static 'images/hero-gold-jewelry.jpg' %}{% endif %}" 
-                                    class="card-img-top"
-                                    alt="{{ product.name }}" 
-                                    style="height: 100%; object-fit: cover; transition: transform 0.3s ease;"
-                                    onmouseover="this.style.transform='scale(1.05)'"
-                                    onmouseout="this.style.transform='scale(1)'"
-                                    onerror="this.onerror=null; this.src='{% static "images/hero-gold-jewelry.jpg" %}'"
-                                >
-                            </div>
-                        </a>
-                        {% if product.has_discount %}<span class="badge bg-danger position-absolute" style="top: 10px; right: 10px;">-{{ product.discount_percent }}%</span>{% endif %}
-                        <div class="card-body">
-                            <h6>{{ product.name|truncatechars:25 }}</h6>
-                            <p class="text-muted small mb-2">{{ product.category.name }}</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <a href="{% url 'shop:product_detail' product.slug %}" class="btn btn-sm btn-gold w-100">View Details</a>
-                            </div>
-                        </div>
+    </div>
+    
+    <div class="container pb-5">
+        <!-- Filter Overlay (Mobile) -->
+        <div class="filter-overlay" onclick="toggleFilters()"></div>
+        
+        <div class="row">
+            <!-- Filter Sidebar -->
+            <div class="col-lg-3">
+                <div class="filter-sidebar" id="filterSidebar">
+                    <div class="filter-header">
+                        <h5><i class="fas fa-filter me-2"></i>Filters</h5>
+                        <a href="{% url 'shop:product_list' %}" class="clear-filters">Clear All</a>
+                    </div>
+                    
+                    <!-- Categories -->
+                    <div class="filter-section">
+                        <h6 class="filter-title">Categories</h6>
+                        <ul class="filter-list">
+                            <li>
+                                <a href="{% url 'shop:product_list' %}" class="{% if not current_category %}active{% endif %}">
+                                    <span>All Products</span>
+                                </a>
+                            </li>
+                            {% for cat in categories %}
+                            <li>
+                                <a href="?category={{ cat.slug }}" class="{% if current_category == cat.slug %}active{% endif %}">
+                                    <span>{{ cat.name }}</span>
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    
+                    <!-- Gold Karat -->
+                    <div class="filter-section">
+                        <h6 class="filter-title">Gold Karat</h6>
+                        <ul class="filter-list">
+                            <li>
+                                <a href="?karat=24k">
+                                    <span>24K Pure Gold</span>
+                                    <span class="filter-count">Premium</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="?karat=22k">
+                                    <span>22K Gold</span>
+                                    <span class="filter-count">Popular</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="?karat=18k">
+                                    <span>18K Gold</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Price Range -->
+                    <div class="filter-section">
+                        <h6 class="filter-title">Price Range</h6>
+                        <ul class="filter-list">
+                            <li><a href="?price=0-500"><span>Under $500</span></a></li>
+                            <li><a href="?price=500-1000"><span>$500 - $1,000</span></a></li>
+                            <li><a href="?price=1000-2500"><span>$1,000 - $2,500</span></a></li>
+                            <li><a href="?price=2500-5000"><span>$2,500 - $5,000</span></a></li>
+                            <li><a href="?price=5000+"><span>Over $5,000</span></a></li>
+                        </ul>
                     </div>
                 </div>
-                {% empty %}
-                <div class="col-12 text-center py-5">
-                    <i class="fas fa-gem fa-4x text-muted mb-3"></i>
-                    <h5>No products found</h5>
-                    <p class="text-muted">Check back soon for new arrivals!</p>
-                </div>
-                {% endfor %}
             </div>
-            {% if products.has_other_pages %}
-            <nav class="mt-5">
-                <ul class="pagination justify-content-center">
-                    {% if products.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ products.previous_page_number }}">Previous</a></li>{% endif %}
-                    <li class="page-item active"><span class="page-link">{{ products.number }}</span></li>
-                    {% if products.has_next %}<li class="page-item"><a class="page-link" href="?page={{ products.next_page_number }}">Next</a></li>{% endif %}
-                </ul>
-            </nav>
-            {% endif %}
+            
+            <!-- Products Area -->
+            <div class="col-lg-9">
+                <!-- Mobile Filter Toggle -->
+                <button class="mobile-filter-toggle d-lg-none" onclick="toggleFilters()">
+                    <i class="fas fa-filter"></i>Filter & Sort
+                </button>
+                
+                <!-- Shop Toolbar -->
+                <div class="shop-toolbar">
+                    <div class="results-count">
+                        Showing <strong>{{ products|length }}</strong> products
+                    </div>
+                    <div class="toolbar-right">
+                        <div class="view-toggle d-none d-md-flex">
+                            <button class="view-btn active" onclick="setView('grid')" id="gridViewBtn">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button class="view-btn" onclick="setView('list')" id="listViewBtn">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                        <select class="sort-select" onchange="location.href='?sort='+this.value">
+                            <option value="-created_at" {% if current_sort == '-created_at' %}selected{% endif %}>Newest First</option>
+                            <option value="price" {% if current_sort == 'price' %}selected{% endif %}>Price: Low to High</option>
+                            <option value="-price" {% if current_sort == '-price' %}selected{% endif %}>Price: High to Low</option>
+                            <option value="name" {% if current_sort == 'name' %}selected{% endif %}>Name: A-Z</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Products Grid -->
+                {% if products %}
+                <div class="products-grid" id="productsGrid">
+                    {% for product in products %}
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <a href="{% url 'shop:product_detail' product.slug %}">
+                                <img src="{% if product.gallery_images.all %}{{ product.gallery_images.first.image.url }}{% elif product.image %}{{ product.image|product_image_url }}{% else %}{% static 'images/hero-gold-jewelry.jpg' %}{% endif %}" 
+                                     alt="{{ product.name }}"
+                                     onerror="this.onerror=null; this.src='{% static 'images/hero-gold-jewelry.jpg' %}'">
+                            </a>
+                            
+                            <!-- Badges -->
+                            <div class="product-badges">
+                                {% if product.has_discount %}
+                                <span class="product-badge badge-sale">-{{ product.discount_percent }}%</span>
+                                {% endif %}
+                                <span class="product-badge badge-certified"><i class="fas fa-certificate me-1"></i>Certified</span>
+                            </div>
+                            
+                            <!-- Quick Actions -->
+                            <div class="product-actions">
+                                <form action="{% url 'shop:add_to_wishlist' product.id %}" method="post">
+                                    {% csrf_token %}
+                                    <button type="submit" class="action-btn" title="Add to Wishlist">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </form>
+                                <a href="{% url 'shop:product_detail' product.slug %}" class="action-btn" title="Quick View">
+                                    <i class="far fa-eye"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="product-info">
+                            <div class="product-category">{{ product.category.name }}</div>
+                            <h3 class="product-name">
+                                <a href="{% url 'shop:product_detail' product.slug %}">{{ product.name }}</a>
+                            </h3>
+                            <div class="product-rating">
+                                <span class="rating-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </span>
+                                <span class="rating-count">({{ product.id|add:15 }})</span>
+                            </div>
+                            <div class="product-price-row">
+                                <div>
+                                    <span class="product-price">${{ product.current_price|floatformat:0 }}</span>
+                                    {% if product.has_discount %}
+                                    <span class="product-original-price">${{ product.price|floatformat:0 }}</span>
+                                    {% endif %}
+                                </div>
+                                {% if product.has_discount %}
+                                <span class="product-discount">SAVE {{ product.discount_percent }}%</span>
+                                {% endif %}
+                            </div>
+                            <a href="{% url 'shop:product_detail' product.slug %}" class="add-to-cart-btn">
+                                <i class="fas fa-eye"></i>
+                                <span>View Details</span>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <!-- Pagination -->
+                {% if products.has_other_pages %}
+                <div class="pagination-wrapper">
+                    <ul class="pagination">
+                        {% if products.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ products.previous_page_number }}">
+                                <i class="fas fa-chevron-left"></i>
+                            </a>
+                        </li>
+                        {% endif %}
+                        
+                        {% for num in products.paginator.page_range %}
+                        {% if products.number == num %}
+                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                        {% elif num > products.number|add:'-3' and num < products.number|add:'3' %}
+                        <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                        {% endif %}
+                        {% endfor %}
+                        
+                        {% if products.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ products.next_page_number }}">
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+                {% endif %}
+                
+                {% else %}
+                <!-- Empty State -->
+                <div class="empty-products">
+                    <i class="fas fa-gem"></i>
+                    <h4>No products found</h4>
+                    <p>Try adjusting your filters or check back later for new arrivals.</p>
+                    <a href="{% url 'shop:product_list' %}" class="btn btn-gold">View All Products</a>
+                </div>
+                {% endif %}
+            </div>
         </div>
     </div>
 </div>
+
+<script>
+function toggleFilters() {
+    document.getElementById('filterSidebar').classList.toggle('show');
+    document.querySelector('.filter-overlay').classList.toggle('show');
+    document.body.style.overflow = document.getElementById('filterSidebar').classList.contains('show') ? 'hidden' : '';
+}
+
+function setView(view) {
+    const grid = document.getElementById('productsGrid');
+    const gridBtn = document.getElementById('gridViewBtn');
+    const listBtn = document.getElementById('listViewBtn');
+    
+    if (view === 'list') {
+        grid.classList.add('list-view');
+        listBtn.classList.add('active');
+        gridBtn.classList.remove('active');
+    } else {
+        grid.classList.remove('list-view');
+        gridBtn.classList.add('active');
+        listBtn.classList.remove('active');
+    }
+    
+    localStorage.setItem('shopView', view);
+}
+
+// Restore view preference
+document.addEventListener('DOMContentLoaded', function() {
+    const savedView = localStorage.getItem('shopView');
+    if (savedView) {
+        setView(savedView);
+    }
+});
+</script>
 {% endblock %}
