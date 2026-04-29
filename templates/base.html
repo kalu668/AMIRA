@@ -577,12 +577,144 @@
             
             /* Review popup mobile */
             .review-popup {
-                bottom: 80px;
-                left: 10px;
-                right: 10px;
+                bottom: 70px;
+                left: 8px;
+                right: 8px;
                 max-width: none;
-                border-radius: 12px;
-                padding: 16px;
+                border-radius: 10px;
+                padding: 12px;
+                font-size: 0.85rem;
+            }
+            
+            .review-popup .close-btn {
+                top: 5px;
+                right: 8px;
+                font-size: 1rem;
+                padding: 2px 6px;
+            }
+            
+            .review-popup img.rounded-circle {
+                width: 32px !important;
+                height: 32px !important;
+            }
+            
+            .review-popup strong {
+                font-size: 0.85rem;
+            }
+            
+            .review-popup .stars {
+                font-size: 0.75rem;
+            }
+            
+            .review-popup p.small {
+                font-size: 0.8rem !important;
+                line-height: 1.3;
+            }
+            
+            /* Collection cards mobile */
+            .collection-card .card-img-top {
+                height: 200px !important;
+            }
+            
+            /* Product cards mobile */
+            .card-body h6 {
+                font-size: 0.9rem;
+            }
+            
+            /* Shop by Category mobile */
+            .category-card img {
+                height: 80px !important;
+            }
+            
+            /* Section titles mobile */
+            .display-5 {
+                font-size: 1.5rem !important;
+            }
+            
+            .lead {
+                font-size: 0.95rem !important;
+            }
+            
+            /* Footer newsletter mobile */
+            .newsletter-text h3 {
+                font-size: 1.3rem !important;
+            }
+            
+            /* Trust badges mobile */
+            .hero-trust-badge {
+                padding: 8px 15px;
+                font-size: 0.75rem;
+            }
+            
+            .trust-stars {
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* Extra small screens (phones in portrait) */
+        @media (max-width: 400px) {
+            .review-popup {
+                bottom: 65px;
+                left: 5px;
+                right: 5px;
+                padding: 10px;
+                font-size: 0.8rem;
+            }
+            
+            .review-popup img.rounded-circle {
+                width: 28px !important;
+                height: 28px !important;
+            }
+            
+            .review-popup p.small {
+                font-size: 0.75rem !important;
+            }
+            
+            /* Hero on small phones */
+            .hero-section {
+                height: 400px !important;
+            }
+            
+            .hero-title {
+                font-size: 1.6rem !important;
+            }
+            
+            .hero-badge {
+                font-size: 0.7rem;
+                padding: 5px 12px;
+            }
+            
+            /* Collection titles */
+            h3.mb-1 {
+                font-size: 1.1rem;
+            }
+            
+            /* Cards smaller */
+            .collection-card .card-img-top,
+            .card-img-top {
+                height: 180px !important;
+            }
+            
+            /* Buttons */
+            .btn {
+                font-size: 0.85rem;
+                padding: 10px 20px;
+            }
+            
+            .btn-lg {
+                padding: 12px 25px !important;
+                font-size: 0.9rem !important;
+            }
+        }
+        
+        /* Medium phones (iPhone standard) */
+        @media (min-width: 401px) and (max-width: 767px) {
+            .collection-card .card-img-top {
+                height: 220px !important;
+            }
+            
+            .hero-section {
+                height: 450px !important;
             }
         }
         
