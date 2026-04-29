@@ -35,7 +35,7 @@
                             {% elif product.image %}
                                 <img src="{{ product.image|product_image_url }}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover; transition: transform 0.5s ease;" onload="this.style.opacity=1" loading="lazy">
                             {% else %}
-                                <img src="{% static 'images/hero-gold-jewelry.jpg' %}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;">
+                                <img src="{% static 'products/new_gold_38.jpg' %}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;">
                             {% endif %}
                             
                             {% if product.availability == 'low_stock' %}
