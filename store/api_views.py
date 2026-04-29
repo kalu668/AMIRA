@@ -76,6 +76,8 @@ def newsletter_signup(request):
     """API endpoint for newsletter signup"""
     if request.method == 'POST':
         import json
+        from django.core.mail import send_mail
+        from django.conf import settings
         from .models import NewsletterSubscriber
         try:
             data = json.loads(request.body)
@@ -105,6 +107,33 @@ def newsletter_signup(request):
                     message = 'You are already subscribed to our newsletter.'
             else:
                 message = 'Successfully subscribed to newsletter!'
+                
+                # Send notification email to admin
+                try:
+                    admin_email = getattr(settings, 'COMPANY_EMAIL', 'admin@amiragold.trade')
+                    total_subscribers = NewsletterSubscriber.objects.filter(is_active=True).count()
+                    
+                    send_mail(
+                        subject=f'🎉 New Newsletter Subscriber - {email}',
+                        message=f'''New newsletter subscription!
+
+Subscriber Email: {email}
+Subscriber Name: {name or "Not provided"}
+Subscribed At: {subscriber.subscribed_at.strftime("%Y-%m-%d %H:%M UTC")}
+
+Total Active Subscribers: {total_subscribers}
+
+View all subscribers: https://amiragold.trade/admin/store/newslettersubscriber/
+
+--
+Amira Gold Newsletter System
+''',
+                        from_email=settings.DEFAULT_FROM_EMAIL,
+                        recipient_list=[admin_email],
+                        fail_silently=True,
+                    )
+                except Exception:
+                    pass  # Don't fail signup if email fails
             
             return JsonResponse({
                 'status': 'success',

@@ -7,7 +7,7 @@
                 <div class="newsletter-icon">💌</div>
                 <div class="newsletter-text">
                     <h3>Join Our VIP Gold Club</h3>
-                    <p>Get 15% off your first order + exclusive access to new collections</p>
+                    <p>Get <strong>15% off</strong> your first order + exclusive access to new collections & flash sales</p>
                 </div>
             </div>
             <form class="newsletter-form-modern" id="newsletter-form">
@@ -25,6 +25,11 @@
                         <span>Subscribe Now</span>
                         <i class="fas fa-arrow-right"></i>
                     </button>
+                </div>
+                <div class="newsletter-benefits">
+                    <span>✓ Early access to sales</span>
+                    <span>✓ Exclusive discounts</span>
+                    <span>✓ New arrival alerts</span>
                 </div>
                 <p class="newsletter-privacy" id="newsletter-message">🔒 100% privacy protected. Unsubscribe anytime.</p>
             </form>
@@ -324,6 +329,26 @@
 
 .newsletter-btn-modern:hover i {
     transform: translateX(5px);
+}
+
+.newsletter-benefits {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 12px 0 8px 0;
+    flex-wrap: wrap;
+}
+
+.newsletter-benefits span {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.newsletter-benefits span::before {
+    color: #4CAF50;
 }
 
 .newsletter-privacy {
