@@ -423,6 +423,21 @@
     .checkout-btn:hover {
         transform: translateY(-2px);
         box-shadow: 0 4px 15px rgba(212,175,55,0.4);
+        color: white;
+        text-decoration: none;
+    }
+    
+    .checkout-hint {
+        text-align: center;
+        font-size: 0.8rem;
+        color: #666;
+        margin-top: 10px;
+        margin-bottom: 0;
+    }
+    
+    .checkout-hint i {
+        color: var(--gold);
+        margin-right: 4px;
     }
     
     /* Crypto Notice */
@@ -753,9 +768,10 @@
                     
                     <!-- Checkout Button -->
                     <a href="{% url 'shop:payment_details' %}" class="checkout-btn">
-                        <i class="fas fa-lock"></i>
-                        Proceed to Checkout
+                        <i class="fas fa-comments"></i>
+                        Proceed to Payment via Chat
                     </a>
+                    <p class="checkout-hint"><i class="fas fa-info-circle"></i> Complete your purchase through our secure chat support</p>
                     
                     <!-- Crypto Payment Notice -->
                     <div class="crypto-notice">
@@ -801,7 +817,7 @@
                     <strong>${{ cart.total_price|intcomma }}</strong>
                 </div>
                 <a href="{% url 'shop:payment_details' %}" class="mobile-checkout-btn">
-                    <i class="fas fa-lock me-2"></i>Checkout ({{ cart.total_items }})
+                    <i class="fas fa-comments me-2"></i>Pay via Chat ({{ cart.total_items }})
                 </a>
             </div>
         </div>
