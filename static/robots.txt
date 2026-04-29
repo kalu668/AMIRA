@@ -1,0 +1,15 @@
+# Robots.txt for amiragold.trade
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /cart/
+Disallow: /checkout/
+
+# Sitemap location
+Sitemap: https://amiragold.trade/sitemap.xml
+
+# Crawl-delay for polite crawling
+Crawl-delay: 1

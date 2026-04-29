@@ -1,0 +1,5 @@
+# Security contact for amiragold.trade
+Contact: mailto:security@amiragold.trade
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://amiragold.trade/.well-known/security.txt
