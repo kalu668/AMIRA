@@ -37,10 +37,20 @@ Canonical: https://amiragold.trade/.well-known/security.txt
     return HttpResponse(content, content_type='text/plain')
 
 
+def bing_site_auth(request):
+    """Serve Bing Webmaster verification file"""
+    content = """<?xml version="1.0"?>
+<users>
+	<user>D3CE117D7540420D47BD3FBF81664261</user>
+</users>"""
+    return HttpResponse(content, content_type='text/xml')
+
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('robots.txt', robots_txt, name='robots_txt'),
     path('.well-known/security.txt', security_txt, name='security_txt'),
+    path('BingSiteAuth.xml', bing_site_auth, name='bing_site_auth'),
     path('', home, name='home'),
     path('', include('dashboard.urls')),
     path('', include('accounts.urls')),
