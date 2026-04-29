@@ -292,13 +292,15 @@
             background: var(--tiktok-gray);
         }
 
-        .video-thumb-container iframe {
-            width: 300%;
-            height: 300%;
-            transform: translate(-33%, -33%) scale(0.34);
-            transform-origin: center center;
-            border: none;
-            pointer-events: none;
+        .video-thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.2s ease;
+        }
+
+        .video-item:hover .video-thumbnail {
+            transform: scale(1.02);
         }
 
         .video-overlay {
@@ -315,10 +317,21 @@
         .video-placeholder {
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, var(--tiktok-pink) 0%, var(--tiktok-cyan) 100%);
+            background: var(--tiktok-gray);
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .video-placeholder.loading {
+            background: linear-gradient(90deg, var(--tiktok-gray) 25%, var(--tiktok-gray-light) 50%, var(--tiktok-gray) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
         }
 
         .video-placeholder i {
@@ -909,21 +922,30 @@
         ];
 
         let currentVideoIndex = 0;
-        let loadedThumbnails = new Set();
+        let thumbnailCache = {};
 
-        // Generate video grid with lazy-loaded TikTok embeds
+        // Fetch thumbnail from TikTok oEmbed API
+        async function fetchThumbnail(videoId) {
+            if (thumbnailCache[videoId]) return thumbnailCache[videoId];
+            try {
+                const response = await fetch(`https://www.tiktok.com/oembed?url=https://www.tiktok.com/@amira_aldahab/video/${videoId}`);
+                const data = await response.json();
+                thumbnailCache[videoId] = data.thumbnail_url;
+                return data.thumbnail_url;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        // Generate video grid with thumbnail images
         function generateVideoGrid() {
             const grid = document.getElementById('videoGrid');
             grid.innerHTML = videos.map((video, index) => `
                 <div class="video-item" data-index="${index}" data-video-id="${video.id}" onclick="openPlayer(${index})">
                     <div class="video-thumb-container" id="thumb-${index}">
-                        <iframe 
-                            src="https://www.tiktok.com/embed/v2/${video.id}?hide_share_button=1&hide_follow_button=1"
-                            style="width: 100%; height: 100%; border: none; pointer-events: none;"
-                            loading="lazy"
-                            allow="encrypted-media"
-                            sandbox="allow-scripts allow-same-origin"
-                        ></iframe>
+                        <div class="video-placeholder loading">
+                            <i class="fab fa-tiktok"></i>
+                        </div>
                     </div>
                     ${index < 3 ? '<div class="video-pinned"><i class="fas fa-thumbtack"></i> Pinned</div>' : ''}
                     <div class="video-views">
@@ -932,6 +954,48 @@
                     <div class="video-overlay"></div>
                 </div>
             `).join('');
+            
+            // Lazy load thumbnails
+            loadVisibleThumbnails();
+        }
+
+        // Load thumbnails as they become visible
+        async function loadVisibleThumbnails() {
+            const items = document.querySelectorAll('.video-item');
+            
+            // Load first 12 immediately
+            for (let i = 0; i < Math.min(12, items.length); i++) {
+                loadThumbnail(items[i], i);
+            }
+            
+            // Use IntersectionObserver for rest
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const index = parseInt(entry.target.dataset.index);
+                        loadThumbnail(entry.target, index);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '50px' });
+            
+            items.forEach((item, index) => {
+                if (index >= 12) observer.observe(item);
+            });
+        }
+
+        // Load single thumbnail
+        async function loadThumbnail(item, index) {
+            const video = videos[index];
+            const container = document.getElementById(`thumb-${index}`);
+            if (!container || container.dataset.loaded) return;
+            
+            container.dataset.loaded = 'true';
+            const thumbnail = await fetchThumbnail(video.id);
+            
+            if (thumbnail) {
+                container.innerHTML = `<img src="${thumbnail}" alt="Video ${index + 1}" class="video-thumbnail" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'video-placeholder\\'><i class=\\'fab fa-tiktok\\'></i></div>'" />`;
+            }
         }
 
         // Open video player
