@@ -1,0 +1,448 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}TikTok - @amira_aldahab | {{ COMPANY_NAME }}{% endblock %}
+{% block description %}Follow Amira Gold on TikTok @amira_aldahab - Watch our latest gold jewelry videos, behind-the-scenes, and exclusive content.{% endblock %}
+
+{% block content %}
+<div class="tiktok-page">
+    <!-- Hero Section -->
+    <section class="tiktok-hero">
+        <div class="container">
+            <div class="tiktok-hero-content">
+                <div class="tiktok-badge">
+                    <i class="fab fa-tiktok"></i>
+                    <span>Official TikTok</span>
+                </div>
+                <h1>Follow Us on TikTok</h1>
+                <p class="lead">Watch our latest gold jewelry collections, behind-the-scenes content, and exclusive deals!</p>
+                <a href="https://www.tiktok.com/@amira_aldahab" target="_blank" class="btn-tiktok-follow">
+                    <i class="fab fa-tiktok"></i> Follow @amira_aldahab
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Embed Section -->
+    <section class="tiktok-profile-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2><i class="fab fa-tiktok"></i> Our TikTok Profile</h2>
+                <p>See our latest content and follow us for updates</p>
+            </div>
+            
+            <div class="tiktok-embed-container">
+                <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@amira_aldahab" data-unique-id="amira_aldahab" data-embed-type="creator" style="max-width: 780px; min-width: 288px;">
+                    <section>
+                        <a target="_blank" href="https://www.tiktok.com/@amira_aldahab?refer=creator_embed">@amira_aldahab</a>
+                    </section>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Follow Section -->
+    <section class="tiktok-benefits">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Why Follow Us?</h2>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>New Arrivals</h3>
+                    <p>Be the first to see our latest gold jewelry collections</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <h3>Exclusive Deals</h3>
+                    <p>TikTok-only discounts and flash sales</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Behind the Scenes</h3>
+                    <p>Watch how our jewelry is crafted</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Gold Tips</h3>
+                    <p>Learn how to identify real gold & care for jewelry</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Verification Warning -->
+    <section class="tiktok-verification">
+        <div class="container">
+            <div class="verification-card">
+                <div class="verification-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="verification-content">
+                    <h3>⚠️ Beware of Impersonators</h3>
+                    <p>Our ONLY official TikTok account is <strong>@amira_aldahab</strong>. Do not trust any other accounts claiming to be us. Always verify before making any transactions.</p>
+                    <a href="https://www.tiktok.com/@amira_aldahab" target="_blank" class="btn-verify">
+                        <i class="fas fa-check-circle"></i> Visit Verified Account
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="tiktok-cta">
+        <div class="container text-center">
+            <h2>Ready to Shop?</h2>
+            <p>Browse our premium gold jewelry collection</p>
+            <div class="cta-buttons">
+                <a href="{% url 'shop:product_list' %}" class="btn-shop">
+                    <i class="fas fa-shopping-bag"></i> Shop Now
+                </a>
+                <a href="https://www.tiktok.com/@amira_aldahab" target="_blank" class="btn-tiktok">
+                    <i class="fab fa-tiktok"></i> Follow on TikTok
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- TikTok Embed Script -->
+<script async src="https://www.tiktok.com/embed.js"></script>
+
+<style>
+/* TikTok Page Styles */
+.tiktok-page {
+    background: linear-gradient(135deg, #000 0%, #1a1a2e 100%);
+    min-height: 100vh;
+}
+
+/* Hero Section */
+.tiktok-hero {
+    padding: 80px 0;
+    text-align: center;
+    background: linear-gradient(135deg, #fe2c55 0%, #25f4ee 50%, #000 100%);
+    position: relative;
+}
+
+.tiktok-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+}
+
+.tiktok-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.tiktok-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.2);
+    padding: 8px 20px;
+    border-radius: 30px;
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.tiktok-badge i {
+    font-size: 18px;
+}
+
+.tiktok-hero h1 {
+    color: #fff;
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.tiktok-hero .lead {
+    color: rgba(255,255,255,0.9);
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+.btn-tiktok-follow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    color: #000;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.btn-tiktok-follow:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    background: #fe2c55;
+    color: #fff;
+}
+
+/* Profile Section */
+.tiktok-profile-section {
+    padding: 60px 0;
+    background: #0d0d0d;
+}
+
+.section-header {
+    margin-bottom: 40px;
+}
+
+.section-header h2 {
+    color: #fff;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.section-header h2 i {
+    color: #fe2c55;
+    margin-right: 10px;
+}
+
+.section-header p {
+    color: rgba(255,255,255,0.7);
+}
+
+.tiktok-embed-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Benefits Section */
+.tiktok-benefits {
+    padding: 60px 0;
+    background: #111;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.benefit-card {
+    background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    border-color: #fe2c55;
+    box-shadow: 0 10px 30px rgba(254,44,85,0.2);
+}
+
+.benefit-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #fe2c55, #25f4ee);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.benefit-icon i {
+    font-size: 28px;
+    color: #fff;
+}
+
+.benefit-card h3 {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.benefit-card p {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.95rem;
+}
+
+/* Verification Section */
+.tiktok-verification {
+    padding: 40px 0;
+    background: #0a0a0a;
+}
+
+.verification-card {
+    background: linear-gradient(135deg, rgba(254,44,85,0.1), rgba(37,244,238,0.1));
+    border: 2px solid #fe2c55;
+    border-radius: 15px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.verification-icon {
+    width: 80px;
+    height: 80px;
+    background: #fe2c55;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.verification-icon i {
+    font-size: 35px;
+    color: #fff;
+}
+
+.verification-content h3 {
+    color: #fff;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.verification-content p {
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 15px;
+}
+
+.btn-verify {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #25f4ee;
+    color: #000;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-verify:hover {
+    background: #fff;
+    transform: translateY(-2px);
+}
+
+/* CTA Section */
+.tiktok-cta {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #1a1a1a, #000);
+}
+
+.tiktok-cta h2 {
+    color: #fff;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.tiktok-cta p {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-shop {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #D4AF37, #B8860B);
+    color: #fff;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-shop:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(212,175,55,0.4);
+    color: #fff;
+}
+
+.btn-tiktok {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #fe2c55;
+    color: #fff;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-tiktok:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(254,44,85,0.4);
+    color: #fff;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .tiktok-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .tiktok-hero .lead {
+        font-size: 1rem;
+    }
+    
+    .verification-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .verification-icon {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .verification-icon i {
+        font-size: 25px;
+    }
+    
+    .tiktok-cta h2 {
+        font-size: 1.8rem;
+    }
+}
+</style>
+{% endblock %}

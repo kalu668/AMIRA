@@ -150,6 +150,11 @@ def certificate(request):
     return render(request, 'dashboard/certificate.html')
 
 
+def tiktok(request):
+    """TikTok page with embedded profile and videos"""
+    return render(request, 'dashboard/tiktok.html')
+
+
 @login_required
 def analytics(request):
     """Analytics main panel for staff members"""
