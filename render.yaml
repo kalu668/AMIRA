@@ -49,7 +49,7 @@ services:
       - key: EMAIL_HOST_USER
         value: support@amiragold.trade
       - key: EMAIL_HOST_PASSWORD
-        sync: false
+        value: hLChPUMR4LQc
       - key: DEFAULT_FROM_EMAIL
         value: support@amiragold.trade
       # Tawk.to Live Chat
