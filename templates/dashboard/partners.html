@@ -189,42 +189,12 @@
     </div>
     {% endif %}
 
-    <!-- Payment Partners -->
-    {% if payment_partners %}
-    <div class="partner-section">
-        <h2 class="section-title">
-            <i class="fas fa-credit-card"></i>
-            Payment Methods
-        </h2>
-        <div class="partners-grid">
-            {% for partner in payment_partners %}
-            <div class="partner-card">
-                {% if partner.logo %}
-                <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="partner-logo">
-                {% else %}
-                <div class="partner-icon-placeholder">
-                    <i class="fas fa-credit-card fa-3x" style="color: #D4AF37;"></i>
-                </div>
-                {% endif %}
-                <div class="partner-name">{{ partner.name }}</div>
-                <div class="partner-description">{{ partner.description }}</div>
-                {% if partner.website_url %}
-                <a href="{{ partner.website_url }}" target="_blank" rel="noopener noreferrer" class="partner-link">
-                    Learn More <i class="fas fa-external-link-alt"></i>
-                </a>
-                {% endif %}
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-    {% endif %}
-
-    <!-- Crypto Partners -->
+    <!-- Crypto Payment Partners -->
     {% if crypto_partners %}
     <div class="partner-section">
         <h2 class="section-title">
-            <i class="fas fa-bitcoin"></i>
-            Cryptocurrency Partners
+            <i class="fab fa-bitcoin"></i>
+            Cryptocurrency Payment Partners
         </h2>
         <div class="partners-grid">
             {% for partner in crypto_partners %}

@@ -65,10 +65,9 @@ class CheckoutForm(forms.Form):
     payment_method = forms.ChoiceField(
         choices=[
             ('crypto', 'Cryptocurrency'),
-            ('cod', 'Cash on Delivery'),
-            ('bank_transfer', 'Bank Transfer'),
         ],
-        widget=forms.RadioSelect()
+        initial='crypto',
+        widget=forms.HiddenInput()  # Hidden since crypto is the only option
     )
     payment_plan = forms.ChoiceField(
         choices=[
