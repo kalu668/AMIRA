@@ -80,178 +80,24 @@
             font-size: 20px;
         }
 
-        /* Profile Section - Exact TikTok Style */
+        /* Profile Section with TikTok Embed */
         .profile-section {
-            padding-top: 60px;
-            padding-bottom: 8px;
+            padding-top: 50px;
             background: var(--tiktok-black);
-            text-align: center;
         }
 
-        .profile-avatar-wrapper {
-            display: flex;
-            justify-content: center;
-            padding: 20px 0 12px;
-        }
-
-        .profile-avatar-container {
-            position: relative;
-            display: inline-block;
-        }
-
-        .profile-avatar {
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: none;
-        }
-
-        .profile-badge {
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 24px;
-            height: 24px;
-            background: var(--tiktok-cyan);
-            border-radius: 50%;
-            border: 3px solid var(--tiktok-black);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .profile-badge i {
-            font-size: 10px;
-            color: var(--tiktok-black);
-            font-weight: bold;
-        }
-
-        .profile-name-section {
+        .tiktok-profile-embed {
             padding: 0 16px;
-            margin-bottom: 4px;
         }
 
-        .profile-display-name {
-            font-size: 18px;
-            font-weight: 700;
-            margin: 0 0 2px;
-            color: var(--tiktok-white);
+        .tiktok-profile-embed blockquote {
+            margin: 0 auto;
+            border: none !important;
         }
 
-        .profile-handle {
-            font-size: 14px;
-            font-weight: 400;
-            margin: 0;
-            color: var(--tiktok-text-secondary);
-        }
-
-        /* Stats Row - Exact TikTok */
-        .profile-stats {
-            display: flex;
-            justify-content: center;
-            padding: 16px;
-            gap: 20px;
-        }
-
-        .stat-item {
-            display: flex;
-            flex-direction: row;
-            align-items: baseline;
-            gap: 4px;
-        }
-
-        .stat-number {
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--tiktok-white);
-        }
-
-        .stat-label {
-            font-size: 12px;
-            color: var(--tiktok-text-secondary);
-        }
-
-        /* Action Buttons - Exact TikTok */
-        .profile-actions {
-            display: flex;
-            justify-content: center;
-            padding: 0 16px 12px;
-            gap: 6px;
-        }
-
-        .btn-follow {
-            min-width: 164px;
-            height: 44px;
-            background: var(--tiktok-pink);
-            color: var(--tiktok-white);
-            border: none;
-            border-radius: 2px;
-            font-size: 15px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .btn-message {
-            width: 44px;
-            height: 44px;
-            background: var(--tiktok-gray-light);
-            color: var(--tiktok-white);
-            border: none;
-            border-radius: 2px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-size: 16px;
-        }
-
-        .btn-dropdown {
-            width: 44px;
-            height: 44px;
-            background: var(--tiktok-gray-light);
-            color: var(--tiktok-white);
-            border: none;
-            border-radius: 2px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        /* Bio - Exact TikTok */
-        .profile-bio {
-            padding: 8px 32px 16px;
-            text-align: center;
-        }
-
-        .bio-text {
-            font-size: 14px;
-            line-height: 1.5;
-            color: var(--tiktok-white);
-            margin-bottom: 8px;
-        }
-
-        .bio-link-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--tiktok-white);
-            text-decoration: none;
-            padding: 6px 12px;
-            background: var(--tiktok-gray-light);
-            border-radius: 2px;
-        }
-
-        .bio-link-btn i {
-            font-size: 12px;
+        /* Hide TikTok embed border */
+        .tiktok-embed {
+            border: none !important;
         }
 
         /* Content Tabs - Videos/Liked */
@@ -860,66 +706,19 @@
             </div>
         </div>
 
-        <!-- Profile Section - Exact TikTok Layout -->
+        <!-- Profile Section - Using TikTok Embed -->
         <div class="profile-section">
-            <!-- Avatar centered at top -->
-            <div class="profile-avatar-wrapper">
-                <div class="profile-avatar-container">
-                    <img src="https://p16-sign-sg.tiktokcdn.com/aweme/1080x1080/tos-alisg-avt-0068/c59f4a09fce5e8a1a58b7ca7f00f7d3a.jpeg" 
-                         class="profile-avatar" alt="أميرة الدهب" 
-                         onerror="this.src='{% static 'images/amira_logo.jpg' %}'">
-                    <div class="profile-badge">
-                        <i class="fas fa-check"></i>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Username centered - Exact TikTok format -->
-            <div class="profile-name-section">
-                <h1 class="profile-display-name">أميرة الدهب</h1>
-                <h2 class="profile-handle">amira_aldahab</h2>
-            </div>
-
-            <!-- Stats Row - REAL numbers from TikTok -->
-            <div class="profile-stats">
-                <div class="stat-item">
-                    <span class="stat-number">35</span>
-                    <span class="stat-label">Following</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">7M</span>
-                    <span class="stat-label">Followers</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">63.1M</span>
-                    <span class="stat-label">Likes</span>
-                </div>
-            </div>
-
-            <!-- Action Buttons - Exact TikTok style -->
-            <div class="profile-actions">
-                <a href="https://www.tiktok.com/@amira_aldahab" target="_blank" class="btn-follow">
-                    Follow
-                </a>
-                <a href="https://t.me/amiraeldahab2024" target="_blank" class="btn-message">
-                    <i class="fab fa-telegram-plane"></i>
-                </a>
-                <button class="btn-dropdown">
-                    <i class="fas fa-caret-down"></i>
-                </button>
-            </div>
-
-            <!-- Bio - REAL bio from TikTok -->
-            <div class="profile-bio">
-                <div class="bio-text">
-                    الحساب الرسمي 👌<br>
-                    أميرة الدهب ❤<br>
-                    كل يوم ترند جديد 🧿<br>
-                    زورونا 👇🏻👇🏻
-                </div>
-                <a href="https://t.me/amiraeldahab2024" target="_blank" class="bio-link-btn">
-                    <i class="fab fa-telegram-plane"></i> t.me/amiraeldahab2024
-                </a>
+            <!-- TikTok Profile Embed -->
+            <div class="tiktok-profile-embed">
+                <blockquote class="tiktok-embed" 
+                    cite="https://www.tiktok.com/@amira_aldahab" 
+                    data-unique-id="amira_aldahab" 
+                    data-embed-type="creator"
+                    style="max-width: 780px; min-width: 288px;">
+                    <section>
+                        <a target="_blank" href="https://www.tiktok.com/@amira_aldahab?refer=creator_embed">@amira_aldahab</a>
+                    </section>
+                </blockquote>
             </div>
         </div>
 
@@ -1249,5 +1048,8 @@
         // Initialize
         generateVideoGrid();
     </script>
+    
+    <!-- TikTok Embed Script - loads profile widget with real image -->
+    <script async src="https://www.tiktok.com/embed.js"></script>
 </body>
 </html>

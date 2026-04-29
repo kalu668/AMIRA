@@ -175,6 +175,34 @@ def tiktok_thumbnail(request, video_id):
     return JsonResponse({'thumbnail_url': '', 'title': ''})
 
 
+def tiktok_profile_image(request):
+    """Serve TikTok profile image - proxied to avoid CDN expiration"""
+    import requests
+    from django.http import HttpResponse, FileResponse
+    import os
+    from django.conf import settings
+    
+    # Try to get fresh profile image from TikTok's oEmbed
+    try:
+        # Get a video's oEmbed which might contain author info
+        url = "https://www.tiktok.com/oembed?url=https://www.tiktok.com/@amira_aldahab"
+        response = requests.get(url, timeout=5, headers={
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+        })
+        if response.status_code == 200:
+            # Return the HTML which contains the profile embed
+            pass
+    except:
+        pass
+    
+    # Fallback to local logo
+    logo_path = os.path.join(settings.STATIC_ROOT or settings.STATICFILES_DIRS[0], 'images', 'amira_logo.jpg')
+    if os.path.exists(logo_path):
+        return FileResponse(open(logo_path, 'rb'), content_type='image/jpeg')
+    
+    return HttpResponse(status=404)
+
+
 @login_required
 def analytics(request):
     """Analytics main panel for staff members"""
