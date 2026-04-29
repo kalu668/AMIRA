@@ -200,11 +200,23 @@
         font-size: 20px;
     }
     
+    /* Position viewers count at top-right on mobile, not bottom */
     .live-viewers-count {
-        bottom: 80px;
+        bottom: auto;
+        top: 70px;
         right: 10px;
-        font-size: 12px;
-        padding: 8px 14px;
+        font-size: 11px;
+        padding: 6px 12px;
+        border-radius: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .live-viewers-count {
+        top: 65px;
+        right: 8px;
+        font-size: 10px;
+        padding: 5px 10px;
     }
 }
 

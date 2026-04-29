@@ -182,25 +182,35 @@ class TestimonialPopup {
         document.body.appendChild(div);
         this.popupElement = div;
         
-        // Add mobile responsive styles
+        // Add mobile responsive styles - COMPACT on mobile
         const style = document.createElement('style');
         style.textContent = `
             @media (max-width: 767px) {
                 #testimonial-popup {
-                    bottom: 70px !important;
+                    bottom: 90px !important;
                     left: 10px !important;
-                    right: 10px !important;
-                    max-width: none !important;
+                    right: auto !important;
+                    max-width: 260px !important;
                     padding: 10px !important;
+                    font-size: 0.8rem !important;
+                }
+                #testimonial-popup img {
+                    width: 35px !important;
+                    height: 35px !important;
                 }
             }
             @media (max-width: 400px) {
                 #testimonial-popup {
-                    bottom: 65px !important;
-                    left: 5px !important;
-                    right: 5px !important;
+                    bottom: 85px !important;
+                    left: 8px !important;
+                    max-width: 220px !important;
                     padding: 8px !important;
-                    font-size: 0.85rem !important;
+                    font-size: 0.75rem !important;
+                    border-radius: 10px !important;
+                }
+                #testimonial-popup img {
+                    width: 30px !important;
+                    height: 30px !important;
                 }
             }
         `;
