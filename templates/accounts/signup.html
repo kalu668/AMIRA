@@ -7,8 +7,16 @@
             <div class="card shadow-sm border-0" style="border-radius: 15px;">
                 <div class="card-body p-5">
                     <h2 class="text-center mb-4">Create Account</h2>
-                    <form method="post">
+                    <form method="post" id="signupForm">
                         {% csrf_token %}
+                        <!-- Anti-spam honeypot field (hidden from users) -->
+                        <div style="position: absolute; left: -9999px; opacity: 0; height: 0;" aria-hidden="true">
+                            <label for="website_url">Leave this field empty</label>
+                            <input type="text" name="website_url" id="website_url" tabindex="-1" autocomplete="off">
+                        </div>
+                        <!-- Timestamp for anti-spam -->
+                        <input type="hidden" name="form_time" value="{{ form_time }}">
+                        
                         <div class="mb-3">
                             <label class="form-label">Full Name *</label>
                             <input type="text" name="full_name" class="form-control" required>
@@ -39,4 +47,13 @@
         </div>
     </div>
 </div>
+<script>
+// Set form timestamp on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const formTime = document.querySelector('input[name="form_time"]');
+    if (formTime && !formTime.value) {
+        formTime.value = Math.floor(Date.now() / 1000);
+    }
+});
+</script>
 {% endblock %}

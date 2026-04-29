@@ -59,11 +59,29 @@ def login_view(request):
 
 @ratelimit(key='ip', rate='5/m', method='POST')
 def signup_view(request):
-    """User registration view"""
+    """User registration view with anti-spam protection"""
     if request.user.is_authenticated:
         return redirect('dashboard:dashboard')
     
     if request.method == 'POST':
+        # Anti-spam: Check honeypot field
+        honeypot = request.POST.get('website_url', '')
+        if honeypot:
+            # Bot detected - silently fail
+            messages.error(request, 'Registration failed. Please try again.')
+            return render(request, 'accounts/signup.html')
+        
+        # Anti-spam: Check form submission time
+        form_time = request.POST.get('form_time', '0')
+        try:
+            import time
+            submit_time = int(form_time)
+            if time.time() - submit_time < 3:
+                messages.error(request, 'Please wait a moment before submitting.')
+                return render(request, 'accounts/signup.html')
+        except (ValueError, TypeError):
+            pass
+        
         email = request.POST.get('email', '').strip().lower()
         full_name = request.POST.get('full_name', '').strip()
         phone = request.POST.get('phone', '').strip()
@@ -81,6 +99,13 @@ def signup_view(request):
         
         if len(password) < 8:
             messages.error(request, 'Password must be at least 8 characters.')
+            return render(request, 'accounts/signup.html')
+        
+        # Block disposable email domains
+        disposable_domains = ['tempmail.com', 'guerrillamail.com', '10minutemail.com', 'throwaway.email', 'mailinator.com', 'yopmail.com']
+        domain = email.split('@')[-1] if '@' in email else ''
+        if domain in disposable_domains:
+            messages.error(request, 'Please use a valid email address.')
             return render(request, 'accounts/signup.html')
         
         if CustomUser.objects.filter(email__iexact=email).exists():
@@ -107,7 +132,10 @@ def signup_view(request):
         except Exception as e:
             messages.error(request, 'Failed to create account. Please try again.')
     
-    return render(request, 'accounts/signup.html')
+    # Add form timestamp for anti-spam
+    import time
+    context = {'form_time': str(int(time.time()))}
+    return render(request, 'accounts/signup.html', context)
 
 
 def logout_view(request):

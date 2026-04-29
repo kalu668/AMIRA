@@ -8,8 +8,32 @@
     <title>{% block title %}{{ COMPANY_NAME }} - Premium Gold Jewelry{% endblock %}</title>
     <meta name="description" content="{% block description %}Discover exquisite gold jewelry at Amira Jewelers. Premium quality rings, necklaces, bracelets, and more.{% endblock %}">
     
+    <!-- Security & Verification Meta Tags -->
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    
+    <!-- Site Verification (Add your verification codes here) -->
+    <!-- <meta name="google-site-verification" content="YOUR_GOOGLE_CODE"> -->
+    <!-- <meta name="msvalidate.01" content="YOUR_BING_CODE"> -->
+    
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{% block og_title %}Amira Gold - Premium Gold Jewelry{% endblock %}">
+    <meta property="og:description" content="Discover authentic gold jewelry. Bitcoin & crypto payments accepted.">
+    <meta property="og:image" content="{% static 'images/amira_logo.jpg' %}">
+    <meta property="og:url" content="https://amiragold.trade">
+    <meta property="og:site_name" content="Amira Gold">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Amira Gold - Premium Jewelry">
+    <meta name="twitter:description" content="Authentic gold jewelry with crypto payments">
+    
     <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="{% static 'images/amira_logo.jpg' %}">
+    <link rel="canonical" href="https://amiragold.trade{{ request.path }}">
     
     <!-- Preload critical assets for faster hero load -->
     <link rel="preload" href="{% static 'images/hero-gold-jewelry.jpg' %}" as="image">

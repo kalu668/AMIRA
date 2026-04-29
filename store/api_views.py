@@ -1,9 +1,11 @@
 from django.http import JsonResponse
 from django.views.decorators.cache import cache_page
 from django.views.decorators.csrf import csrf_exempt
+from django_ratelimit.decorators import ratelimit
 from .live_activity import LiveActivity, StockAlert
 from .gold_price_api import get_current_gold_price, get_gold_price_trend
 import random
+import re
 
 
 @cache_page(30)  # Cache for 30 seconds
@@ -72,8 +74,9 @@ def gold_price_api(request):
 
 
 @csrf_exempt
+@ratelimit(key='ip', rate='10/h', method='POST')  # 10 signups per hour per IP
 def newsletter_signup(request):
-    """API endpoint for newsletter signup"""
+    """API endpoint for newsletter signup with anti-spam protection"""
     if request.method == 'POST':
         import json
         from django.core.mail import send_mail
@@ -81,13 +84,43 @@ def newsletter_signup(request):
         from .models import NewsletterSubscriber
         try:
             data = json.loads(request.body)
-            email = data.get('email', '').strip()
+            email = data.get('email', '').strip().lower()
             name = data.get('name', '').strip()
+            
+            # Anti-spam: Check honeypot
+            honeypot = data.get('website', '') or data.get('url', '') or data.get('company', '')
+            if honeypot:
+                # Silently fail for bots
+                return JsonResponse({
+                    'status': 'success',
+                    'message': 'Thank you for subscribing!'
+                })
             
             if not email:
                 return JsonResponse({
                     'status': 'error',
                     'message': 'Email is required'
+                }, status=400)
+            
+            # Validate email format
+            email_pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+            if not re.match(email_pattern, email):
+                return JsonResponse({
+                    'status': 'error',
+                    'message': 'Please enter a valid email address'
+                }, status=400)
+            
+            # Block disposable email domains
+            disposable_domains = [
+                'tempmail.com', 'guerrillamail.com', '10minutemail.com', 
+                'throwaway.email', 'mailinator.com', 'yopmail.com',
+                'fakeinbox.com', 'trashmail.com', 'getairmail.com'
+            ]
+            domain = email.split('@')[-1] if '@' in email else ''
+            if domain in disposable_domains:
+                return JsonResponse({
+                    'status': 'error',
+                    'message': 'Please use a valid email address'
                 }, status=400)
             
             # Create or update subscriber
