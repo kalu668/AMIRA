@@ -773,6 +773,32 @@
     <!-- Signup popup removed -->
     <script src="{% static 'js/faq-accordion.js' %}"></script>
     <script src="{% static 'js/testimonials-popup.js' %}"></script>
+    <script src="{% static 'js/live-activity.js' %}"></script>
+    
+    <!-- Dynamic Viewer Count -->
+    <script>
+    (function() {
+        const viewerEl = document.getElementById('liveViewersCount');
+        if (!viewerEl) return;
+        
+        // Start with random count between 8-25
+        let currentCount = Math.floor(Math.random() * 18) + 8;
+        viewerEl.textContent = currentCount;
+        
+        // Update every 5-15 seconds with small random changes
+        function updateViewers() {
+            const change = Math.floor(Math.random() * 5) - 2; // -2 to +2
+            currentCount = Math.max(5, Math.min(35, currentCount + change));
+            viewerEl.textContent = currentCount;
+            
+            // Schedule next update (5-15 seconds)
+            setTimeout(updateViewers, (Math.random() * 10000) + 5000);
+        }
+        
+        // Start updating after 3 seconds
+        setTimeout(updateViewers, 3000);
+    })();
+    </script>
     
     <!-- Cart Count Script -->
     {% if user.is_authenticated %}
