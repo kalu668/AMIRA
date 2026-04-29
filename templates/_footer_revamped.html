@@ -10,23 +10,23 @@
                     <p>Get 15% off your first order + exclusive access to new collections</p>
                 </div>
             </div>
-            <form class="newsletter-form-modern" method="post" action="{% url 'shop:newsletter_signup' %}">
-                {% csrf_token %}
+            <form class="newsletter-form-modern" id="newsletter-form">
                 <div class="newsletter-input-group">
                     <i class="fas fa-envelope newsletter-input-icon"></i>
                     <input 
                         type="email" 
                         name="email" 
+                        id="newsletter-email"
                         class="newsletter-input-modern" 
                         placeholder="Enter your email address"
                         required
                     >
-                    <button type="submit" class="newsletter-btn-modern">
+                    <button type="submit" class="newsletter-btn-modern" id="newsletter-btn">
                         <span>Subscribe Now</span>
                         <i class="fas fa-arrow-right"></i>
                     </button>
                 </div>
-                <p class="newsletter-privacy">🔒 100% privacy protected. Unsubscribe anytime.</p>
+                <p class="newsletter-privacy" id="newsletter-message">🔒 100% privacy protected. Unsubscribe anytime.</p>
             </form>
         </div>
     </div>
@@ -38,7 +38,7 @@
             <div class="footer-col footer-about">
                 <div class="footer-logo">
                     <i class="fas fa-gem"></i>
-                    <span>{{ COMPANY_NAME|default:"Amira Jewelers" }}</span>
+                    <span>{{ COMPANY_NAME|default:"Amira Gold" }}</span>
                 </div>
                 <p class="footer-tagline">
                     Your trusted destination for premium gold jewelry.<br>
@@ -115,9 +115,9 @@
                 <ul class="footer-links-premium">
                     <li><a href="{% url 'dashboard:contact' %}">Contact Us</a></li>
                     <li><a href="{% url 'dashboard:faq' %}">FAQs</a></li>
-                    <li><a href="#">Shipping Information</a></li>
-                    <li><a href="#">Returns & Exchanges</a></li>
-                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="{% url 'dashboard:faq' %}#shipping">Shipping Information</a></li>
+                    <li><a href="{% url 'dashboard:faq' %}#returns">Returns & Exchanges</a></li>
+                    <li><a href="{% url 'dashboard:faq' %}#sizing">Size Guide</a></li>
                     <li><a href="{% url 'dashboard:certificate' %}">Certificate Verification</a></li>
                     <li><a href="{% url 'dashboard:terms' %}">Terms & Conditions</a></li>
                     <li><a href="{% url 'dashboard:privacy' %}">Privacy Policy</a></li>
@@ -138,8 +138,8 @@
                         </div>
                         <div class="contact-details">
                             <strong>Call Us</strong>
-                            <p>{{ COMPANY_PHONE|default:"+1 (234) 567-8900" }}</p>
-                            <small>Mon-Sat: 9AM - 6PM</small>
+                            <p>{{ COMPANY_PHONE|default:"+971 4 123 4567" }}</p>
+                            <small>Mon-Sat: 9AM - 9PM GST</small>
                         </div>
                     </div>
 
@@ -192,16 +192,14 @@
         <div class="footer-bottom-container">
             <div class="footer-copyright-premium">
                 <i class="fas fa-gem"></i>
-                <span>&copy; {% now "Y" %} {{ COMPANY_NAME|default:"Amira Jewelers" }}. All rights reserved.</span>
+                <span>&copy; {% now "Y" %} {{ COMPANY_NAME|default:"Amira Gold" }}. All rights reserved.</span>
             </div>
             <div class="footer-legal-links">
                 <a href="{% url 'dashboard:terms' %}">Terms</a>
                 <span class="separator">•</span>
                 <a href="{% url 'dashboard:privacy' %}">Privacy</a>
                 <span class="separator">•</span>
-                <a href="#">Sitemap</a>
-                <span class="separator">•</span>
-                <a href="#">Accessibility</a>
+                <a href="{% url 'dashboard:faq' %}">Help</a>
             </div>
         </div>
     </div>
@@ -755,3 +753,61 @@
     }
 }
 </style>
+
+<!-- Newsletter Form JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('newsletter-form');
+    const emailInput = document.getElementById('newsletter-email');
+    const btn = document.getElementById('newsletter-btn');
+    const messageEl = document.getElementById('newsletter-message');
+    
+    if (form) {
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = emailInput.value.trim();
+            if (!email) return;
+            
+            // Show loading state
+            const originalBtnHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+            
+            try {
+                const response = await fetch('/shop/api/newsletter-signup/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: email })
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    messageEl.innerHTML = '✅ ' + data.message;
+                    messageEl.style.color = '#4CAF50';
+                    emailInput.value = '';
+                } else {
+                    messageEl.innerHTML = '❌ ' + data.message;
+                    messageEl.style.color = '#f44336';
+                }
+            } catch (error) {
+                messageEl.innerHTML = '❌ Something went wrong. Please try again.';
+                messageEl.style.color = '#f44336';
+            }
+            
+            // Reset button
+            btn.innerHTML = originalBtnHtml;
+            btn.disabled = false;
+            
+            // Reset message after 5 seconds
+            setTimeout(() => {
+                messageEl.innerHTML = '🔒 100% privacy protected. Unsubscribe anytime.';
+                messageEl.style.color = '';
+            }, 5000);
+        });
+    }
+});
+</script>
