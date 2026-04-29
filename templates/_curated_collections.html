@@ -1,6 +1,6 @@
 {% load static %}
 {% load product_tags %}
-<!-- Shop by Collection - Product Card Style -->
+<!-- Shop by Collection - Product Card Style with Auto-Rotating Images -->
 <section class="py-5 bg-light">
     <div class="container">
         <div class="text-center mb-5">
@@ -22,15 +22,15 @@
             <div class="row g-4">
                 {% for product in wedding_products|slice:":4" %}
                 <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                    <div class="card border-0 shadow-sm h-100 collection-card" style="border-radius: 15px; overflow: hidden;">
                         <a href="{% url 'shop:product_detail' product.slug %}" style="text-decoration: none; color: inherit;">
-                            <div class="position-relative">
+                            <div class="position-relative rotating-image-container" data-collection="wedding" data-index="{{ forloop.counter0 }}">
                                 {% if product.gallery_images.first %}
-                                    <img src="{{ product.gallery_images.first.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;" loading="lazy">
+                                    <img src="{{ product.gallery_images.first.image.url }}" class="card-img-top rotating-image" alt="{{ product.name }}" style="height: 280px; object-fit: cover;" loading="lazy">
                                 {% elif product.image %}
-                                    <img src="{{ product.image|product_image_url }}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;" loading="lazy">
+                                    <img src="{{ product.image|product_image_url }}" class="card-img-top rotating-image" alt="{{ product.name }}" style="height: 280px; object-fit: cover;" loading="lazy">
                                 {% else %}
-                                    <img src="{% static 'products/new_gold_42.jpg' %}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;">
+                                    <img src="{% static 'products/new_gold_01.jpg' %}" class="card-img-top rotating-image" alt="{{ product.name }}" style="height: 280px; object-fit: cover;">
                                 {% endif %}
                                 <span class="badge bg-warning text-dark" style="position: absolute; top: 10px; left: 10px;">TRENDING</span>
                             </div>
@@ -45,6 +45,21 @@
                         </a>
                     </div>
                 </div>
+                {% empty %}
+                <!-- Fallback cards with rotating images -->
+                {% for i in "0123" %}
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="card border-0 shadow-sm h-100 collection-card" style="border-radius: 15px; overflow: hidden;">
+                        <div class="position-relative rotating-image-container" data-collection="wedding" data-index="{{ forloop.counter0 }}">
+                            <img src="{% static 'products/new_gold_0'|add:forloop.counter|add:'.jpg' %}" class="card-img-top rotating-image" alt="Wedding Gold Jewelry" style="height: 280px; object-fit: cover;">
+                            <span class="badge bg-warning text-dark" style="position: absolute; top: 10px; left: 10px;">TRENDING</span>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title text-truncate mb-2">Premium Wedding Gold</h6>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
                 {% endfor %}
             </div>
         </div>
@@ -63,15 +78,15 @@
             <div class="row g-4">
                 {% for product in luxury_products|slice:":4" %}
                 <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                    <div class="card border-0 shadow-sm h-100 collection-card" style="border-radius: 15px; overflow: hidden;">
                         <a href="{% url 'shop:product_detail' product.slug %}" style="text-decoration: none; color: inherit;">
-                            <div class="position-relative">
+                            <div class="position-relative rotating-image-container" data-collection="luxury" data-index="{{ forloop.counter0 }}">
                                 {% if product.gallery_images.first %}
-                                    <img src="{{ product.gallery_images.first.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;" loading="lazy">
+                                    <img src="{{ product.gallery_images.first.image.url }}" class="card-img-top rotating-image" alt="{{ product.name }}" style="height: 280px; object-fit: cover;" loading="lazy">
                                 {% elif product.image %}
-                                    <img src="{{ product.image|product_image_url }}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;" loading="lazy">
+                                    <img src="{{ product.image|product_image_url }}" class="card-img-top rotating-image" alt="{{ product.name }}" style="height: 280px; object-fit: cover;" loading="lazy">
                                 {% else %}
-                                    <img src="{% static 'products/new_gold_42.jpg' %}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;">
+                                    <img src="{% static 'products/new_gold_10.jpg' %}" class="card-img-top rotating-image" alt="{{ product.name }}" style="height: 280px; object-fit: cover;">
                                 {% endif %}
                                 <span class="badge" style="position: absolute; top: 10px; left: 10px; background: #D4AF37; color: #1a1a1a;">PREMIUM</span>
                             </div>
@@ -86,6 +101,20 @@
                         </a>
                     </div>
                 </div>
+                {% empty %}
+                {% for i in "0123" %}
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="card border-0 shadow-sm h-100 collection-card" style="border-radius: 15px; overflow: hidden;">
+                        <div class="position-relative rotating-image-container" data-collection="luxury" data-index="{{ forloop.counter0 }}">
+                            <img src="{% static 'products/new_gold_1'|add:forloop.counter|add:'.jpg' %}" class="card-img-top rotating-image" alt="Luxury Gold Jewelry" style="height: 280px; object-fit: cover;">
+                            <span class="badge" style="position: absolute; top: 10px; left: 10px; background: #D4AF37; color: #1a1a1a;">PREMIUM</span>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title text-truncate mb-2">Luxury Gold Piece</h6>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
                 {% endfor %}
             </div>
         </div>
@@ -104,15 +133,15 @@
             <div class="row g-4">
                 {% for product in sale_products|slice:":4" %}
                 <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                    <div class="card border-0 shadow-sm h-100 collection-card" style="border-radius: 15px; overflow: hidden;">
                         <a href="{% url 'shop:product_detail' product.slug %}" style="text-decoration: none; color: inherit;">
-                            <div class="position-relative">
+                            <div class="position-relative rotating-image-container" data-collection="sale" data-index="{{ forloop.counter0 }}">
                                 {% if product.gallery_images.first %}
-                                    <img src="{{ product.gallery_images.first.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;" loading="lazy">
+                                    <img src="{{ product.gallery_images.first.image.url }}" class="card-img-top rotating-image" alt="{{ product.name }}" style="height: 280px; object-fit: cover;" loading="lazy">
                                 {% elif product.image %}
-                                    <img src="{{ product.image|product_image_url }}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;" loading="lazy">
+                                    <img src="{{ product.image|product_image_url }}" class="card-img-top rotating-image" alt="{{ product.name }}" style="height: 280px; object-fit: cover;" loading="lazy">
                                 {% else %}
-                                    <img src="{% static 'products/new_gold_42.jpg' %}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;">
+                                    <img src="{% static 'products/new_gold_20.jpg' %}" class="card-img-top rotating-image" alt="{{ product.name }}" style="height: 280px; object-fit: cover;">
                                 {% endif %}
                                 <span class="badge bg-danger" style="position: absolute; top: 10px; left: 10px;">50% OFF</span>
                             </div>
@@ -127,6 +156,20 @@
                         </a>
                     </div>
                 </div>
+                {% empty %}
+                {% for i in "0123" %}
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="card border-0 shadow-sm h-100 collection-card" style="border-radius: 15px; overflow: hidden;">
+                        <div class="position-relative rotating-image-container" data-collection="sale" data-index="{{ forloop.counter0 }}">
+                            <img src="{% static 'products/new_gold_2'|add:forloop.counter|add:'.jpg' %}" class="card-img-top rotating-image" alt="Sale Gold Jewelry" style="height: 280px; object-fit: cover;">
+                            <span class="badge bg-danger" style="position: absolute; top: 10px; left: 10px;">50% OFF</span>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title text-truncate mb-2">Sale Gold Piece</h6>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
                 {% endfor %}
             </div>
         </div>
@@ -145,15 +188,15 @@
             <div class="row g-4">
                 {% for product in mens_products|slice:":4" %}
                 <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="card border-0 shadow-sm h-100" style="border-radius: 15px; overflow: hidden;">
+                    <div class="card border-0 shadow-sm h-100 collection-card" style="border-radius: 15px; overflow: hidden;">
                         <a href="{% url 'shop:product_detail' product.slug %}" style="text-decoration: none; color: inherit;">
-                            <div class="position-relative">
+                            <div class="position-relative rotating-image-container" data-collection="mens" data-index="{{ forloop.counter0 }}">
                                 {% if product.gallery_images.first %}
-                                    <img src="{{ product.gallery_images.first.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;" loading="lazy">
+                                    <img src="{{ product.gallery_images.first.image.url }}" class="card-img-top rotating-image" alt="{{ product.name }}" style="height: 280px; object-fit: cover;" loading="lazy">
                                 {% elif product.image %}
-                                    <img src="{{ product.image|product_image_url }}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;" loading="lazy">
+                                    <img src="{{ product.image|product_image_url }}" class="card-img-top rotating-image" alt="{{ product.name }}" style="height: 280px; object-fit: cover;" loading="lazy">
                                 {% else %}
-                                    <img src="{% static 'products/new_gold_42.jpg' %}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;">
+                                    <img src="{% static 'products/new_gold_30.jpg' %}" class="card-img-top rotating-image" alt="{{ product.name }}" style="height: 280px; object-fit: cover;">
                                 {% endif %}
                                 <span class="badge bg-dark" style="position: absolute; top: 10px; left: 10px;">POPULAR</span>
                             </div>
@@ -168,8 +211,109 @@
                         </a>
                     </div>
                 </div>
+                {% empty %}
+                {% for i in "0123" %}
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="card border-0 shadow-sm h-100 collection-card" style="border-radius: 15px; overflow: hidden;">
+                        <div class="position-relative rotating-image-container" data-collection="mens" data-index="{{ forloop.counter0 }}">
+                            <img src="{% static 'products/new_gold_3'|add:forloop.counter|add:'.jpg' %}" class="card-img-top rotating-image" alt="Men's Gold Jewelry" style="height: 280px; object-fit: cover;">
+                            <span class="badge bg-dark" style="position: absolute; top: 10px; left: 10px;">POPULAR</span>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title text-truncate mb-2">Men's Gold Piece</h6>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
                 {% endfor %}
             </div>
         </div>
     </div>
 </section>
+
+<!-- Collection Image Rotation Script -->
+<script>
+(function() {
+    // Image pools for each collection (using our new gold images)
+    const collectionImages = {
+        wedding: [
+            '/static/products/new_gold_01.jpg', '/static/products/new_gold_02.jpg', '/static/products/new_gold_03.jpg',
+            '/static/products/new_gold_04.jpg', '/static/products/new_gold_05.jpg', '/static/products/new_gold_06.jpg',
+            '/static/products/new_gold_07.jpg', '/static/products/new_gold_08.jpg', '/static/products/new_gold_09.jpg',
+            '/static/products/new_gold_10.jpg', '/static/products/new_gold_11.jpg', '/static/products/new_gold_12.jpg'
+        ],
+        luxury: [
+            '/static/products/new_gold_13.jpg', '/static/products/new_gold_14.jpg', '/static/products/new_gold_15.jpg',
+            '/static/products/new_gold_16.jpg', '/static/products/new_gold_17.jpg', '/static/products/new_gold_18.jpg',
+            '/static/products/new_gold_19.jpg', '/static/products/new_gold_20.jpg', '/static/products/new_gold_21.jpg',
+            '/static/products/new_gold_22.jpg', '/static/products/new_gold_23.jpg', '/static/products/new_gold_24.jpg'
+        ],
+        sale: [
+            '/static/products/new_gold_25.jpg', '/static/products/new_gold_26.jpg', '/static/products/new_gold_27.jpg',
+            '/static/products/new_gold_28.jpg', '/static/products/new_gold_29.jpg', '/static/products/new_gold_30.jpg',
+            '/static/products/new_gold_31.jpg', '/static/products/new_gold_32.jpg', '/static/products/new_gold_33.jpg',
+            '/static/products/new_gold_34.jpg', '/static/products/new_gold_35.jpg', '/static/products/new_gold_36.jpg'
+        ],
+        mens: [
+            '/static/products/new_gold_37.jpg', '/static/products/new_gold_38.jpg', '/static/products/new_gold_39.jpg',
+            '/static/products/new_gold_40.jpg', '/static/products/new_gold_41.jpg', '/static/products/new_gold_42.jpg',
+            '/static/products/new_gold_43.jpg', '/static/products/new_gold_44.jpg', '/static/products/new_gold_45.jpg',
+            '/static/products/new_gold_46.jpg', '/static/products/new_gold_47.jpg', '/static/products/new_gold_48.jpg'
+        ],
+        featured: [
+            '/static/products/new_gold_49.jpg', '/static/products/new_gold_50.jpg', '/static/products/new_gold_51.jpg',
+            '/static/products/new_gold_52.jpg', '/static/products/new_gold_53.jpg', '/static/products/new_gold_54.jpg',
+            '/static/products/new_gold_55.jpg', '/static/products/new_gold_56.jpg', '/static/products/new_gold_57.jpg',
+            '/static/products/new_gold_01.jpg', '/static/products/new_gold_02.jpg', '/static/products/new_gold_03.jpg'
+        ],
+        category: [
+            '/static/products/new_gold_04.jpg', '/static/products/new_gold_14.jpg', '/static/products/new_gold_24.jpg',
+            '/static/products/new_gold_34.jpg', '/static/products/new_gold_44.jpg', '/static/products/new_gold_54.jpg',
+            '/static/products/new_gold_05.jpg', '/static/products/new_gold_15.jpg', '/static/products/new_gold_25.jpg',
+            '/static/products/new_gold_35.jpg', '/static/products/new_gold_45.jpg', '/static/products/new_gold_55.jpg'
+        ]
+    };
+    
+    // Track current image index for each container
+    const currentIndices = {};
+    
+    function rotateImages() {
+        document.querySelectorAll('.rotating-image-container').forEach(container => {
+            const collection = container.dataset.collection;
+            const cardIndex = container.dataset.index;
+            const key = `${collection}-${cardIndex}`;
+            
+            if (!collectionImages[collection]) return;
+            
+            const images = collectionImages[collection];
+            if (!currentIndices[key]) {
+                currentIndices[key] = parseInt(cardIndex) || 0;
+            }
+            
+            // Move to next image
+            currentIndices[key] = (currentIndices[key] + 1) % images.length;
+            
+            const img = container.querySelector('.rotating-image');
+            if (img) {
+                // Fade out
+                img.style.transition = 'opacity 0.5s ease';
+                img.style.opacity = '0';
+                
+                setTimeout(() => {
+                    img.src = images[currentIndices[key]];
+                    img.style.opacity = '1';
+                }, 500);
+            }
+        });
+    }
+    
+    // Rotate images every 2 minutes (120000ms)
+    setInterval(rotateImages, 120000);
+    
+    // Also preload images
+    Object.values(collectionImages).flat().forEach(src => {
+        const img = new Image();
+        img.src = src;
+    });
+})();
+</script>
