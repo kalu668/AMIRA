@@ -1,0 +1,974 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <title>@amira_aldahab | TikTok</title>
+    <link rel="icon" href="https://sf16-scmcdn-sg.ibytedtos.com/goofy/tiktok/web/node/_next/static/images/favicon-32x32.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* TikTok Exact Colors */
+        :root {
+            --tiktok-black: #000000;
+            --tiktok-dark: #121212;
+            --tiktok-gray: #1f1f1f;
+            --tiktok-gray-light: #2f2f2f;
+            --tiktok-white: #ffffff;
+            --tiktok-pink: #fe2c55;
+            --tiktok-cyan: #25f4ee;
+            --tiktok-text-secondary: rgba(255,255,255,0.75);
+            --tiktok-text-tertiary: rgba(255,255,255,0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--tiktok-black);
+            color: var(--tiktok-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* TikTok App Header */
+        .tiktok-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 44px;
+            background: var(--tiktok-black);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            z-index: 1000;
+        }
+
+        .header-back {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--tiktok-white);
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        .header-title {
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        .header-actions a {
+            color: var(--tiktok-white);
+            font-size: 20px;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            padding-top: 60px;
+            padding-bottom: 16px;
+            background: var(--tiktok-black);
+        }
+
+        .profile-top {
+            display: flex;
+            padding: 16px;
+            align-items: flex-start;
+        }
+
+        .profile-avatar-container {
+            position: relative;
+            margin-right: 20px;
+        }
+
+        .profile-avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .profile-badge {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 24px;
+            height: 24px;
+            background: var(--tiktok-cyan);
+            border-radius: 50%;
+            border: 2px solid var(--tiktok-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-badge i {
+            font-size: 10px;
+            color: var(--tiktok-black);
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-username {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-handle {
+            font-size: 14px;
+            color: var(--tiktok-text-secondary);
+        }
+
+        /* Stats Row */
+        .profile-stats {
+            display: flex;
+            padding: 16px;
+            border-bottom: 0.5px solid var(--tiktok-gray-light);
+        }
+
+        .stat-item {
+            flex: 1;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--tiktok-text-secondary);
+            margin-top: 2px;
+        }
+
+        /* Action Buttons */
+        .profile-actions {
+            display: flex;
+            padding: 16px;
+            gap: 8px;
+        }
+
+        .btn-follow {
+            flex: 1;
+            height: 48px;
+            background: var(--tiktok-pink);
+            color: var(--tiktok-white);
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-message {
+            width: 48px;
+            height: 48px;
+            background: var(--tiktok-gray);
+            border: none;
+            border-radius: 4px;
+            color: var(--tiktok-white);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .btn-dropdown {
+            width: 48px;
+            height: 48px;
+            background: var(--tiktok-gray);
+            border: none;
+            border-radius: 4px;
+            color: var(--tiktok-white);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* Bio Section */
+        .profile-bio {
+            padding: 0 16px 16px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .bio-link {
+            color: var(--tiktok-white);
+            font-weight: 600;
+        }
+
+        /* Tabs */
+        .profile-tabs {
+            display: flex;
+            border-bottom: 0.5px solid var(--tiktok-gray-light);
+            position: sticky;
+            top: 44px;
+            background: var(--tiktok-black);
+            z-index: 100;
+        }
+
+        .tab-item {
+            flex: 1;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            color: var(--tiktok-text-secondary);
+            cursor: pointer;
+            position: relative;
+            border: none;
+            background: none;
+        }
+
+        .tab-item.active {
+            color: var(--tiktok-white);
+        }
+
+        .tab-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 44px;
+            height: 2px;
+            background: var(--tiktok-white);
+        }
+
+        /* Video Grid - Exact TikTok Style */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--tiktok-gray-light);
+        }
+
+        .video-item {
+            aspect-ratio: 9/12;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--tiktok-gray);
+        }
+
+        .video-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--tiktok-pink) 0%, var(--tiktok-cyan) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-placeholder i {
+            font-size: 32px;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .video-views {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--tiktok-white);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .video-views i {
+            font-size: 12px;
+        }
+
+        .video-pinned {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(0,0,0,0.5);
+            padding: 2px 6px;
+            border-radius: 2px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Full Screen Video Player */
+        .video-player {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--tiktok-black);
+            z-index: 2000;
+            flex-direction: column;
+        }
+
+        .video-player.active {
+            display: flex;
+        }
+
+        .player-header {
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+        }
+
+        .player-close {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            color: var(--tiktok-white);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .player-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 0;
+        }
+
+        .player-video-container {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Video Side Actions - TikTok Style */
+        .video-actions {
+            position: absolute;
+            right: 12px;
+            bottom: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            background: none;
+            border: none;
+            color: var(--tiktok-white);
+            cursor: pointer;
+        }
+
+        .action-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .action-count {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .action-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid var(--tiktok-white);
+            object-fit: cover;
+        }
+
+        .action-follow {
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--tiktok-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        /* Video Info Footer */
+        .video-info {
+            position: absolute;
+            left: 12px;
+            right: 80px;
+            bottom: 20px;
+        }
+
+        .video-username {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .video-description {
+            font-size: 14px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .video-music {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .music-icon {
+            font-size: 12px;
+        }
+
+        .music-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Swipe Navigation */
+        .swipe-nav {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-arrow {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            border-radius: 50%;
+            color: var(--tiktok-white);
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Bottom Tab Bar - Mobile */
+        .bottom-tabs {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: var(--tiktok-black);
+            display: flex;
+            align-items: center;
+            border-top: 0.5px solid var(--tiktok-gray-light);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        .bottom-tab {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            color: var(--tiktok-text-secondary);
+            text-decoration: none;
+            font-size: 10px;
+        }
+
+        .bottom-tab i {
+            font-size: 22px;
+        }
+
+        .bottom-tab.active {
+            color: var(--tiktok-white);
+        }
+
+        .tab-create {
+            width: 48px;
+            height: 32px;
+            background: linear-gradient(90deg, var(--tiktok-cyan), var(--tiktok-pink));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .tab-create::before {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: var(--tiktok-black);
+            border-radius: 6px;
+        }
+
+        .tab-create i {
+            position: relative;
+            z-index: 1;
+            font-size: 24px;
+            color: var(--tiktok-white);
+        }
+
+        /* Warning Banner */
+        .warning-banner {
+            background: var(--tiktok-gray);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 16px;
+            border-radius: 8px;
+        }
+
+        .warning-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--tiktok-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .warning-text {
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .warning-text strong {
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* Back to Site Button */
+        .back-to-site {
+            position: fixed;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--tiktok-pink);
+            color: var(--tiktok-white);
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(254, 44, 85, 0.4);
+        }
+
+        /* Scrollbar Hide */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            padding-bottom: 50px;
+        }
+
+        /* Desktop Adjustments */
+        @media (min-width: 768px) {
+            .tiktok-app {
+                max-width: 420px;
+                margin: 0 auto;
+                box-shadow: 0 0 50px rgba(0,0,0,0.5);
+                min-height: 100vh;
+            }
+            
+            .bottom-tabs {
+                max-width: 420px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .back-to-site {
+                bottom: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="tiktok-app">
+        <!-- TikTok Header -->
+        <div class="tiktok-header">
+            <a href="{% url 'home' %}" class="header-back">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <span class="header-title">amira_aldahab</span>
+            <div class="header-actions">
+                <a href="#"><i class="fas fa-bell"></i></a>
+                <a href="#"><i class="fas fa-ellipsis-h"></i></a>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="profile-section">
+            <div class="profile-top">
+                <div class="profile-avatar-container">
+                    <img src="{% static 'images/amira_logo.jpg' %}" class="profile-avatar" alt="Profile" onerror="this.src='https://p16-sign-sg.tiktokcdn.com/aweme/100x100/tos-alisg-avt-0068/default_avatar.jpeg'">
+                    <div class="profile-badge">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+                <div class="profile-info">
+                    <h1 class="profile-username">Amira Gold 👑</h1>
+                    <p class="profile-handle">@amira_aldahab</p>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <div class="stat-number">842</div>
+                    <div class="stat-label">Following</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1.2M</div>
+                    <div class="stat-label">Followers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">52.8M</div>
+                    <div class="stat-label">Likes</div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="profile-actions">
+                <a href="https://www.tiktok.com/@amira_aldahab" target="_blank" class="btn-follow">
+                    <i class="fab fa-tiktok"></i> Follow
+                </a>
+                <a href="{% url 'dashboard:contact' %}" class="btn-message">
+                    <i class="fas fa-comment-dots"></i>
+                </a>
+                <button class="btn-dropdown">
+                    <i class="fas fa-caret-down"></i>
+                </button>
+            </div>
+
+            <!-- Bio -->
+            <div class="profile-bio">
+                ✨ Premium Gold Jewelry<br>
+                💎 18K & 22K Authentic Gold | Dubai<br>
+                🌍 Worldwide Shipping<br>
+                🛒 <a href="{% url 'shop:product_list' %}" class="bio-link">Shop: amiragold.trade</a>
+            </div>
+        </div>
+
+        <!-- Warning Banner -->
+        <div class="warning-banner">
+            <div class="warning-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="warning-text">
+                <strong>⚠️ Official Account</strong>
+                Beware of impersonators. Only @amira_aldahab
+            </div>
+        </div>
+
+        <!-- Profile Tabs -->
+        <div class="profile-tabs">
+            <button class="tab-item active">
+                <i class="fas fa-th"></i>
+            </button>
+            <button class="tab-item">
+                <i class="fas fa-lock"></i>
+            </button>
+            <button class="tab-item">
+                <i class="fas fa-heart"></i>
+            </button>
+        </div>
+
+        <!-- Video Grid -->
+        <div class="video-grid" id="videoGrid">
+            <!-- Videos will be generated by JavaScript -->
+        </div>
+
+        <!-- Bottom Tab Bar -->
+        <div class="bottom-tabs">
+            <a href="{% url 'home' %}" class="bottom-tab">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="{% url 'shop:product_list' %}" class="bottom-tab">
+                <i class="fas fa-search"></i>
+                <span>Shop</span>
+            </a>
+            <a href="{% url 'shop:product_list' %}" class="bottom-tab">
+                <div class="tab-create">
+                    <i class="fas fa-plus"></i>
+                </div>
+            </a>
+            <a href="{% url 'dashboard:contact' %}" class="bottom-tab">
+                <i class="fas fa-comment-dots"></i>
+                <span>Inbox</span>
+            </a>
+            <a href="#" class="bottom-tab active">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </div>
+
+        <!-- Back to Main Site -->
+        <a href="{% url 'home' %}" class="back-to-site">
+            <i class="fas fa-gem"></i> Visit Amira Gold Shop
+        </a>
+    </div>
+
+    <!-- Full Screen Video Player -->
+    <div class="video-player" id="videoPlayer">
+        <div class="player-header">
+            <button class="player-close" onclick="closePlayer()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="player-content">
+            <div class="player-video-container" id="playerContainer">
+                <!-- Video embed loads here -->
+            </div>
+        </div>
+
+        <!-- Video Info -->
+        <div class="video-info">
+            <div class="video-username">@amira_aldahab</div>
+            <div class="video-description">✨ Premium Gold Jewelry | Dubai #gold #jewelry #luxury #amiragold</div>
+            <div class="video-music">
+                <i class="fas fa-music music-icon"></i>
+                <span class="music-text">Original Sound - Amira Gold</span>
+            </div>
+        </div>
+
+        <!-- Side Actions -->
+        <div class="video-actions">
+            <button class="action-btn" style="position: relative;">
+                <img src="{% static 'images/amira_logo.jpg' %}" class="action-avatar" alt="" onerror="this.src='https://p16-sign-sg.tiktokcdn.com/aweme/100x100/tos-alisg-avt-0068/default_avatar.jpeg'">
+                <span class="action-follow">+</span>
+            </button>
+            <button class="action-btn">
+                <span class="action-icon"><i class="fas fa-heart"></i></span>
+                <span class="action-count">125K</span>
+            </button>
+            <button class="action-btn">
+                <span class="action-icon"><i class="fas fa-comment-dots"></i></span>
+                <span class="action-count">1,234</span>
+            </button>
+            <button class="action-btn">
+                <span class="action-icon"><i class="fas fa-bookmark"></i></span>
+                <span class="action-count">8,567</span>
+            </button>
+            <button class="action-btn">
+                <span class="action-icon"><i class="fas fa-share"></i></span>
+                <span class="action-count">Share</span>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <div class="swipe-nav">
+            <button class="nav-arrow" onclick="prevVideo()"><i class="fas fa-chevron-up"></i></button>
+            <button class="nav-arrow" onclick="nextVideo()"><i class="fas fa-chevron-down"></i></button>
+        </div>
+    </div>
+
+    <script>
+        // Video data
+        const videos = [
+            { id: '7634037731634498836', views: '156K' },
+            { id: '7634008786360929557', views: '89K' },
+            { id: '7633952724005965077', views: '234K' },
+            { id: '7633902030381272341', views: '67K' },
+            { id: '7633889768622820629', views: '445K' },
+            { id: '7633863100084833556', views: '123K' },
+            { id: '7633835698046389524', views: '78K' },
+            { id: '7633809270336900372', views: '92K' },
+            { id: '7633775211967434005', views: '201K' },
+            { id: '7633626969275485461', views: '167K' },
+            { id: '7633593917811739924', views: '54K' },
+            { id: '7633564170054602005', views: '312K' },
+            { id: '7633537067707911445', views: '98K' },
+            { id: '7633502474908749076', views: '145K' },
+            { id: '7633481984857197844', views: '76K' },
+            { id: '7633466689300040980', views: '189K' },
+            { id: '7633441170525424917', views: '223K' },
+            { id: '7633422422997306645', views: '67K' },
+            { id: '7633316333588991252', views: '134K' },
+            { id: '7633154091073490196', views: '278K' },
+            { id: '7633142783741660436', views: '91K' },
+            { id: '7633130374960385300', views: '156K' },
+            { id: '7633109907117477141', views: '203K' },
+            { id: '7633087894810283284', views: '87K' },
+            { id: '7633068289601719572', views: '345K' },
+            { id: '7633029084695727380', views: '112K' },
+            { id: '7632844827587022101', views: '78K' },
+            { id: '7632789670509710612', views: '198K' },
+            { id: '7632770747198442773', views: '267K' },
+            { id: '7632728230180506901', views: '143K' },
+            { id: '7632687325423635732', views: '89K' },
+            { id: '7632492244808846612', views: '176K' },
+            { id: '7632467349198671124', views: '234K' },
+            { id: '7632426899507121429', views: '98K' },
+            { id: '7632408369151888661', views: '167K' },
+            { id: '7632349056806800660', views: '289K' }
+        ];
+
+        let currentVideoIndex = 0;
+
+        // Generate video grid
+        function generateVideoGrid() {
+            const grid = document.getElementById('videoGrid');
+            grid.innerHTML = videos.map((video, index) => `
+                <div class="video-item" onclick="openPlayer(${index})">
+                    <div class="video-placeholder">
+                        <i class="fab fa-tiktok"></i>
+                    </div>
+                    ${index < 3 ? '<div class="video-pinned"><i class="fas fa-thumbtack"></i> Pinned</div>' : ''}
+                    <div class="video-views">
+                        <i class="fas fa-play"></i> ${video.views}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Open video player
+        function openPlayer(index) {
+            currentVideoIndex = index;
+            loadVideoEmbed(videos[index].id);
+            document.getElementById('videoPlayer').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close video player
+        function closePlayer() {
+            document.getElementById('videoPlayer').classList.remove('active');
+            document.getElementById('playerContainer').innerHTML = '';
+            document.body.style.overflow = '';
+        }
+
+        // Load video embed
+        function loadVideoEmbed(videoId) {
+            const container = document.getElementById('playerContainer');
+            container.innerHTML = `
+                <blockquote class="tiktok-embed" 
+                    cite="https://www.tiktok.com/@amira_aldahab/video/${videoId}" 
+                    data-video-id="${videoId}"
+                    style="max-width: 325px; min-width: 288px;">
+                    <section>
+                        <a target="_blank" href="https://www.tiktok.com/@amira_aldahab/video/${videoId}">Loading...</a>
+                    </section>
+                </blockquote>
+            `;
+            
+            // Load TikTok embed script
+            const script = document.createElement('script');
+            script.src = 'https://www.tiktok.com/embed.js';
+            script.async = true;
+            document.body.appendChild(script);
+        }
+
+        // Navigate videos
+        function prevVideo() {
+            currentVideoIndex = (currentVideoIndex - 1 + videos.length) % videos.length;
+            loadVideoEmbed(videos[currentVideoIndex].id);
+        }
+
+        function nextVideo() {
+            currentVideoIndex = (currentVideoIndex + 1) % videos.length;
+            loadVideoEmbed(videos[currentVideoIndex].id);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('videoPlayer').classList.contains('active')) return;
+            if (e.key === 'Escape') closePlayer();
+            if (e.key === 'ArrowUp') prevVideo();
+            if (e.key === 'ArrowDown') nextVideo();
+        });
+
+        // Touch swipe detection
+        let touchStartY = 0;
+        document.getElementById('videoPlayer').addEventListener('touchstart', (e) => {
+            touchStartY = e.touches[0].clientY;
+        });
+
+        document.getElementById('videoPlayer').addEventListener('touchend', (e) => {
+            const touchEndY = e.changedTouches[0].clientY;
+            const diff = touchStartY - touchEndY;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) nextVideo();
+                else prevVideo();
+            }
+        });
+
+        // Initialize
+        generateVideoGrid();
+    </script>
+</body>
+</html>

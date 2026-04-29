@@ -151,8 +151,8 @@ def certificate(request):
 
 
 def tiktok(request):
-    """TikTok page with embedded profile and videos"""
-    return render(request, 'dashboard/tiktok.html')
+    """TikTok app-style page with embedded profile and videos"""
+    return render(request, 'dashboard/tiktok_app.html')
 
 
 @login_required
