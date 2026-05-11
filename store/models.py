@@ -106,6 +106,7 @@ class Product(models.Model):
     image_9 = models.ImageField(upload_to='products/', blank=True, null=True)
     image_10 = models.ImageField(upload_to='products/', blank=True, null=True)
     video = models.FileField(upload_to='products/videos/', blank=True, null=True)
+    youtube_video_id = models.CharField(max_length=20, blank=True, null=True, help_text="YouTube video ID (e.g., dQw4w9WgXcQ)")
     
     # Status
     availability = models.CharField(max_length=20, choices=AVAILABILITY_CHOICES, default='in_stock')
@@ -242,16 +243,6 @@ class Product(models.Model):
         """Increment purchase count"""
         self.purchases += 1
         self.save(update_fields=['purchases'])
-    
-    def get_all_images(self):
-        """Get list of all product images (non-null images only)"""
-        images = []
-        for i in range(1, 11):
-            field_name = 'image' if i == 1 else f'image_{i}'
-            img = getattr(self, field_name, None)
-            if img:
-                images.append(img)
-        return images
 
 
 class Wishlist(models.Model):
@@ -402,12 +393,13 @@ class Order(models.Model):
             import string
             self.order_number = 'AMN' + ''.join(random.choices(string.digits, k=8))
         
-        # Set final payment due date if using deposit plan
-        if self.payment_plan == 'deposit' and not self.final_payment_due_date:
+        super().save(*args, **kwargs)
+        
+        # Set final payment due date if using deposit plan (after save so created_at is set)
+        if self.payment_plan == 'deposit' and not self.final_payment_due_date and self.created_at:
             from datetime import timedelta
             self.final_payment_due_date = self.created_at + timedelta(days=7)
-        
-        super().save(*args, **kwargs)
+            super().save(update_fields=['final_payment_due_date'])
     
     @property
     def deposit_amount(self):
