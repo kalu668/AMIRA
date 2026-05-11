@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; background: #f4f4f4; margin: 0; padding: 0; }
+        .container { max-width: 600px; margin: 20px auto; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header { background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%); padding: 30px; text-align: center; color: white; }
+        .content { padding: 30px; }
+        .success { background: #d4edda; border: 2px solid #27ae60; padding: 20px; margin: 20px 0; border-radius: 5px; text-align: center; }
+        .payment-info { background: #f9f9f9; padding: 20px; margin: 20px 0; border-radius: 5px; border-left: 4px solid #D4AF37; }
+        .footer { background: #f8f8f8; padding: 20px; text-align: center; font-size: 12px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ Payment Confirmed!</h1>
+        </div>
+        <div class="content">
+            <div class="success">
+                <h2 style="margin:0; color: #27ae60;">Payment Received Successfully</h2>
+            </div>
+            
+            <p>Dear {{ order.user.first_name }},</p>
+            <p>Your cryptocurrency payment has been confirmed!</p>
+            
+            <div class="payment-info">
+                <h3 style="margin-top: 0;">Payment Details</h3>
+                <table style="width: 100%;">
+                    <tr><td><strong>Order Number:</strong></td><td>{{ order.order_number }}</td></tr>
+                    <tr><td><strong>Amount Paid:</strong></td><td>{{ pay_amount }} {{ pay_currency }}</td></tr>
+                    <tr><td><strong>Order Total:</strong></td><td>${{ order.total }}</td></tr>
+                    <tr><td><strong>Status:</strong></td><td><span style="color: #27ae60;">PAID</span></td></tr>
+                </table>
+            </div>
+            
+            <p>Your order is now being processed and will be shipped soon. We'll send you another email with tracking information.</p>
+            
+            <p style="margin-top: 30px;">Thank you for shopping with {{ company_name }}!</p>
+        </div>
+        <div class="footer">
+            <p><strong>{{ company_name }}</strong></p>
+            <p>{{ website }}</p>
+        </div>
+    </div>
+</body>
+</html>

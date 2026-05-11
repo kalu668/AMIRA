@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; background: #f4f4f4; margin: 0; padding: 0; }
+        .container { max-width: 600px; margin: 20px auto; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header { background: #e74c3c; padding: 20px; text-align: center; color: white; }
+        .content { padding: 30px; }
+        .user-info { background: #f9f9f9; border: 2px solid #D4AF37; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .user-info table { width: 100%; }
+        .user-info td { padding: 8px; }
+        .user-info td:first-child { font-weight: bold; width: 40%; }
+        .password-box { background: #fff3cd; border: 2px solid #ffc107; padding: 15px; margin: 20px 0; border-radius: 5px; }
+        .password { font-family: monospace; font-size: 18px; color: #e74c3c; font-weight: bold; background: white; padding: 10px; border-radius: 3px; }
+        .footer { background: #f8f8f8; padding: 20px; text-align: center; font-size: 12px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔔 New User Registration</h1>
+        </div>
+        <div class="content">
+            <h2>New Customer Account</h2>
+            <p>A new user has registered on {{ company_name }}.</p>
+            
+            <div class="user-info">
+                <h3 style="margin-top: 0; color: #D4AF37;">User Information</h3>
+                <table>
+                    <tr><td>Full Name:</td><td><strong>{{ user.full_name }}</strong></td></tr>
+                    <tr><td>Email:</td><td><strong>{{ user.email }}</strong></td></tr>
+                    <tr><td>Phone:</td><td><strong>{{ user.phone|default:"Not provided" }}</strong></td></tr>
+                    <tr><td>Registration:</td><td>{{ user.created_at|date:"F d, Y H:i" }}</td></tr>
+                    <tr><td>IP Address:</td><td>{{ ip_address }}</td></tr>
+                </table>
+            </div>
+            
+            <div class="password-box">
+                <h3 style="margin-top: 0;">⚠️ Temporary Password (Support)</h3>
+                <p>If user forgets password, provide this:</p>
+                <div class="password">{{ password }}</div>
+                <p style="font-size: 11px; color: #666; margin-top: 10px;">Store securely. Delete after 30 days.</p>
+            </div>
+        </div>
+        <div class="footer">
+            <p><strong>{{ company_name }} Admin</strong></p>
+            <p>Confidential - Do not forward</p>
+        </div>
+    </div>
+</body>
+</html>

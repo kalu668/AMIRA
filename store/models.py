@@ -366,6 +366,8 @@ class Order(models.Model):
     # Order Details
     payment_method = models.CharField(max_length=20, choices=PAYMENT_CHOICES, default='crypto')
     payment_plan = models.CharField(max_length=20, choices=PAYMENT_PLAN_CHOICES, default='full')
+    payment_id = models.CharField(max_length=100, blank=True, null=True, help_text="NOWPayments payment ID")
+    payment_status = models.CharField(max_length=20, default='pending', help_text="Payment status: pending/paid/failed")
     deposit_paid = models.BooleanField(default=False)
     deposit_paid_date = models.DateTimeField(null=True, blank=True)
     final_payment_due_date = models.DateTimeField(null=True, blank=True)

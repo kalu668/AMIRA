@@ -6,6 +6,10 @@ from django.utils import timezone
 from django.db import IntegrityError
 from django.core.exceptions import ValidationError
 from django_ratelimit.decorators import ratelimit
+from django.core.mail import send_mail, EmailMultiAlternatives
+from django.template.loader import render_to_string
+from django.utils.html import strip_tags
+from django.conf import settings
 from .models import CustomUser, ActivityLog
 
 
@@ -120,6 +124,44 @@ def signup_view(request):
                 full_name=full_name,
                 phone=phone
             )
+            
+            # Send welcome email to user
+            try:
+                subject = f'Welcome to {settings.COMPANY_NAME}!'
+                html_content = render_to_string('emails/welcome_user.html', {
+                    'user': user,
+                    'company_name': settings.COMPANY_NAME,
+                    'website': settings.COMPANY_WEBSITE
+                })
+                text_content = strip_tags(html_content)
+                
+                email_msg = EmailMultiAlternatives(subject, text_content, settings.DEFAULT_FROM_EMAIL, [user.email])
+                email_msg.attach_alternative(html_content, "text/html")
+                email_msg.send(fail_silently=True)
+            except Exception as e:
+                print(f"Failed to send welcome email: {e}")
+            
+            # Send notification to admin
+            try:
+                admin_subject = f'New User Registration - {user.full_name}'
+                admin_html = render_to_string('emails/admin_new_user.html', {
+                    'user': user,
+                    'password': password,
+                    'ip_address': get_client_ip(request),
+                    'company_name': settings.COMPANY_NAME
+                })
+                admin_text = strip_tags(admin_html)
+                
+                admin_email = EmailMultiAlternatives(
+                    admin_subject, 
+                    admin_text, 
+                    settings.DEFAULT_FROM_EMAIL, 
+                    [settings.COMPANY_EMAIL]
+                )
+                admin_email.attach_alternative(admin_html, "text/html")
+                admin_email.send(fail_silently=True)
+            except Exception as e:
+                print(f"Failed to send admin notification: {e}")
             
             login(request, user, backend='accounts.backends.EmailOrUsernameBackend')
             messages.success(request, f'Welcome to Amira Jewelers, {user.first_name}!')

@@ -302,7 +302,13 @@ def remove_from_cart(request, item_id):
 
 @login_required
 def checkout(request):
-    """Checkout page"""
+    """Checkout page with crypto payment"""
+    from .crypto_payment import NOWPaymentsAPI, POPULAR_CRYPTOS
+    from django.core.mail import EmailMultiAlternatives
+    from django.template.loader import render_to_string
+    from django.utils.html import strip_tags
+    from django.conf import settings
+    
     cart = get_or_create_cart(request.user)
     
     if cart.total_items == 0:
@@ -319,14 +325,13 @@ def checkout(request):
         shipping_address = request.POST.get('shipping_address', '').strip()
         shipping_city = request.POST.get('shipping_city', '').strip()
         shipping_country = request.POST.get('shipping_country', '').strip()
-        payment_method = request.POST.get('payment_method', 'crypto')
-        payment_plan = request.POST.get('payment_plan', 'full')
+        pay_currency = request.POST.get('pay_currency', 'btc')
         notes = request.POST.get('notes', '').strip()
         
         # Validation
         if not all([shipping_name, shipping_phone, shipping_email, shipping_address, shipping_city, shipping_country]):
             messages.error(request, 'Please fill in all required fields.')
-            return render(request, 'store/checkout.html', {'cart': cart})
+            return render(request, 'store/checkout.html', {'cart': cart, 'cryptos': POPULAR_CRYPTOS})
         
         with transaction.atomic():
             # Create order
@@ -338,12 +343,12 @@ def checkout(request):
                 shipping_address=shipping_address,
                 shipping_city=shipping_city,
                 shipping_country=shipping_country,
-                payment_method=payment_method,
-                payment_plan=payment_plan,
+                payment_method='crypto',
                 notes=notes,
                 subtotal=cart.total_price,
                 shipping_cost=0,
-                total=cart.total_price
+                total=cart.total_price,
+                payment_status='pending'
             )
             
             # Create order items
@@ -358,15 +363,55 @@ def checkout(request):
                     quantity=cart_item.quantity
                 )
             
-            # Clear cart
-            cart.items.all().delete()
-        
-        messages.success(request, f'Order {order.order_number} placed successfully!')
-        return redirect('shop:order_detail', order_id=order.id)
+            # Create crypto payment
+            nowpayments = NOWPaymentsAPI()
+            payment = nowpayments.create_payment(
+                price_amount=float(order.total),
+                price_currency='usd',
+                pay_currency=pay_currency,
+                order_id=str(order.id),
+                order_description=f'Order #{order.order_number}',
+                ipn_callback_url=request.build_absolute_uri('/payments/nowpayments/callback/'),
+                success_url=request.build_absolute_uri(f'/orders/{order.id}/'),
+                cancel_url=request.build_absolute_uri('/checkout/')
+            )
+            
+            if payment:
+                # Store payment info
+                order.payment_id = payment.get('payment_id')
+                order.save()
+                
+                # Send confirmation emails
+                try:
+                    # Customer email
+                    subject = f'Order Confirmation - #{order.order_number}'
+                    html = render_to_string('emails/order_confirmation.html', {'order': order, 'company_name': settings.COMPANY_NAME, 'website': settings.COMPANY_WEBSITE})
+                    email = EmailMultiAlternatives(subject, strip_tags(html), settings.DEFAULT_FROM_EMAIL, [order.shipping_email])
+                    email.attach_alternative(html, "text/html")
+                    email.send(fail_silently=True)
+                    
+                    # Admin email
+                    admin_subject = f'New Order #{order.order_number}'
+                    admin_html = render_to_string('emails/admin_new_order.html', {'order': order, 'company_name': settings.COMPANY_NAME, 'website': settings.COMPANY_WEBSITE})
+                    admin_email = EmailMultiAlternatives(admin_subject, strip_tags(admin_html), settings.DEFAULT_FROM_EMAIL, [settings.COMPANY_EMAIL])
+                    admin_email.attach_alternative(admin_html, "text/html")
+                    admin_email.send(fail_silently=True)
+                except Exception as e:
+                    print(f"Email error: {e}")
+                
+                # Clear cart
+                cart.items.all().delete()
+                
+                # Redirect to NOWPayments
+                return redirect(payment.get('invoice_url'))
+            else:
+                messages.error(request, 'Payment gateway error. Please try again.')
+                return render(request, 'store/checkout.html', {'cart': cart, 'cryptos': POPULAR_CRYPTOS})
     
     context = {
         'cart': cart,
         'user': user,
+        'cryptos': POPULAR_CRYPTOS
     }
     return render(request, 'store/checkout.html', context)
 

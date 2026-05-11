@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; background: #f4f4f4; margin: 0; padding: 0; }
+        .container { max-width: 600px; margin: 20px auto; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header { background: #2c3e50; padding: 20px; text-align: center; color: white; }
+        .content { padding: 30px; }
+        .order-id { font-size: 24px; color: #e74c3c; font-weight: bold; margin: 20px 0; }
+        .customer-info { background: #ecf0f1; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .customer-info table { width: 100%; }
+        .customer-info td { padding: 8px; }
+        .items { background: #fff; border: 2px solid #3498db; padding: 15px; margin: 20px 0; border-radius: 5px; }
+        .item { padding: 10px; border-bottom: 1px solid #eee; }
+        .total { font-size: 20px; font-weight: bold; color: #27ae60; text-align: right; margin-top: 15px; }
+        .footer { background: #f8f8f8; padding: 20px; text-align: center; font-size: 12px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛍️ New Order Received</h1>
+        </div>
+        <div class="content">
+            <h2>New Order Alert</h2>
+            <div class="order-id">Order #{{ order.order_number }}</div>
+            
+            <div class="customer-info">
+                <h3 style="margin-top: 0;">Customer Information</h3>
+                <table>
+                    <tr><td><strong>Name:</strong></td><td>{{ order.user.full_name }}</td></tr>
+                    <tr><td><strong>Email:</strong></td><td>{{ order.user.email }}</td></tr>
+                    <tr><td><strong>Phone:</strong></td><td>{{ order.user.phone|default:"Not provided" }}</td></tr>
+                    <tr><td><strong>Order Date:</strong></td><td>{{ order.created_at|date:"F d, Y H:i" }}</td></tr>
+                    <tr><td><strong>Payment Method:</strong></td><td>{{ order.payment_method|upper }}</td></tr>
+                    <tr><td><strong>Payment Status:</strong></td><td><span style="color: #27ae60;">{{ order.payment_status|upper }}</span></td></tr>
+                </table>
+            </div>
+            
+            <div class="items">
+                <h3 style="margin-top: 0;">Items:</h3>
+                {% for item in order.items.all %}
+                <div class="item">
+                    <strong>{{ item.product.name }}</strong><br>
+                    SKU: {{ item.product.id }}<br>
+                    Qty: {{ item.quantity }} × ${{ item.price }} = <strong>${{ item.get_total }}</strong>
+                </div>
+                {% endfor %}
+                <div class="total">Total: ${{ order.total_amount }}</div>
+            </div>
+            
+            <p><strong>Action Required:</strong> Process this order in the admin panel.</p>
+            <p>Login at: <a href="{{ website }}/admin/">{{ website }}/admin/</a></p>
+        </div>
+        <div class="footer">
+            <p><strong>{{ company_name }} Admin</strong></p>
+            <p>Automated notification</p>
+        </div>
+    </div>
+</body>
+</html>

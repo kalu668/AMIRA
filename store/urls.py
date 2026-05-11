@@ -1,34 +1,83 @@
+"""
+Store URL Configuration
+Well-organized URL patterns grouped by functionality.
+"""
 from django.urls import path
-from . import views
+from .views_refactored import (
+    # Product views
+    ProductListView,
+    CategoryDetailView,
+    ProductDetailView,
+    
+    # Wishlist views
+    WishlistView,
+    AddToWishlistView,
+    RemoveFromWishlistView,
+    
+    # Cart views
+    CartView,
+    AddToCartView,
+    UpdateCartItemView,
+    RemoveFromCartView,
+    CartCountView,
+    
+    # Checkout & Order views
+    CheckoutView,
+    OrderHistoryView,
+    OrderDetailView,
+    PaymentDetailsView,
+    
+    # Inquiry views
+    ProductInquiryView,
+)
 from .api_views import live_activities_api, gold_price_api, newsletter_signup
+from .payment_webhook import nowpayments_webhook, check_payment_status
 
 app_name = 'shop'
 
 urlpatterns = [
-    # API Endpoints
+    # -------------------------------------------------------------------------
+    # API ENDPOINTS
+    # -------------------------------------------------------------------------
     path('api/live-activities/', live_activities_api, name='live_activities_api'),
     path('api/gold-price/', gold_price_api, name='gold_price_api'),
     path('api/newsletter-signup/', newsletter_signup, name='newsletter_signup'),
     
-    # Store Pages
-    path('', views.product_list, name='product_list'),
-    path('category/<slug:slug>/', views.category_detail, name='category_detail'),
-    path('product/<slug:slug>/', views.product_detail, name='product_detail'),
-    path('wishlist/', views.wishlist_view, name='wishlist'),
-    path('wishlist/add/<uuid:product_id>/', views.add_to_wishlist, name='add_to_wishlist'),
-    path('wishlist/remove/<uuid:product_id>/', views.remove_from_wishlist, name='remove_from_wishlist'),
-    path('inquiry/<uuid:product_id>/', views.product_inquiry, name='product_inquiry'),
+    # -------------------------------------------------------------------------
+    # PAYMENT WEBHOOKS
+    # -------------------------------------------------------------------------
+    path('payments/nowpayments/callback/', nowpayments_webhook, name='nowpayments_webhook'),
+    path('payments/check-status/<uuid:order_id>/', check_payment_status, name='check_payment_status'),
     
-    # Cart
-    path('cart/', views.cart_view, name='cart'),
-    path('cart/add/<uuid:product_id>/', views.add_to_cart, name='add_to_cart'),
-    path('cart/update/<int:item_id>/', views.update_cart_item, name='update_cart_item'),
-    path('cart/remove/<int:item_id>/', views.remove_from_cart, name='remove_from_cart'),
-    path('cart/count/', views.cart_count, name='cart_count'),
-    path('payment-details/', views.payment_details, name='payment_details'),
+    # -------------------------------------------------------------------------
+    # PRODUCT PAGES
+    # -------------------------------------------------------------------------
+    path('', ProductListView.as_view(), name='product_list'),
+    path('category/<slug:slug>/', CategoryDetailView.as_view(), name='category_detail'),
+    path('product/<slug:slug>/', ProductDetailView.as_view(), name='product_detail'),
+    path('inquiry/<uuid:product_id>/', ProductInquiryView.as_view(), name='product_inquiry'),
     
-    # Checkout & Orders
-    path('checkout/', views.checkout, name='checkout'),
-    path('orders/', views.order_history, name='order_history'),
-    path('orders/<uuid:order_id>/', views.order_detail, name='order_detail'),
+    # -------------------------------------------------------------------------
+    # WISHLIST
+    # -------------------------------------------------------------------------
+    path('wishlist/', WishlistView.as_view(), name='wishlist'),
+    path('wishlist/add/<uuid:product_id>/', AddToWishlistView.as_view(), name='add_to_wishlist'),
+    path('wishlist/remove/<uuid:product_id>/', RemoveFromWishlistView.as_view(), name='remove_from_wishlist'),
+    
+    # -------------------------------------------------------------------------
+    # SHOPPING CART
+    # -------------------------------------------------------------------------
+    path('cart/', CartView.as_view(), name='cart'),
+    path('cart/add/<uuid:product_id>/', AddToCartView.as_view(), name='add_to_cart'),
+    path('cart/update/<int:item_id>/', UpdateCartItemView.as_view(), name='update_cart_item'),
+    path('cart/remove/<int:item_id>/', RemoveFromCartView.as_view(), name='remove_from_cart'),
+    path('cart/count/', CartCountView.as_view(), name='cart_count'),
+    
+    # -------------------------------------------------------------------------
+    # CHECKOUT & ORDERS
+    # -------------------------------------------------------------------------
+    path('checkout/', CheckoutView.as_view(), name='checkout'),
+    path('payment-details/', PaymentDetailsView.as_view(), name='payment_details'),
+    path('orders/', OrderHistoryView.as_view(), name='order_history'),
+    path('orders/<uuid:order_id>/', OrderDetailView.as_view(), name='order_detail'),
 ]
