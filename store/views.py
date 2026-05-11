@@ -8,7 +8,9 @@ from .models import Category, Product, Wishlist, ProductInquiry, Cart, CartItem,
 
 
 def product_list(request):
-    """List all products with filtering - PROTECTED: Login required"""
+    """List all products with advanced filtering - PROTECTED: Login required"""
+    from django.db.models import Q
+    
     # Redirect unauthenticated users to signup with context
     if not request.user.is_authenticated:
         messages.warning(request, 'Please create an account or login to browse our collection.')
@@ -17,41 +19,99 @@ def product_list(request):
     products = Product.objects.filter(is_active=True).select_related('category')
     categories = Category.objects.filter(is_active=True)
     
-    # Filtering
+    # Get filter parameters
     category_slug = request.GET.get('category')
-    collection = request.GET.get('collection')
-    sale = request.GET.get('sale')
+    search = request.GET.get('search', '').strip()
     karat = request.GET.get('karat')
+    gold_color = request.GET.get('gold_color')
+    style = request.GET.get('style')
+    min_price = request.GET.get('min_price')
+    max_price = request.GET.get('max_price')
+    min_weight = request.GET.get('min_weight')
+    max_weight = request.GET.get('max_weight')
+    availability = request.GET.get('availability')
     sort = request.GET.get('sort', '-created_at')
-    search = request.GET.get('search', '')
     
+    # Search query (name, description, tags)
+    if search:
+        products = products.filter(
+            Q(name__icontains=search) |
+            Q(description__icontains=search) |
+            Q(tags__icontains=search) |
+            Q(ai_tags__icontains=search)
+        )
+    
+    # Category filter
     if category_slug:
         products = products.filter(category__slug=category_slug)
     
-    # Handle collection filtering (by tags)
-    if collection:
-        products = products.filter(tags__icontains=collection)
-    
-    # Handle sale filtering
-    if sale:
-        products = products.filter(discount_price__isnull=False)
-    
+    # Karat filter
     if karat:
         products = products.filter(karat=karat)
-    if search:
-        products = products.filter(name__icontains=search)
+    
+    # Gold color filter
+    if gold_color:
+        products = products.filter(gold_color=gold_color)
+    
+    # Style filter
+    if style:
+        products = products.filter(style=style)
+    
+    # Price range filter
+    if min_price:
+        try:
+            products = products.filter(price__gte=float(min_price))
+        except ValueError:
+            pass
+    
+    if max_price:
+        try:
+            products = products.filter(price__lte=float(max_price))
+        except ValueError:
+            pass
+    
+    # Weight range filter
+    if min_weight:
+        try:
+            products = products.filter(weight_grams__gte=float(min_weight))
+        except ValueError:
+            pass
+    
+    if max_weight:
+        try:
+            products = products.filter(weight_grams__lte=float(max_weight))
+        except ValueError:
+            pass
+    
+    # Availability filter
+    if availability:
+        products = products.filter(availability=availability)
     
     # Sorting
-    valid_sorts = ['price', '-price', 'name', '-created_at', 'weight_grams']
-    if sort in valid_sorts:
+    sort_options = {
+        'price_low': 'price',
+        'price_high': '-price',
+        'name': 'name',
+        'newest': '-created_at',
+        'popular': '-views',
+        'weight_low': 'weight_grams',
+        'weight_high': '-weight_grams',
+    }
+    
+    if sort in sort_options:
+        products = products.order_by(sort_options[sort])
+    elif sort in ['price', '-price', 'name', '-created_at', 'weight_grams', '-views']:
         products = products.order_by(sort)
     
-    # Pagination for infinite scroll
-    paginator = Paginator(products, 12)
+    # Get filter counts for display
+    total_count = products.count()
+    
+    # Pagination
+    paginator = Paginator(products, 24)
     page = request.GET.get('page', 1)
     products_page = paginator.get_page(page)
     
-    # Handle AJAX requests for infinite scroll
+    # Handle AJAX requests for instant search
     if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
         products_html = []
         for product in products_page:
@@ -63,31 +123,66 @@ def product_list(request):
                 image_url = f'/static/images/products/{product.image}'
             
             products_html.append({
-                'id': product.id,
+                'id': str(product.id),
                 'name': product.name,
                 'slug': product.slug,
                 'category': product.category.name if product.category else '',
+                'karat': product.get_karat_display(),
+                'gold_color': product.get_gold_color_display(),
+                'weight': float(product.weight_grams),
                 'price': float(product.current_price),
                 'original_price': float(product.price) if product.has_discount else None,
                 'discount_percent': product.discount_percent if product.has_discount else 0,
                 'has_discount': product.has_discount,
+                'availability': product.availability,
                 'image_url': image_url,
+                'has_video': bool(product.youtube_video_id),
             })
         
         return JsonResponse({
+            'success': True,
             'products': products_html,
             'has_next': products_page.has_next(),
             'next_page': products_page.next_page_number() if products_page.has_next() else None,
-            'total_count': paginator.count,
+            'total_count': total_count,
+            'page': products_page.number,
+            'num_pages': paginator.num_pages,
         })
+    
+    # Get unique values for filter dropdowns
+    available_karats = Product.objects.filter(is_active=True).values_list('karat', flat=True).distinct()
+    available_colors = Product.objects.filter(is_active=True).values_list('gold_color', flat=True).distinct()
+    available_styles = Product.objects.filter(is_active=True).values_list('style', flat=True).distinct()
+    
+    # Get price and weight ranges
+    from django.db.models import Min, Max
+    price_range = Product.objects.filter(is_active=True).aggregate(Min('price'), Max('price'))
+    weight_range = Product.objects.filter(is_active=True).aggregate(Min('weight_grams'), Max('weight_grams'))
     
     context = {
         'products': products_page,
         'categories': categories,
+        'available_karats': available_karats,
+        'available_colors': available_colors,
+        'available_styles': available_styles,
+        'price_range': price_range,
+        'weight_range': weight_range,
+        'total_count': total_count,
+        # Current filters
         'current_category': category_slug,
-        'current_collection': collection,
+        'current_search': search,
         'current_karat': karat,
+        'current_gold_color': gold_color,
+        'current_style': style,
+        'current_min_price': min_price,
+        'current_max_price': max_price,
+        'current_min_weight': min_weight,
+        'current_max_weight': max_weight,
+        'current_availability': availability,
         'current_sort': sort,
+    }
+    
+    return render(request, 'store/product_list.html', context)
         'search_query': search,
         'is_sale': sale,
         'total_products': paginator.count,

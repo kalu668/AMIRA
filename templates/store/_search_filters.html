@@ -1,0 +1,194 @@
+<!-- Advanced Search Filters Sidebar -->
+<div class="filter-sidebar">
+    <div class="filter-header">
+        <h5><i class="fas fa-filter me-2"></i>Filters</h5>
+        <a href="{% url 'shop:product_list' %}" class="clear-filters">Clear All</a>
+    </div>
+    
+    <form id="filterForm" method="GET" action="{% url 'shop:product_list' %}">
+        <!-- Search Box -->
+        <div class="filter-section">
+            <label class="filter-label">Search</label>
+            <input type="text" name="search" class="form-control" placeholder="Search products..." value="{{ current_search }}" id="searchInput">
+        </div>
+        
+        <!-- Category Filter -->
+        <div class="filter-section">
+            <label class="filter-label">Category</label>
+            <select name="category" class="form-select filter-select">
+                <option value="">All Categories</option>
+                {% for category in categories %}
+                <option value="{{ category.slug }}" {% if current_category == category.slug %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <!-- Price Range -->
+        <div class="filter-section">
+            <label class="filter-label">Price Range</label>
+            <div class="row g-2">
+                <div class="col-6">
+                    <input type="number" name="min_price" class="form-control form-control-sm" 
+                           placeholder="Min" value="{{ current_min_price }}" step="0.01">
+                </div>
+                <div class="col-6">
+                    <input type="number" name="max_price" class="form-control form-control-sm" 
+                           placeholder="Max" value="{{ current_max_price }}" step="0.01">
+                </div>
+            </div>
+            {% if price_range.price__min and price_range.price__max %}
+            <small class="text-muted">${{ price_range.price__min|floatformat:0 }} - ${{ price_range.price__max|floatformat:0 }}</small>
+            {% endif %}
+        </div>
+        
+        <!-- Karat Filter -->
+        <div class="filter-section">
+            <label class="filter-label">Gold Karat</label>
+            <select name="karat" class="form-select filter-select">
+                <option value="">All Karats</option>
+                {% for karat in available_karats %}
+                <option value="{{ karat }}" {% if current_karat == karat %}selected{% endif %}>
+                    {{ karat|upper }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <!-- Gold Color Filter -->
+        <div class="filter-section">
+            <label class="filter-label">Gold Color</label>
+            <select name="gold_color" class="form-select filter-select">
+                <option value="">All Colors</option>
+                {% for color in available_colors %}
+                <option value="{{ color }}" {% if current_gold_color == color %}selected{% endif %}>
+                    {{ color|title }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <!-- Style Filter -->
+        <div class="filter-section">
+            <label class="filter-label">Style</label>
+            <select name="style" class="form-select filter-select">
+                <option value="">All Styles</option>
+                {% for style in available_styles %}
+                <option value="{{ style }}" {% if current_style == style %}selected{% endif %}>
+                    {{ style|title }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <!-- Weight Range -->
+        <div class="filter-section">
+            <label class="filter-label">Weight (grams)</label>
+            <div class="row g-2">
+                <div class="col-6">
+                    <input type="number" name="min_weight" class="form-control form-control-sm" 
+                           placeholder="Min" value="{{ current_min_weight }}" step="0.1">
+                </div>
+                <div class="col-6">
+                    <input type="number" name="max_weight" class="form-control form-control-sm" 
+                           placeholder="Max" value="{{ current_max_weight }}" step="0.1">
+                </div>
+            </div>
+            {% if weight_range.weight_grams__min and weight_range.weight_grams__max %}
+            <small class="text-muted">{{ weight_range.weight_grams__min|floatformat:1 }}g - {{ weight_range.weight_grams__max|floatformat:1 }}g</small>
+            {% endif %}
+        </div>
+        
+        <!-- Availability Filter -->
+        <div class="filter-section">
+            <label class="filter-label">Availability</label>
+            <select name="availability" class="form-select filter-select">
+                <option value="">All</option>
+                <option value="in_stock" {% if current_availability == 'in_stock' %}selected{% endif %}>In Stock</option>
+                <option value="low_stock" {% if current_availability == 'low_stock' %}selected{% endif %}>Low Stock</option>
+                <option value="pre_order" {% if current_availability == 'pre_order' %}selected{% endif %}>Pre-Order</option>
+            </select>
+        </div>
+        
+        <!-- Sort By -->
+        <div class="filter-section" style="border-bottom: none;">
+            <label class="filter-label">Sort By</label>
+            <select name="sort" class="form-select filter-select">
+                <option value="newest" {% if current_sort == 'newest' or current_sort == '-created_at' %}selected{% endif %}>Newest First</option>
+                <option value="popular" {% if current_sort == 'popular' or current_sort == '-views' %}selected{% endif %}>Most Popular</option>
+                <option value="price_low" {% if current_sort == 'price_low' or current_sort == 'price' %}selected{% endif %}>Price: Low to High</option>
+                <option value="price_high" {% if current_sort == 'price_high' or current_sort == '-price' %}selected{% endif %}>Price: High to Low</option>
+                <option value="weight_low" {% if current_sort == 'weight_low' or current_sort == 'weight_grams' %}selected{% endif %}>Weight: Low to High</option>
+                <option value="weight_high" {% if current_sort == 'weight_high' or current_sort == '-weight_grams' %}selected{% endif %}>Weight: High to Low</option>
+                <option value="name" {% if current_sort == 'name' %}selected{% endif %}>Name (A-Z)</option>
+            </select>
+        </div>
+        
+        <div class="p-3">
+            <button type="submit" class="btn btn-gold w-100">
+                <i class="fas fa-search me-2"></i>Apply Filters
+            </button>
+        </div>
+    </form>
+</div>
+
+<style>
+.filter-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #333;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.filter-select {
+    font-size: 0.9rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+}
+
+.filter-select:focus,
+.form-control:focus {
+    border-color: #D4AF37;
+    box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+}
+
+.btn-gold {
+    background: #D4AF37;
+    color: #1a1a1a;
+    border: none;
+    font-weight: 600;
+    padding: 10px;
+}
+
+.btn-gold:hover {
+    background: #c19b2a;
+    color: #1a1a1a;
+}
+</style>
+
+<script>
+// Auto-submit on filter change for instant results
+document.addEventListener('DOMContentLoaded', function() {
+    const filterForm = document.getElementById('filterForm');
+    const filterSelects = filterForm.querySelectorAll('.filter-select');
+    const searchInput = document.getElementById('searchInput');
+    
+    // Auto-submit when dropdown changes
+    filterSelects.forEach(select => {
+        select.addEventListener('change', function() {
+            filterForm.submit();
+        });
+    });
+    
+    // Auto-submit search after typing stops (debounce)
+    let searchTimeout;
+    searchInput.addEventListener('input', function() {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            filterForm.submit();
+        }, 800); // Wait 800ms after user stops typing
+    });
+});
+</script>
