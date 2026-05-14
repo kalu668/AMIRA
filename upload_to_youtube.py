@@ -133,10 +133,34 @@ def main():
     youtube = get_authenticated_service()
     print("✓ Authenticated successfully!")
     
-    # Upload videos
-    uploaded = {}
+    # Load existing uploads
+    results_file = 'youtube_videos.json'
+    if os.path.exists(results_file):
+        with open(results_file, 'r') as f:
+            uploaded = json.load(f)
+        print(f"Loaded {len(uploaded)} previously uploaded videos")
+    else:
+        uploaded = {}
+    
+    # Upload videos (limit to avoid quota issues)
+    max_uploads = 10  # YouTube daily limit for unverified apps
+    uploaded_count = 0
+    
     for i, video_path in enumerate(videos, 1):
-        print(f"\n[{i}/{len(videos)}] Uploading: {video_path.name}")
+        video_name = video_path.name
+        
+        # Skip if already uploaded
+        if video_name in uploaded:
+            print(f"\n[{i}/{len(videos)}] Skipping (already uploaded): {video_name}")
+            continue
+            
+        # Stop if we've hit the daily limit
+        if uploaded_count >= max_uploads:
+            print(f"\n⚠️  Reached daily upload limit ({max_uploads}). Stopping to avoid quota issues.")
+            break
+            
+        print(f"\n[{i}/{len(videos)}] Uploading: {video_name}")
+        uploaded_count += 1
         
         # Generate title from filename
         title = video_path.stem.replace('_', ' ').replace('-', ' ').title()
@@ -157,6 +181,10 @@ Handcrafted with precision and elegance.
         video_id = upload_video(youtube, str(video_path), title, description)
         if video_id:
             uploaded[video_path.name] = video_id
+            # Save progress after each successful upload
+            with open(results_file, 'w') as f:
+                json.dump(uploaded, f, indent=2)
+            print(f"  ✓ Progress saved: {len(uploaded)}/{len(videos)} videos uploaded")
     
     # Save results
     results_file = 'youtube_videos.json'
