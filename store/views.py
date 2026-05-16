@@ -180,15 +180,13 @@ def product_list(request):
         'current_max_weight': max_weight,
         'current_availability': availability,
         'current_sort': sort,
-    }
-    
-    return render(request, 'store/product_list.html', context)
         'search_query': search,
         'is_sale': sale,
         'total_products': paginator.count,
         'has_next': products_page.has_next(),
         'next_page': products_page.next_page_number() if products_page.has_next() else None,
     }
+    
     return render(request, 'store/product_list.html', context)
 
 

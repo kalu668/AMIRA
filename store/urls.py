@@ -21,8 +21,7 @@ from .views_refactored import (
     RemoveFromCartView,
     CartCountView,
     
-    # Checkout & Order views
-    CheckoutView,
+    # Order views (without checkout)
     OrderHistoryView,
     OrderDetailView,
     PaymentDetailsView,
@@ -30,8 +29,8 @@ from .views_refactored import (
     # Inquiry views
     ProductInquiryView,
 )
+from .direct_payment import checkout_direct  # Import direct wallet checkout
 from .api_views import live_activities_api, gold_price_api, newsletter_signup
-from .payment_webhook import nowpayments_webhook, check_payment_status
 
 app_name = 'shop'
 
@@ -42,12 +41,6 @@ urlpatterns = [
     path('api/live-activities/', live_activities_api, name='live_activities_api'),
     path('api/gold-price/', gold_price_api, name='gold_price_api'),
     path('api/newsletter-signup/', newsletter_signup, name='newsletter_signup'),
-    
-    # -------------------------------------------------------------------------
-    # PAYMENT WEBHOOKS
-    # -------------------------------------------------------------------------
-    path('payments/nowpayments/callback/', nowpayments_webhook, name='nowpayments_webhook'),
-    path('payments/check-status/<uuid:order_id>/', check_payment_status, name='check_payment_status'),
     
     # -------------------------------------------------------------------------
     # PRODUCT PAGES
@@ -76,7 +69,7 @@ urlpatterns = [
     # -------------------------------------------------------------------------
     # CHECKOUT & ORDERS
     # -------------------------------------------------------------------------
-    path('checkout/', CheckoutView.as_view(), name='checkout'),
+    path('checkout/', checkout_direct, name='checkout'),  # Direct wallet checkout
     path('payment-details/', PaymentDetailsView.as_view(), name='payment_details'),
     path('orders/', OrderHistoryView.as_view(), name='order_history'),
     path('orders/<uuid:order_id>/', OrderDetailView.as_view(), name='order_detail'),

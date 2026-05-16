@@ -1,0 +1,262 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Checkout - Crypto Payment | {{ company_name }}{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0"><i class="fas fa-shipping-fast"></i> Shipping Information</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" id="checkoutForm">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="shipping_name" class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="shipping_name" name="shipping_name" 
+                                       value="{{ user.full_name }}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="shipping_email" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="shipping_email" name="shipping_email" 
+                                       value="{{ user.email }}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="shipping_phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="shipping_phone" name="shipping_phone">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="shipping_country" class="form-label">Country *</label>
+                                <input type="text" class="form-control" id="shipping_country" name="shipping_country" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="shipping_address" class="form-label">Street Address *</label>
+                            <input type="text" class="form-control" id="shipping_address" name="shipping_address" required>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="shipping_city" class="form-label">City *</label>
+                                <input type="text" class="form-control" id="shipping_city" name="shipping_city" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="shipping_state" class="form-label">State/Province</label>
+                                <input type="text" class="form-control" id="shipping_state" name="shipping_state">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="shipping_zip" class="form-label">ZIP/Postal Code</label>
+                                <input type="text" class="form-control" id="shipping_zip" name="shipping_zip">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="notes" class="form-label">Order Notes (Optional)</label>
+                            <textarea class="form-control" id="notes" name="notes" rows="3" 
+                                      placeholder="Any special instructions or requests..."></textarea>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <h5 class="mb-3"><i class="fas fa-wallet"></i> Select Cryptocurrency</h5>
+                        
+                        <div class="row" id="cryptoSelection">
+                            {% for code, wallet in wallets.items %}
+                            <div class="col-md-6 mb-3">
+                                <div class="card crypto-card h-100" data-crypto="{{ code }}" 
+                                     data-address="{{ wallet.address }}" 
+                                     data-network="{{ wallet.network }}"
+                                     style="cursor: pointer; border: 2px solid #ddd;">
+                                    <div class="card-body text-center">
+                                        <h3>{{ wallet.icon }}</h3>
+                                        <h5>{{ wallet.name }}</h5>
+                                        <p class="text-muted mb-0">{{ wallet.symbol }}</p>
+                                        <small class="text-muted">{{ wallet.network }}</small>
+                                        {% if wallet.recommended %}
+                                        <span class="badge bg-success mt-2">⚡ Recommended - Low Fees</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        
+                        <input type="hidden" name="pay_currency" id="selected_crypto" required>
+                        
+                        <div id="paymentInstructions" class="alert alert-info mt-4" style="display: none;">
+                            <h5><i class="fas fa-info-circle"></i> Payment Instructions</h5>
+                            <div id="instructionsContent"></div>
+                        </div>
+                        
+                        <div class="mb-3 mt-4">
+                            <label for="transaction_hash" class="form-label">Transaction Hash/ID *</label>
+                            <input type="text" class="form-control" id="transaction_hash" name="transaction_hash" 
+                                   placeholder="Paste your transaction hash after sending payment" required>
+                            <small class="text-muted">After sending crypto, paste the transaction hash/ID here to complete your order.</small>
+                        </div>
+                        
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-warning btn-lg">
+                                <i class="fas fa-check-circle"></i> Complete Order
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <!-- Order Summary -->
+            <div class="card shadow-sm mb-4 sticky-top" style="top: 20px;">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="fas fa-shopping-cart"></i> Order Summary</h5>
+                </div>
+                <div class="card-body">
+                    {% for item in cart.items.all %}
+                    <div class="d-flex justify-content-between mb-2">
+                        <div>
+                            <strong>{{ item.product.name }}</strong><br>
+                            <small class="text-muted">{{ item.quantity }} × ${{ item.product.current_price|floatformat:2 }}</small>
+                        </div>
+                        <div class="text-end">
+                            <strong>${{ item.item_total|floatformat:2 }}</strong>
+                        </div>
+                    </div>
+                    <hr>
+                    {% endfor %}
+                    
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal:</span>
+                        <strong>${{ cart.total_price|floatformat:2 }}</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Shipping:</span>
+                        <strong class="text-success">FREE</strong>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between">
+                        <h5>Total:</h5>
+                        <h5 class="text-warning">${{ cart.total_price|floatformat:2 }}</h5>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Selected Wallet Info -->
+            <div id="walletInfo" class="card shadow-sm" style="display: none;">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-wallet"></i> Payment Details</h5>
+                </div>
+                <div class="card-body text-center">
+                    <p><strong id="selectedCryptoName"></strong></p>
+                    <p class="text-muted" id="selectedNetwork"></p>
+                    
+                    <div class="mb-3">
+                        <img id="qrCode" src="" alt="QR Code" class="img-fluid" style="max-width: 200px;">
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <small><strong>Send exactly:</strong></small><br>
+                        <h4>${{ cart.total_price|floatformat:2 }} USD</h4>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Wallet Address:</strong></label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="walletAddress" readonly>
+                            <button class="btn btn-outline-secondary" type="button" onclick="copyAddress()">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-danger">
+                        <small><i class="fas fa-exclamation-triangle"></i> <strong>Important:</strong></small><br>
+                        <small>Send ONLY to this address on the correct network. Wrong network = lost funds!</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const cryptoCards = document.querySelectorAll('.crypto-card');
+    const selectedCryptoInput = document.getElementById('selected_crypto');
+    const walletInfo = document.getElementById('walletInfo');
+    const paymentInstructions = document.getElementById('paymentInstructions');
+    const instructionsContent = document.getElementById('instructionsContent');
+    
+    cryptoCards.forEach(card => {
+        card.addEventListener('click', function() {
+            // Remove selection from all cards
+            cryptoCards.forEach(c => c.style.border = '2px solid #ddd');
+            
+            // Highlight selected card
+            this.style.border = '3px solid #ffc107';
+            
+            // Set selected crypto
+            const crypto = this.dataset.crypto;
+            const address = this.dataset.address;
+            const network = this.dataset.network;
+            
+            selectedCryptoInput.value = crypto;
+            
+            // Update wallet info
+            document.getElementById('selectedCryptoName').textContent = this.querySelector('h5').textContent;
+            document.getElementById('selectedNetwork').textContent = network;
+            document.getElementById('walletAddress').value = address;
+            document.getElementById('qrCode').src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(address)}`;
+            
+            // Show wallet info
+            walletInfo.style.display = 'block';
+            
+            // Show instructions
+            const wallets = {{ wallets|safe }};
+            const wallet = wallets[crypto];
+            if (wallet && wallet.instructions) {
+                let instructionsHTML = '<ol>';
+                wallet.instructions.forEach(instruction => {
+                    instructionsHTML += `<li>${instruction}</li>`;
+                });
+                instructionsHTML += '</ol>';
+                instructionsContent.innerHTML = instructionsHTML;
+                paymentInstructions.style.display = 'block';
+            }
+            
+            // Scroll to wallet info
+            walletInfo.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    });
+});
+
+function copyAddress() {
+    const addressInput = document.getElementById('walletAddress');
+    addressInput.select();
+    document.execCommand('copy');
+    alert('✅ Wallet address copied to clipboard!');
+}
+</script>
+
+<style>
+.crypto-card:hover {
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.sticky-top {
+    position: sticky;
+}
+</style>
+{% endblock %}
